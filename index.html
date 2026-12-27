@@ -455,7 +455,7 @@ button{font:inherit;color:inherit}
 }
 .addr-sub{margin-top:12px;font-size:14.5px;color:var(--muted)}
 .map-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.info-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:34px}
 .info-card{
   background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-width:0;
 }
@@ -829,7 +829,7 @@ button{font:inherit;color:inherit}
 .item-opt--direct{color:var(--muted);font-weight:600;border-top:1px solid var(--line-soft);border-radius:0 0 9px 9px;margin-top:4px;height:40px}
 .fin-sheet .col-item{min-width:150px}
 
-/* 전체 재정 현황 (임원 전용 · 13개 기관·부서 통합) */
+/* 전체 재정 현황 (임원 전용 · 15개 기관·부서 통합) */
 .org-overview-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:2px}
 .org-overview-row .org-picker-label{width:96px}
 .org-overview-btn{
@@ -1060,6 +1060,56 @@ button{font:inherit;color:inherit}
   .guest-notice .btn{width:100%}
 }
 
+/* 문의(전화 · 인스타그램) — 댓글 기능 없음 */
+.contact-box{margin-top:26px;padding:24px 26px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.contact-copy strong{display:block;font-family:var(--font-serif);font-size:20px;font-weight:600;color:var(--ink)}
+.contact-copy p{margin-top:5px;font-size:14px;color:var(--muted);line-height:1.7;max-width:620px}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+.contact-pending{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 16px;border-radius:999px;border:1px dashed #CFCBC0;background:var(--bg-soft);color:var(--muted);font-size:13.5px;font-weight:600}
+.band-link{margin-left:auto}
+@media (max-width:600px){.contact-box{padding:20px 18px}.contact-actions{width:100%}.contact-actions .btn,.contact-actions .contact-pending{flex:1 1 auto}.band-link{width:100%;justify-content:center;margin-left:0}}
+
+/* 홈페이지 기본정보 관리 (관리자 전용) */
+.site-admin{margin-top:22px}
+.site-admin .org-panel{padding-top:24px}
+.admin-badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--sage-tint);border:1px solid #BFD7CC;color:var(--sage);font-size:11.5px;font-weight:700;letter-spacing:.02em;vertical-align:middle;margin-left:6px}
+.site-admin-form .sa-subhead{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+.site-admin-form .form-grid--five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sa-status{font-size:12.5px;font-weight:600;color:var(--sage);align-self:center}
+@media (max-width:940px){.site-admin-form .form-grid--five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.site-admin-form .form-grid--five{grid-template-columns:minmax(0,1fr)}}
+
+/* 월말 · 연말 결산 */
+.settle-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--bg);margin-bottom:20px}
+.settle-tab{height:38px;padding:0 18px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;transition:background-color .15s,color .15s}
+.settle-tab[aria-selected="true"]{background:var(--sage);color:#fff;box-shadow:0 8px 18px rgba(44,90,79,.22)}
+.settle-pane[hidden]{display:none}
+.settle-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.settle-controls label{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.settle-controls input[type="month"],.settle-controls input[type="number"],.settle-controls select{height:42px;border:1px solid #DAD6CC;border-radius:12px;background:#fff;padding:0 12px;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);min-height:42px}
+.settle-controls input:focus,.settle-controls select:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(44,90,79,.14)}
+.settle-nav{display:flex;gap:6px}
+.settle-right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.settle-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.settle-subtitle{margin:22px 0 10px;font-size:15px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+.settle-subtitle::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.settle-table{min-width:860px}
+.settle-table td.num,.settle-table th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.settle-table td.s-income{color:var(--sage);font-weight:700}
+.settle-table td.s-expense{color:#A8533A;font-weight:700}
+.settle-table td.s-balance{color:var(--ink);font-weight:700}
+.settle-table td.s-balance.neg{color:#C0543B}
+.settle-table tr.s-sub td{background:var(--bg);font-weight:700;color:var(--ink);font-size:13.5px;border-top:1px solid var(--line)}
+.settle-table tfoot td{background:var(--night);color:#fff;font-weight:700;font-size:14px;border-top:0}
+.settle-table tfoot td.s-income{color:#A9D8C8}
+.settle-table tfoot td.s-expense{color:#F0B4A2}
+.settle-table tfoot td.s-balance.neg{color:#F0A594}
+.settle-table td.s-zero{color:#9AA7B4 !important;font-weight:600}
+.settle-table tfoot td.s-zero{color:#D7E2EA !important}
+.settle-donation{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:12px 16px;border:1px solid #D5E4DD;background:var(--sage-tint-2);border-radius:16px;margin:6px 0 18px}
+@media (max-width:820px){.settle-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.settle-summary{grid-template-columns:minmax(0,1fr)}.settle-tabs{width:100%}.settle-tab{flex:1}.settle-right{margin-left:0;width:100%}}
+
 /* 인쇄 전용 시트 */
 .print-sheet{display:none}
 
@@ -1213,7 +1263,7 @@ button{font:inherit;color:inherit}
         <dl class="hero-facts">
           <div><dt>담임목사</dt><dd>윤상영 목사</dd></div>
           <div><dt>위치</dt><dd>수원시 장안구 정자동</dd></div>
-          <div><dt>주일 오전 예배</dt><dd>주일 오전 11:00</dd></div>
+          <div><dt>주일 오전 예배</dt><dd id="hero-sunday-am">주일 오전 11:00</dd></div>
         </dl>
       </div>
 
@@ -1241,8 +1291,8 @@ button{font:inherit;color:inherit}
           </span>
           <div>
             <small>주일 오전 예배</small>
-            <strong>주일 오전 11:00</strong>
-            <span class="chip-note">주일 오후 2:30 · 수요 8:00 · 금 8:30 · 새벽 5:00</span>
+            <strong id="hero-chip-main">주일 오전 11:00</strong>
+            <span class="chip-note" id="hero-chip-note">주일 오후 2:30 · 수요 8:00 · 금 8:30 · 새벽 5:00</span>
           </div>
         </div>
       </div>
@@ -1256,7 +1306,7 @@ button{font:inherit;color:inherit}
         <p class="eyebrow">About Us · 교회 소개</p>
         <h2 class="section-title" id="about-title">함께 쉬어가는 교회</h2>
         <p class="about-motto"><span class="motto-en">Restore Church Since 1986</span><span class="motto-dot" aria-hidden="true"></span><span class="motto-ko">함께 할 50년, 다가 올 100년</span></p>
-        <p class="section-desc">쉼의교회가 지향하는 세 가지 쉼입니다. 아래 소개 문구는 레이아웃 확인용 <strong>예시 문구</strong>이며, 실제 소개 내용은 확인 후 반영됩니다.</p>
+        <p class="section-desc" id="about-desc">쉼의교회가 지향하는 세 가지 쉼입니다. 아래 소개 문구는 레이아웃 확인용 <strong>예시 문구</strong>이며, 실제 소개 내용은 확인 후 반영됩니다.</p>
       </header>
 
       <div class="values">
@@ -1309,22 +1359,22 @@ button{font:inherit;color:inherit}
 
       <div class="sermon-grid">
         <div class="sermon-media" id="sermon-media">
-          <img src="images/sermon-2026-12-20.jpg" alt="2026년 12월 20일 주일예배 설교 「도피는 해결이 아니다」 썸네일 — 룻기 1장 1–5절, 윤상영 목사" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/X9JLfUI08iI/hqdefault.jpg';">
-          <span class="sermon-badge">최신 설교 · 2026. 12. 20</span>
-          <button class="sermon-playbtn" type="button" data-embed="X9JLfUI08iI" data-title="2026. 12. 20 도피는 해결이 아니다 (룻기 1: 1 - 5절) — 윤상영 목사" aria-label="설교 영상 재생 — 2026. 12. 20 도피는 해결이 아니다">
+          <img id="sermon-thumb" src="images/sermon-2026-12-20.jpg" alt="2026년 12월 20일 주일예배 설교 「도피는 해결이 아니다」 썸네일 — 룻기 1장 1–5절, 윤상영 목사" width="1280" height="720" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/X9JLfUI08iI/hqdefault.jpg';">
+          <span class="sermon-badge" id="sermon-badge">최신 설교 · 2026. 12. 20</span>
+          <button class="sermon-playbtn" id="sermon-play" type="button" data-embed="X9JLfUI08iI" data-title="2026. 12. 20 도피는 해결이 아니다 (룻기 1: 1 - 5절) — 윤상영 목사" aria-label="설교 영상 재생 — 2026. 12. 20 도피는 해결이 아니다">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L9.1 3.9c-.7-.4-1.6.1-1.6.9Z"/></svg>
           </button>
         </div>
 
         <div class="sermon-info">
-          <p class="sermon-kicker">2026. 12. 20 주일예배</p>
-          <h3 class="sermon-title">도피는 해결이 아니다</h3>
-          <p class="sermon-passage">룻기 1: 1 – 5절</p>
+          <p class="sermon-kicker" id="sermon-kicker">2026. 12. 20 주일예배</p>
+          <h3 class="sermon-title" id="sermon-title-text">도피는 해결이 아니다</h3>
+          <p class="sermon-passage" id="sermon-passage">룻기 1: 1 – 5절</p>
           <p class="sermon-speaker">설교 · <strong>윤상영 담임목사</strong></p>
           <p class="sermon-desc">설교 영상은 유튜브 채널 <em>Shim Restore Church 쉼의교회</em>에서도 보실 수 있습니다.</p>
 
           <div class="sermon-actions">
-            <a class="btn btn-light" href="https://www.youtube.com/watch?v=X9JLfUI08iI" target="_blank" rel="noopener">
+            <a class="btn btn-light" id="sermon-youtube-link" href="https://www.youtube.com/watch?v=X9JLfUI08iI" target="_blank" rel="noopener">
               유튜브에서 설교 보기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
@@ -1360,13 +1410,13 @@ button{font:inherit;color:inherit}
         <p class="pastor-lead">“쉬고 싶어도 쉴 수 없는 마음, 이곳에서 함께 내려놓으시길 바랍니다.” <span class="tag">예시 문구</span></p>
 
         <div class="pastor-greeting">
-          <p>쉼의교회를 찾아주신 모든 분께 감사의 마음을 전합니다. 우리 교회는 각자의 삶의 자리에서 지친 마음을 내려놓고, 말씀과 기도, 그리고 서로의 돌봄 안에서 참된 쉼을 누리는 공동체가 되고자 합니다. 처음 오신 분도 편안한 마음으로 오셔서 함께 예배하시길 기다리겠습니다.</p>
-          <span class="tag">예시 문구 · 추후 확정 — 인사말 원고 확인 후 반영</span>
+          <p id="pastor-greeting-text">쉼의교회를 찾아주신 모든 분께 감사의 마음을 전합니다. 우리 교회는 각자의 삶의 자리에서 지친 마음을 내려놓고, 말씀과 기도, 그리고 서로의 돌봄 안에서 참된 쉼을 누리는 공동체가 되고자 합니다. 처음 오신 분도 편안한 마음으로 오셔서 함께 예배하시길 기다리겠습니다.</p>
+          <span class="tag" id="pastor-greeting-tag">예시 문구 · 추후 확정 — 인사말 원고 확인 후 반영</span>
         </div>
 
         <ul class="pastor-meta">
           <li><span>담임목사</span><strong>윤상영 목사</strong></li>
-          <li><span>약력 · 학력</span><em>확인 후 반영</em></li>
+          <li><span>약력 · 학력</span><em id="pastor-bio">확인 후 반영</em></li>
         </ul>
 
         <p class="pastor-sign"><strong>윤상영 목사</strong><span>쉼의교회 담임목사</span></p>
@@ -1386,11 +1436,11 @@ button{font:inherit;color:inherit}
       <div class="worship-sunday">
         <div class="worship-half">
           <span class="worship-tag">주일 오전 예배</span>
-          <p class="worship-big"><span class="when">주일</span> 오전 <strong>11:00</strong></p>
+          <p class="worship-big" id="worship-am"><span class="when">주일</span> 오전 <strong>11:00</strong></p>
         </div>
         <div class="worship-half">
           <span class="worship-tag">주일 오후 예배</span>
-          <p class="worship-big"><span class="when">주일</span> 오후 <strong>2:30</strong></p>
+          <p class="worship-big" id="worship-pm"><span class="when">주일</span> 오후 <strong>2:30</strong></p>
         </div>
       </div>
 
@@ -1400,7 +1450,7 @@ button{font:inherit;color:inherit}
             <span class="worship-day">수요예배</span>
             <span class="worship-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
           </div>
-          <p class="worship-time"><span class="when">수요일</span> 오후 <strong>8:00</strong></p>
+          <p class="worship-time" id="worship-wed"><span class="when">수요일</span> 오후 <strong>8:00</strong></p>
           <p class="worship-note">매주 수요일 저녁</p>
         </article>
 
@@ -1409,7 +1459,7 @@ button{font:inherit;color:inherit}
             <span class="worship-day">금요예배</span>
             <span class="worship-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg></span>
           </div>
-          <p class="worship-time"><span class="when">금요일</span> 오후 <strong>8:30</strong></p>
+          <p class="worship-time" id="worship-fri"><span class="when">금요일</span> 오후 <strong>8:30</strong></p>
           <p class="worship-note">매주 금요일 저녁</p>
         </article>
 
@@ -1418,7 +1468,7 @@ button{font:inherit;color:inherit}
             <span class="worship-day">새벽예배</span>
             <span class="worship-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5h16M7 18.5a5 5 0 0 1 10 0M12 4.5V7M5.2 8.6l1.7 1.7M18.8 8.6l-1.7 1.7M2.5 13.5H5M19 13.5h2.5"/></svg></span>
           </div>
-          <p class="worship-time"><span class="when">매일</span> 새벽 <strong>5:00</strong></p>
+          <p class="worship-time" id="worship-dawn"><span class="when">매일</span> 새벽 <strong>5:00</strong></p>
           <p class="worship-note">매일 아침 새벽기도</p>
         </article>
       </div>
@@ -1443,7 +1493,7 @@ button{font:inherit;color:inherit}
       <header class="section-head">
         <p class="eyebrow">Ministry · 기관·행정</p>
         <h2 class="section-title" id="org-title">전도회 · 기관 · 행정</h2>
-        <p class="section-desc">전도회·교육부서·재정·사역부서를 선택해 <strong>행사</strong>, <strong>회의록</strong>, <strong>지출·수입</strong> 내역을 정리할 수 있습니다. 임원 모드에서는 13개 기관·부서의 수입·지출을 한눈에 보는 <strong>전체 재정 현황</strong>도 열 수 있습니다. 입력한 내용은 이 기기의 브라우저에 임시 저장됩니다.</p>
+        <p class="section-desc">전도회·교육부서·재정·사역부서를 선택해 <strong>행사</strong>, <strong>회의록</strong>, <strong>지출·수입</strong> 내역을 정리할 수 있습니다. 임원 모드에서는 15개 기관·부서의 수입·지출을 한눈에 보는 <strong>전체 재정 현황</strong>과 <strong>월말·연말 결산</strong>도 열 수 있습니다. 입력한 내용은 교회 서버(Google Sheets)에 저장되어 모든 임원이 함께 확인합니다.</p>
       </header>
 
       <div class="org-app" id="org-app">
@@ -1455,7 +1505,7 @@ button{font:inherit;color:inherit}
           <div class="org-head-right">
             <span class="save-badge" id="save-badge">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
-              <span id="save-badge-text">현재 기기 임시 저장 · 추후 서버/구글시트 연동 가능</span>
+              <span id="save-badge-text">교회 서버 연결 중…</span>
             </span>
             <span class="mode-chip" id="mode-chip" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-1.8"/></svg>
@@ -1479,8 +1529,14 @@ button{font:inherit;color:inherit}
               <button class="org-overview-btn" type="button" id="all-fin-open" aria-pressed="false" aria-controls="panel-overview">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>
                 <span id="all-fin-open-label">전체 재정 현황</span>
-                <span class="org-overview-sub">13개 기관 수입·지출 한눈에</span>
+                <span class="org-overview-sub">15개 기관 수입·지출 한눈에</span>
                 <span class="org-overview-lock" id="all-fin-open-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+              </button>
+              <button class="org-overview-btn" type="button" id="settle-open" aria-pressed="false" aria-controls="panel-settle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8.5 14.2h3M8.5 17.2h7"/></svg>
+                <span id="settle-open-label">월말·연말 결산</span>
+                <span class="org-overview-sub">월별·연간 결산서</span>
+                <span class="org-overview-lock" id="settle-open-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
               </button>
             </div>
           </div>
@@ -1524,8 +1580,8 @@ button{font:inherit;color:inherit}
               </button>
             </form>
             <p class="lock-error" id="lock-error" role="alert"></p>
-            <p class="lock-hint" id="lock-hint">시안 확인용 테스트 코드 <strong>1986</strong> (교회 설립연도)을 입력하면 잠금이 해제됩니다.</p>
-            <p class="lock-note">※ 정적 HTML 시안의 간이 잠금입니다. 실제 공개 시에는 관리자 인증이 있는 별도의 앱·서버로 완전히 분리하는 것을 권장합니다.</p>
+            <p class="lock-hint" id="lock-hint">임원 비밀번호는 교회 임원진에게 문의해 주세요.</p>
+            <p class="lock-note">※ 임원 비밀번호는 교회 서버에서 확인하며, 인증된 임원에게만 회의록·지출·수입·전체 재정 현황·결산 자료가 전달됩니다.</p>
           </div>
         </div>
 
@@ -1693,14 +1749,14 @@ button{font:inherit;color:inherit}
               </tfoot>
             </table>
           </div>
-          <p class="fin-note">※ 표의 칸을 클릭해 날짜 · 구분 · 항목 · 금액 · 비고를 바로 입력하거나 수정할 수 있습니다. <strong>재정·사역부서</strong>(재정부·건축부·장학부·선교부·씨앗부)는 항목 칸 오른쪽 <strong>▾</strong> 버튼이나 위의 <strong>항목 빠른 추가</strong>로 추천 항목을 고를 수 있고, 직접 입력도 그대로 됩니다. <strong>재정부</strong>는 헌금 5종(예배헌금·십일조·감사·일천번제·절기헌금) 소계를 위에 자동으로 표시합니다. 입력 내용은 즉시 이 기기에 자동 저장되며, <strong>‘+ 행 추가’</strong>로 줄을 늘리고 오른쪽 <strong>삭제</strong>로 지울 수 있습니다. <strong>‘엑셀로 내려받기’</strong>는 한국어 Excel에서 바로 열리는 UTF-8 CSV 파일로 저장합니다.</p>
+          <p class="fin-note">※ 표의 칸을 클릭해 날짜 · 구분 · 항목 · 금액 · 비고를 바로 입력하거나 수정할 수 있습니다. <strong>재정·사역부서</strong>(재정부·건축부·장학부·선교부·양육부·성가대·어웨이크 싱어즈)는 항목 칸 오른쪽 <strong>▾</strong> 버튼이나 위의 <strong>항목 빠른 추가</strong>로 추천 항목을 고를 수 있고, 직접 입력도 그대로 됩니다. <strong>재정부</strong>는 헌금 5종(예배헌금·십일조·감사·일천번제·절기헌금) 소계를 위에 자동으로 표시합니다. 입력 내용은 즉시 교회 서버에 자동 저장되며, <strong>‘+ 행 추가’</strong>로 줄을 늘리고 오른쪽 <strong>삭제</strong>로 지울 수 있습니다. <strong>‘엑셀로 내려받기’</strong>는 한국어 Excel에서 바로 열리는 UTF-8 CSV 파일로 저장합니다.</p>
         </section>
 
-        <!-- 4) 전체 재정 현황 (임원 전용 · 13개 기관·부서 통합) -->
+        <!-- 4) 전체 재정 현황 (임원 전용 · 15개 기관·부서 통합) -->
         <section class="org-panel" id="panel-overview" role="region" aria-labelledby="all-fin-open-label" hidden>
           <div class="overview-head">
             <div>
-              <h4 class="overview-title">전체 재정 현황 <span class="overview-sub">전도회 5 · 교육부서 3 · 재정·사역부서 5 = 13개 기관·부서</span></h4>
+              <h4 class="overview-title">전체 재정 현황 <span class="overview-sub">전도회 5 · 교육부서 3 · 재정·사역부서 7 = 15개 기관·부서</span></h4>
               <p class="overview-desc">모든 기관·부서의 지출·수입을 한자리에서 합산해 보여 줍니다. <strong>각 행이나 ‘열기’ 버튼</strong>을 누르면 그 기관의 <strong>지출·수입</strong> 탭으로 바로 이동해 상세 내역을 보거나 수정할 수 있습니다.</p>
             </div>
             <div class="overview-actions">
@@ -1710,8 +1766,8 @@ button{font:inherit;color:inherit}
             </div>
           </div>
           <div class="fin-summary overview-summary" aria-live="polite">
-            <div class="fin-card fin-card--income"><small>전체 총 수입 (13개 기관 합산)</small><strong id="all-total-income">0원</strong></div>
-            <div class="fin-card fin-card--expense"><small>전체 총 지출 (13개 기관 합산)</small><strong id="all-total-expense">0원</strong></div>
+            <div class="fin-card fin-card--income"><small>전체 총 수입 (15개 기관 합산)</small><strong id="all-total-income">0원</strong></div>
+            <div class="fin-card fin-card--expense"><small>전체 총 지출 (15개 기관 합산)</small><strong id="all-total-expense">0원</strong></div>
             <div class="fin-card fin-card--balance"><small>전체 현재 잔액 (전체 수입 − 전체 지출)</small><strong id="all-total-balance">0원</strong></div>
           </div>
           <p class="all-fin-empty" id="all-fin-empty" hidden>아직 입력된 지출·수입 내역이 없습니다. 기관을 열어 지출·수입을 입력하면 이 표와 합계가 바로 반영됩니다.</p>
@@ -1732,10 +1788,193 @@ button{font:inherit;color:inherit}
               <tfoot id="all-fin-tfoot"></tfoot>
             </table>
           </div>
-          <p class="fin-note">※ 금액은 이 기기의 브라우저에 저장된 입력값을 기준으로 실시간 합산합니다. <strong>건수</strong>는 지출·수입 내역(날짜·항목·금액 중 하나라도 입력된 행) 수입니다. <strong>전체 엑셀로 내려받기</strong>는 13개 기관의 요약표와 모든 상세 내역(기관명 컬럼 포함)을 UTF-8 CSV 파일 하나로 저장합니다.</p>
+          <p class="fin-note">※ 금액은 교회 서버(Google Sheets)에 저장된 입력값을 기준으로 실시간 합산합니다. <strong>건수</strong>는 지출·수입 내역(날짜·항목·금액 중 하나라도 입력된 행) 수입니다. <strong>전체 엑셀로 내려받기</strong>는 15개 기관의 요약표와 모든 상세 내역(기관명 컬럼 포함)을 UTF-8 CSV 파일 하나로 저장합니다.</p>
+        </section>
+
+        <!-- 5) 월말 · 연말 결산 (임원 전용 · 15개 기관·부서) -->
+        <section class="org-panel" id="panel-settle" role="region" aria-labelledby="settle-open-label" hidden>
+          <div class="overview-head">
+            <div>
+              <h4 class="overview-title">월말 · 연말 결산 <span class="overview-sub">전도회 5 · 교육부서 3 · 재정·사역부서 7 = 15개 기관·부서</span></h4>
+              <p class="overview-desc">기관별 <strong>지출·수입</strong> 내역을 날짜 기준으로 합산해 <strong>월말 결산</strong>과 <strong>연말 결산</strong>을 보여 줍니다. 결산서는 인쇄하거나 엑셀(UTF-8 CSV)로 내려받을 수 있습니다.</p>
+            </div>
+            <div class="overview-actions">
+              <button class="btn-tool" type="button" id="settle-close">← 기관별 보기</button>
+            </div>
+          </div>
+          <div class="settle-tabs" role="tablist" aria-label="결산 종류">
+            <button class="settle-tab" type="button" role="tab" id="settle-tab-month" aria-controls="settle-month" aria-selected="true" data-settle="month">월말 결산</button>
+            <button class="settle-tab" type="button" role="tab" id="settle-tab-year" aria-controls="settle-year" aria-selected="false" tabindex="-1" data-settle="year">연말 결산</button>
+          </div>
+
+          <!-- 월말 결산 -->
+          <div class="settle-pane" id="settle-month" role="tabpanel" aria-labelledby="settle-tab-month">
+            <div class="settle-controls">
+              <label for="settle-month-input">기준 연·월</label>
+              <input id="settle-month-input" type="month" aria-label="월말 결산 기준 연월">
+              <div class="settle-nav">
+                <button class="btn-tool" type="button" id="settle-month-prev">‹ 이전 달</button>
+                <button class="btn-tool" type="button" id="settle-month-next">다음 달 ›</button>
+              </div>
+              <div class="settle-right">
+                <button class="btn btn-primary btn-sm" type="button" id="settle-month-csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M4.5 19.5h15"/></svg>월말 결산 엑셀(CSV)</button>
+                <button class="btn-tool" type="button" id="settle-month-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></svg>월말 결산서 인쇄</button>
+              </div>
+            </div>
+            <div class="fin-summary settle-summary" aria-live="polite">
+              <div class="fin-card"><small>전월 이월 잔액</small><strong id="sm-carry">0원</strong></div>
+              <div class="fin-card fin-card--income"><small>당월 총 수입</small><strong id="sm-income">0원</strong></div>
+              <div class="fin-card fin-card--expense"><small>당월 총 지출</small><strong id="sm-expense">0원</strong></div>
+              <div class="fin-card fin-card--balance"><small>당월 누적 잔액 (이월 포함)</small><strong id="sm-balance">0원</strong></div>
+            </div>
+            <div class="settle-donation" role="group" aria-label="재정부 헌금 5종 당월 소계">
+              <span class="fin-donation-title">재정부 헌금 5종 · 당월 소계</span>
+              <div class="fin-donation-chips" id="sm-donation-chips"></div>
+            </div>
+            <h5 class="settle-subtitle" id="sm-table-title">15개 기관·부서 월말 결산표</h5>
+            <div class="table-wrap">
+              <table class="fin-table settle-table" aria-labelledby="sm-table-title">
+                <thead><tr>
+                  <th class="col-group">구분</th><th>기관/부서명</th>
+                  <th class="num">전월 이월</th><th class="num">당월 수입</th><th class="num">당월 지출</th><th class="num">당월 수지</th><th class="num">누적 잔액</th>
+                </tr></thead>
+                <tbody id="sm-org-tbody"></tbody>
+                <tfoot id="sm-org-tfoot"></tfoot>
+              </table>
+            </div>
+            <p class="fin-note">※ <strong>전월 이월</strong>은 선택한 월 이전까지의 누적 수입−지출, <strong>당월 수지</strong>는 당월 수입−지출, <strong>누적 잔액</strong>은 전월 이월+당월 수지입니다. 날짜가 입력된 지출·수입 행만 집계합니다.</p>
+          </div>
+
+          <!-- 연말 결산 -->
+          <div class="settle-pane" id="settle-year" role="tabpanel" aria-labelledby="settle-tab-year" hidden>
+            <div class="settle-controls">
+              <label for="settle-year-input">기준 연도</label>
+              <input id="settle-year-input" type="number" min="2000" max="2100" step="1" inputmode="numeric" aria-label="연말 결산 기준 연도">
+              <div class="settle-nav">
+                <button class="btn-tool" type="button" id="settle-year-prev">‹ 이전 해</button>
+                <button class="btn-tool" type="button" id="settle-year-next">다음 해 ›</button>
+              </div>
+              <div class="settle-right">
+                <button class="btn btn-primary btn-sm" type="button" id="settle-year-csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M4.5 19.5h15"/></svg>연말 결산 엑셀(CSV)</button>
+                <button class="btn-tool" type="button" id="settle-year-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></svg>연말 결산서 인쇄</button>
+              </div>
+            </div>
+            <div class="fin-summary settle-summary" aria-live="polite">
+              <div class="fin-card fin-card--income"><small>연간 총 수입</small><strong id="sy-income">0원</strong></div>
+              <div class="fin-card fin-card--expense"><small>연간 총 지출</small><strong id="sy-expense">0원</strong></div>
+              <div class="fin-card fin-card--balance"><small>연간 잔액 (수지차)</small><strong id="sy-balance">0원</strong></div>
+              <div class="fin-card"><small>전년도 이월 잔액</small><strong id="sy-carry">0원</strong></div>
+            </div>
+            <div class="settle-donation" role="group" aria-label="재정부 헌금 5종 연간 합계">
+              <span class="fin-donation-title">재정부 헌금 5종 · 연간 합계</span>
+              <div class="fin-donation-chips" id="sy-donation-chips"></div>
+            </div>
+            <h5 class="settle-subtitle">1~12월 월별 수입 · 지출 · 잔액</h5>
+            <div class="table-wrap">
+              <table class="fin-table settle-table" aria-label="월별 결산 요약표">
+                <thead><tr><th class="col-group">월</th><th class="num">수입</th><th class="num">지출</th><th class="num">수지</th><th class="num">누적 잔액</th></tr></thead>
+                <tbody id="sy-month-tbody"></tbody>
+                <tfoot id="sy-month-tfoot"></tfoot>
+              </table>
+            </div>
+            <h5 class="settle-subtitle">15개 기관·부서 연간 결산표</h5>
+            <div class="table-wrap">
+              <table class="fin-table settle-table" aria-label="기관·부서별 연간 결산표">
+                <thead><tr><th class="col-group">구분</th><th>기관/부서명</th><th class="num">연간 수입</th><th class="num">연간 지출</th><th class="num">연간 수지차</th><th class="num">누적 잔액</th></tr></thead>
+                <tbody id="sy-org-tbody"></tbody>
+                <tfoot id="sy-org-tfoot"></tfoot>
+              </table>
+            </div>
+            <p class="fin-note">※ <strong>연간 수지차</strong>는 해당 연도 수입−지출, <strong>누적 잔액</strong>은 전년도 이월 잔액+연간 수지차입니다. 월별 누적 잔액은 1월부터 순차적으로 합산합니다.</p>
+          </div>
         </section>
       </div>
-      <p class="org-security-note">※ 행사 안내·사진은 공개 영역이고, 회의록과 지출·수입, 전체 재정 현황은 임원 잠금 뒤에 있어 일반 방문자 화면에는 표시되지 않습니다. 정적 페이지 시안의 한계를 보완해 실제 공개 시에는 별도 관리자 전용 앱·서버 인증으로 완전히 분리하는 것을 권장합니다.</p>
+      <p class="org-security-note">※ 행사 안내·사진은 공개 영역이고, 회의록과 지출·수입, 전체 재정 현황, 월말·연말 결산은 교회 서버에서 임원 인증을 거친 뒤에만 전달됩니다. 일반 방문자 화면에는 회의록·재정 자료가 표시되지 않습니다.</p>
+
+      <!-- ================= 홈페이지 기본정보 관리 (관리자 전용) ================= -->
+      <section class="org-app site-admin" id="site-admin" aria-labelledby="site-admin-title" hidden>
+        <div class="org-app-head">
+          <div>
+            <h3 id="site-admin-title">홈페이지 기본정보 관리 <span class="admin-badge">관리자 전용</span></h3>
+            <p>여기서 저장한 내용은 즉시 홈페이지 화면에 반영되고, 교회 서버(Google Sheets)에 보관되어 다른 기기에서도 동일하게 보입니다.</p>
+          </div>
+          <span class="save-badge" id="admin-save-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+            <span>임원 로그인 중 · 수정 가능</span>
+          </span>
+        </div>
+        <div class="org-panel">
+          <form class="org-form site-admin-form" id="site-settings-form" novalidate>
+            <h4>말씀 · 이번 주 설교</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="sa-sermon-title">설교 제목</label>
+                <input id="sa-sermon-title" data-setting="sermon_title" type="text" placeholder="예: 도피는 해결이 아니다" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="sa-sermon-passage">성경구절</label>
+                <input id="sa-sermon-passage" data-setting="sermon_passage" type="text" placeholder="예: 룻기 1: 1 – 5절" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="sa-sermon-date">설교 날짜</label>
+                <input id="sa-sermon-date" data-setting="sermon_date" type="date">
+              </div>
+              <div class="field">
+                <label for="sa-sermon-youtube">유튜브 링크</label>
+                <input id="sa-sermon-youtube" data-setting="sermon_youtube" type="url" placeholder="https://youtu.be/영상ID" autocomplete="off">
+              </div>
+            </div>
+
+            <h4 class="sa-subhead">교회 소개 · 담임목사</h4>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="sa-about-lead">교회 소개 문구</label>
+                <textarea id="sa-about-lead" data-setting="about_lead" placeholder="교회 소개 영역에 표시할 문구를 적어 주세요. 비워 두면 기본 예시 문구가 표시됩니다."></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="sa-pastor-greeting">담임목사 인사말</label>
+                <textarea id="sa-pastor-greeting" data-setting="pastor_greeting" rows="4" placeholder="담임목사 인사 영역에 표시할 인사말을 적어 주세요. 비워 두면 기본 예시 문구가 표시됩니다."></textarea>
+              </div>
+              <div class="field field--full">
+                <label for="sa-pastor-bio">담임목사 약력 · 학력</label>
+                <textarea id="sa-pastor-bio" data-setting="pastor_bio" placeholder="예: 한성대학교 행정대학원 사회안전정책학과 석사 · 제1여전도회 담임 등"></textarea>
+              </div>
+            </div>
+
+            <h4 class="sa-subhead">예배 시간</h4>
+            <div class="form-grid form-grid--five">
+              <div class="field"><label for="sa-w-am">주일 오전</label><input id="sa-w-am" data-setting="worship_sunday_am" type="text" placeholder="오전 11:00" autocomplete="off"></div>
+              <div class="field"><label for="sa-w-pm">주일 오후</label><input id="sa-w-pm" data-setting="worship_sunday_pm" type="text" placeholder="오후 2:30" autocomplete="off"></div>
+              <div class="field"><label for="sa-w-wed">수요예배</label><input id="sa-w-wed" data-setting="worship_wed" type="text" placeholder="오후 8:00" autocomplete="off"></div>
+              <div class="field"><label for="sa-w-fri">금요예배</label><input id="sa-w-fri" data-setting="worship_fri" type="text" placeholder="오후 8:30" autocomplete="off"></div>
+              <div class="field"><label for="sa-w-dawn">새벽예배</label><input id="sa-w-dawn" data-setting="worship_dawn" type="text" placeholder="새벽 5:00" autocomplete="off"></div>
+            </div>
+
+            <h4 class="sa-subhead">문의 · 소통</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label for="sa-phone">대표 전화번호</label>
+                <input id="sa-phone" data-setting="phone" type="tel" placeholder="예: 031-269-7166" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="sa-instagram">인스타그램 주소 또는 아이디</label>
+                <input id="sa-instagram" data-setting="instagram_url" type="text" placeholder="@shim.restore.ch 또는 https://www.instagram.com/shim.restore.ch/" autocomplete="off">
+              </div>
+              <div class="field field--full">
+                <label for="sa-band">네이버 밴드 링크</label>
+                <input id="sa-band" data-setting="band_url" type="url" placeholder="https://band.us/... (준비 전이면 비워 두세요)" autocomplete="off">
+              </div>
+            </div>
+
+            <p class="form-error" id="site-settings-error" role="alert"></p>
+            <div class="form-actions">
+              <button class="btn btn-primary btn-sm" type="submit" id="site-settings-save">기본정보 저장</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="site-settings-reload">서버 값 다시 불러오기</button>
+              <span class="sa-status" id="site-settings-status" role="status"></span>
+            </div>
+          </form>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -1751,9 +1990,24 @@ button{font:inherit;color:inherit}
         <span class="band-mark" aria-hidden="true"><span>NAVER</span><b>BAND</b></span>
         <div class="band-body">
           <h3>쉼의교회 네이버 밴드</h3>
-          <p>추후 공개 링크 연결 예정 · 링크가 준비되면 이 카드에서 바로 열립니다.</p>
+          <p id="band-text">추후 공개 링크 연결 예정 · 링크가 준비되면 이 카드에서 바로 열립니다.</p>
         </div>
-        <span class="band-status" aria-label="네이버 밴드 공개 링크 연결 예정">공개 링크 연결 예정</span>
+        <span class="band-status" id="band-status" aria-label="네이버 밴드 공개 링크 연결 상태">공개 링크 연결 예정</span>
+        <a class="btn btn-primary btn-sm band-link" id="band-link" href="#" target="_blank" rel="noopener" hidden>밴드 열기 ↗</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="contact-box" id="contact-box">
+        <div class="contact-copy">
+          <strong>문의하기</strong>
+          <p>궁금하신 점은 전화 또는 인스타그램 DM으로 편하게 문의해 주세요. 홈페이지에는 댓글·방명록을 두지 않고, 교회가 직접 확인하는 전화와 인스타그램으로만 소통합니다.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" id="contact-phone" href="tel:031-269-7166">전화 문의 <span id="contact-phone-text">031-269-7166</span></a>
+          <a class="btn btn-ghost" id="contact-ig" href="https://www.instagram.com/shim.restore.ch/" target="_blank" rel="noopener">인스타그램 문의 <span id="contact-ig-text">@shim.restore.ch</span></a>
+          <span class="contact-pending" id="contact-phone-pending" hidden>전화 문의 준비 중</span>
+          <span class="contact-pending" id="contact-ig-pending" hidden>인스타그램 문의 준비 중</span>
+        </div>
       </div>
     </div>
   </section>
@@ -1788,8 +2042,13 @@ button{font:inherit;color:inherit}
           <div class="info-cards">
             <div class="info-card">
               <span class="info-label">전화 문의</span>
-              <p class="pending">확인 후 반영</p><br>
-              <span class="tag">전화번호 자리표시자</span>
+              <p id="phone-value"><a href="tel:031-269-7166">031-269-7166</a></p>
+              <small>전화로 바로 문의하실 수 있습니다.</small>
+            </div>
+            <div class="info-card">
+              <span class="info-label">인스타그램 문의</span>
+              <p id="ig-value"><a href="https://www.instagram.com/shim.restore.ch/" target="_blank" rel="noopener">@shim.restore.ch ↗</a></p>
+              <small>인스타그램 DM으로 문의를 남겨 주세요.</small>
             </div>
             <div class="info-card">
               <span class="info-label">유튜브 채널</span>
@@ -1859,7 +2118,7 @@ button{font:inherit;color:inherit}
       </div>
       <div>
         <strong>SHIM RESTORE CHURCH · SINCE 1986</strong>
-        <p>경기도 수원시 장안구 정자천로134번길 42 (정자동)<br>담임목사 윤상영</p>
+        <p>경기도 수원시 장안구 정자천로134번길 42 (정자동)<br>담임목사 윤상영 · 전화 <a id="footer-phone" href="tel:031-269-7166">031-269-7166</a> · 인스타그램 <a id="footer-ig" href="https://www.instagram.com/shim.restore.ch/" target="_blank" rel="noopener">@shim.restore.ch</a></p>
       </div>
     </div>
     <nav class="footer-nav" aria-label="하단 메뉴">
@@ -1874,7 +2133,7 @@ button{font:inherit;color:inherit}
   </div>
   <div class="wrap footer-bottom">
     <span>© 2026 쉼의교회 Shim Restore Church.</span>
-    <span>1차 로컬 시안 · 소개 문구 · 인사말 · 약력은 확인 후 확정됩니다.</span>
+    <span id="footer-note">함께 할 50년, 다가 올 100년 · 문의는 전화와 인스타그램으로 받습니다.</span>
   </div>
 </footer>
 
@@ -1897,22 +2156,27 @@ button{font:inherit;color:inherit}
 /* =========================================================
    기관·행정 : 기관 선택 + 행사(사진) / 회의록 / 지출·수입(엑셀 스타일 표)
    · 행사 안내·사진 = 공개 영역 (등록·수정·삭제는 임원 모드에서만)
-   · 회의록 · 지출/수입 = 임원 잠금(시안 테스트 코드 1986) 뒤 비공개
-   정적 HTML + localStorage + sessionStorage + 순수 JS (외부 CDN 없음)
+   · 회의록 · 지출/수입 · 전체 재정 현황 · 월말/연말 결산 = 서버 임원 인증 뒤 비공개
+   교회 서버(Google Apps Script + Google Sheets + Google Drive) 연동
    ========================================================= */
 (function(){
   'use strict';
 
-  var STORE_KEY = 'shim-rest-church-org-v1';
-  var OFFICER_KEY = 'shim-rest-church-officer-v1';
-  var OFFICER_CODE = '1986'; /* 시안 확인용 테스트 코드 — 실제 공개 시 서버 인증으로 교체 필요 */
+  var API_URL = 'https://script.google.com/macros/s/AKfycbxT4om716y-zHEkPXXjlf3ml52_uVVXgVWuBHScfpTLhCBifh12ypnjZsVbWhHjOrLGGw/exec';
+  var STORE_KEY = 'shim-rest-church-prefs-v1'; /* 기관·탭 선택만 이 기기에 저장 */
+  var OFFICER_KEY = 'shim-rest-church-officer-v1'; /* 탭 세션에만 임원 인증 유지 */
   var MAX_PHOTOS = 6;
+  var serverOnline = false;
+  var siteSettings = {};
+  var officerPin = null;
+  var serverFinanceIds = {}; /* orgId -> { financeId: true } */
 
   var TABS = {
     event:    { label:'행사 안내', printTitle:'행사 안내' },
     meeting:  { label:'회의록',   printTitle:'회의록' },
     finance:  { label:'지출·수입', printTitle:'지출·수입 내역' },
-    overview: { label:'전체 재정 현황', printTitle:'전체 재정 현황' }
+    overview: { label:'전체 재정 현황', printTitle:'전체 재정 현황' },
+    settle:   { label:'월말·연말 결산', printTitle:'월말·연말 결산' }
   };
   var ORGS = [
     { id:'women1', name:'1여전도회', group:'전도회' },
@@ -1927,14 +2191,16 @@ button{font:inherit;color:inherit}
     { id:'build',   name:'건축부', group:'재정·사역부서' },
     { id:'scholar', name:'장학부', group:'재정·사역부서' },
     { id:'mission', name:'선교부', group:'재정·사역부서' },
-    { id:'seed',    name:'씨앗부', group:'재정·사역부서' }
+    { id:'nurture', name:'양육부', group:'재정·사역부서' },
+    { id:'choir',   name:'성가대', group:'재정·사역부서' },
+    { id:'awake',   name:'어웨이크 싱어즈', group:'재정·사역부서' }
   ];
 
   /* 재정·사역부서 : 수입/지출 추천 항목 (직접 입력은 항상 가능) */
   var FIN_PRESETS = {
     finance: {
       income:  ['예배헌금', '십일조', '감사', '일천번제', '절기헌금'],
-      expense: ['건축부 지원', '장학부 지원', '선교부 지원', '씨앗부 지원', '예배·사역비', '관리·운영비']
+      expense: ['건축부 지원', '장학부 지원', '선교부 지원', '양육부 지원', '성가대 지원', '어웨이크 싱어즈 지원', '예배·사역비', '관리·운영비']
     },
     build: {
       income:  ['건축헌금', '재정부 지원', '특별후원'],
@@ -1948,9 +2214,17 @@ button{font:inherit;color:inherit}
       income:  ['선교헌금', '재정부 지원', '지정후원'],
       expense: ['해외선교비', '국내선교비', '선교사 후원']
     },
-    seed: {
-      income:  ['씨앗헌금', '재정부 지원', '후원금'],
-      expense: ['구제·나눔', '전도·사역비', '행사비']
+    nurture: {
+      income:  ['양육헌금', '재정부 지원', '후원금'],
+      expense: ['양육교재·교구', '양육 행사비', '구제·나눔']
+    },
+    choir: {
+      income:  ['찬양헌금', '재정부 지원', '지정후원'],
+      expense: ['악보·음원', '찬양대 행사비', '음향·악기 관리']
+    },
+    awake: {
+      income:  ['찬양헌금', '재정부 지원', '후원금'],
+      expense: ['악보·음원', '찬양사역·공연비', '음향·장비']
     }
   };
   var DONATION_ITEMS = ['예배헌금', '십일조', '감사', '일천번제', '절기헌금']; /* 재정부 수입 헌금 소계 기준 */
@@ -1969,6 +2243,7 @@ button{font:inherit;color:inherit}
   var state = { version:1, org:'women1', tab:'event', data:{} };
   var isOfficer = false;
   var pendingPhotos = [];
+  var settleKind = 'month';
 
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function esc(v){
@@ -1978,12 +2253,16 @@ button{font:inherit;color:inherit}
   }
   function newFinRow(){ return { id: uid(), date:'', type:'income', item:'', amount:'', memo:'' }; }
   function emptyOrg(){ return { events:[], meetings:[], finance:[] }; }
-  function ensureOrg(id){
+  function bucket(id){
     if (!state.data[id]) state.data[id] = emptyOrg();
     var d = state.data[id];
     if (!Array.isArray(d.events)) d.events = [];
     if (!Array.isArray(d.meetings)) d.meetings = [];
     if (!Array.isArray(d.finance)) d.finance = [];
+    return d;
+  }
+  function ensureOrg(id){
+    var d = bucket(id);
     if (!d.finance.length) d.finance.push(newFinRow()); /* 표에 빈 행이 항상 하나는 있도록 */
     return d;
   }
@@ -2038,37 +2317,298 @@ button{font:inherit;color:inherit}
   }
 
   /* ---------- 임원 세션 (같은 탭에서만 유지 · 탭을 닫으면 다시 잠금) ---------- */
-  function loadOfficer(){
-    try { isOfficer = sessionStorage.getItem(OFFICER_KEY) === '1'; } catch (e) { isOfficer = false; }
+  function loadOfficerPin(){
+    try { officerPin = sessionStorage.getItem(OFFICER_KEY) || null; } catch (e) { officerPin = null; }
+    return officerPin;
   }
-  function storeOfficer(){
-    try {
-      if (isOfficer) sessionStorage.setItem(OFFICER_KEY, '1');
-      else sessionStorage.removeItem(OFFICER_KEY);
-    } catch (e) { /* sessionStorage를 못 쓰면 새로고침 시 다시 잠김 */ }
+  function clearOfficerPin(){
+    officerPin = null;
+    try { sessionStorage.removeItem(OFFICER_KEY); } catch (e) {}
   }
 
-  /* ---------- 저장 / 불러오기 ---------- */
+  /* ---------- 화면 기본값 스냅숏 (서버 설정이 비어 있을 때 되돌릴 원래 문구) ---------- */
+  var DEFAULTS = {};
+  function captureDefaults(){
+    ['about-desc','pastor-greeting-text','pastor-bio','pastor-greeting-tag','sermon-kicker','sermon-title-text','sermon-passage','sermon-badge','sermon-thumb','sermon-youtube-link','hero-sunday-am','hero-chip-main','hero-chip-note','worship-am','worship-pm','worship-wed','worship-fri','worship-dawn','phone-value','ig-value','contact-phone','contact-phone-text','contact-ig','contact-ig-text','footer-phone','footer-ig','band-text','band-status','band-link'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) DEFAULTS[id] = { html: el.innerHTML, text: el.textContent, href: el.getAttribute('href'), src: el.getAttribute('src') };
+    });
+  }
+
+  /* ---------- 서버 통신 (GET 은 JSONP 폴백 포함, POST 는 text/plain JSON) ---------- */
+  function apiGet(params){
+    var qs = Object.keys(params).map(function(k){ return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(API_URL + '?' + qs, { method:'GET', redirect:'follow', cache:'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function(){ return jsonpGet(params); });
+  }
+  function jsonpGet(params){
+    return new Promise(function(resolve, reject){
+      var cb = '__shimApi' + Date.now().toString(36) + Math.floor(Math.random() * 1e6);
+      var timer = setTimeout(function(){ clean(); reject(new Error('TIMEOUT')); }, 20000);
+      function clean(){ clearTimeout(timer); try { delete window[cb]; } catch (e) { window[cb] = undefined; } var sc = document.getElementById(cb); if (sc && sc.parentNode) sc.parentNode.removeChild(sc); }
+      window[cb] = function(data){ clean(); resolve(data); };
+      var qs = Object.keys(params).map(function(k){ return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+      var s = document.createElement('script');
+      s.id = cb; s.async = true;
+      s.src = API_URL + '?' + qs + '&callback=' + cb;
+      s.onerror = function(){ clean(); reject(new Error('NETWORK')); };
+      document.head.appendChild(s);
+    });
+  }
+  function apiPost(payload){
+    var body = {};
+    Object.keys(payload).forEach(function(k){ body[k] = payload[k]; });
+    if (!body.pin) body.pin = officerPin || '';
+    return fetch(API_URL, { method:'POST', redirect:'follow', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+
+  /* ---------- 서버 데이터 → 화면 데이터 ---------- */
+  function orgById(id){
+    for (var i = 0; i < ORGS.length; i++) if (ORGS[i].id === id) return ORGS[i];
+    return { id: id, name: id, group: '재정·사역부서' };
+  }
+  function eventFromServer(e){
+    return { id:e.id, name:e.title || '', when:e.date || '', place:e.place || '', owner:e.owner || '', desc:e.summary || '', photos: Array.isArray(e.photos) ? e.photos : [] };
+  }
+  function minuteFromServer(m){
+    return { id:m.id, date:m.date || '', attendees:m.attendees || '', hymn:m.hymn || '', prayer:m.prayer || '', agenda:m.agenda || '', decisions:m.decision || '' };
+  }
+  function financeFromServer(f){
+    return { id:f.id, date:f.date || '', type:f.type === 'expense' ? 'expense' : 'income', item:f.category || '', amount:(f.amount === 0 || f.amount) ? String(f.amount) : '', memo:f.memo || '' };
+  }
+  function isFilledRow(f){
+    return String(f.item || '').trim() !== '' || Number(f.amount) > 0 || String(f.date || '').trim() !== '';
+  }
+  function applyPublicData(res){
+    if (!res || !res.ok) return;
+    siteSettings = res.settings || {};
+    applySiteSettings(siteSettings);
+    ORGS.forEach(function(o){ bucket(o.id).events = []; });
+    (res.events || []).forEach(function(raw){
+      var orgId = orgById(raw.org_id).id;
+      bucket(orgId).events.push(eventFromServer(raw));
+    });
+    ORGS.forEach(function(o){ bucket(o.id).events.reverse(); });
+  }
+  function applyAdminData(res){
+    if (!res || !res.ok) return;
+    siteSettings = res.settings || {};
+    applySiteSettings(siteSettings);
+    ORGS.forEach(function(o){ var d = bucket(o.id); d.events = []; d.meetings = []; d.finance = []; });
+    serverFinanceIds = {};
+    (res.events || []).forEach(function(raw){ bucket(orgById(raw.org_id).id).events.push(eventFromServer(raw)); });
+    (res.minutes || []).forEach(function(raw){ bucket(orgById(raw.org_id).id).meetings.push(minuteFromServer(raw)); });
+    (res.finance || []).forEach(function(raw){
+      var f = financeFromServer(raw);
+      var orgId = orgById(raw.org_id).id;
+      if (!serverFinanceIds[orgId]) serverFinanceIds[orgId] = {};
+      serverFinanceIds[orgId][f.id] = true;
+      bucket(orgId).finance.push(f);
+    });
+    ORGS.forEach(function(o){
+      var d = bucket(o.id);
+      d.events.reverse(); d.meetings.reverse();
+      if (!d.finance.length) d.finance.push(newFinRow());
+    });
+  }
+
+  /* ---------- 홈페이지 기본정보 (site_settings) ---------- */
+  function txt(el, v){ if (el) el.textContent = v == null ? '' : v; }
+  function youtubeId(url){
+    var s = String(url || '').trim();
+    var m = s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{6,})/);
+    if (m) return m[1];
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    return '';
+  }
+  function fmtDotDate(iso){
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return String(iso || '').trim();
+    return m[1] + '. ' + Number(m[2]) + '. ' + Number(m[3]) + '.';
+  }
+  function splitPeriod(str){
+    var s = String(str || '').trim();
+    var m = s.match(/^(오전|오후|새벽)?\s*(.*)$/);
+    return { period: (m && m[1]) || '', time: ((m && m[2]) || s).trim() };
+  }
+  function igInfo(raw){
+    var v = String(raw || '').trim();
+    if (!v) return null;
+    var url = v;
+    if (v.charAt(0) === '@') url = 'https://www.instagram.com/' + v.slice(1).replace(/\/+$/, '') + '/';
+    else if (!/^https?:\/\//i.test(v)) url = 'https://www.instagram.com/' + v.replace(/^\/+/, '').replace(/\/+$/, '') + '/';
+    var m = url.match(/instagram\.com\/([^\/?#]+)/i);
+    var handle = m ? '@' + m[1] : v;
+    return { url: url, handle: handle };
+  }
+
+  function applySiteSettings(s){
+    s = s || {};
+    function def(id){ return DEFAULTS[id] || { html:'', text:'', href:null, src:null }; }
+    /* 교회 소개 */
+    var aboutDesc = document.getElementById('about-desc');
+    if (aboutDesc) { var about = String(s.about_lead || '').trim(); if (about) aboutDesc.textContent = about; else aboutDesc.innerHTML = def('about-desc').html; }
+    /* 이번 주 설교 */
+    var ytId = youtubeId(s.sermon_youtube);
+    var title = String(s.sermon_title || '').trim();
+    var passage = String(s.sermon_passage || '').trim();
+    var dot = fmtDotDate(s.sermon_date);
+    var kicker = document.getElementById('sermon-kicker');
+    if (kicker) kicker.textContent = title ? ((dot ? dot + ' ' : '') + '주일예배') : def('sermon-kicker').text;
+    var titleEl = document.getElementById('sermon-title-text');
+    if (titleEl) titleEl.textContent = title || def('sermon-title-text').text;
+    var passEl = document.getElementById('sermon-passage');
+    if (passEl) passEl.textContent = passage || def('sermon-passage').text;
+    var badgeEl = document.getElementById('sermon-badge');
+    if (badgeEl) badgeEl.textContent = title ? ('최신 설교' + (dot ? ' · ' + dot : '')) : def('sermon-badge').text;
+    var playBtn = document.getElementById('sermon-play');
+    if (playBtn && ytId) {
+      playBtn.setAttribute('data-embed', ytId);
+      playBtn.setAttribute('data-title', (dot ? dot + ' ' : '') + (title || '') + (passage ? ' (' + passage + ')' : '') + ' — 윤상영 목사');
+      playBtn.setAttribute('aria-label', '설교 영상 재생 — ' + (dot ? dot + ' ' : '') + (title || ''));
+    }
+    var ytLink = document.getElementById('sermon-youtube-link');
+    if (ytLink) ytLink.href = /^https?:\/\//i.test(String(s.sermon_youtube || '')) ? s.sermon_youtube : def('sermon-youtube-link').href;
+    var media = document.getElementById('sermon-media');
+    var thumb = document.getElementById('sermon-thumb');
+    if (media && thumb) {
+      var baseSrc = def('sermon-thumb').src;
+      var wantSrc = ytId && ytId !== 'X9JLfUI08iI' ? ('https://i.ytimg.com/vi/' + encodeURIComponent(ytId) + '/hqdefault.jpg') : baseSrc;
+      if (media.classList.contains('is-playing') && thumb.getAttribute('src') !== wantSrc) {
+        var fr = media.querySelector('iframe'); if (fr) fr.parentNode.removeChild(fr);
+        media.classList.remove('is-playing');
+      }
+      if (thumb.getAttribute('src') !== wantSrc) {
+        thumb.onerror = function(){ this.onerror = null; this.src = ytId ? ('https://i.ytimg.com/vi/' + encodeURIComponent(ytId) + '/hqdefault.jpg') : baseSrc; };
+        thumb.src = wantSrc;
+      }
+      if (ytId) thumb.alt = (dot ? dot + ' ' : '') + (title || '') + ' 설교 썸네일' + (passage ? ' — ' + passage : '');
+    }
+    /* 담임목사 인사말 · 약력 */
+    var greetEl = document.getElementById('pastor-greeting-text');
+    var greetTag = document.getElementById('pastor-greeting-tag');
+    var greet = String(s.pastor_greeting || '').trim();
+    if (greetEl) greetEl.textContent = greet || def('pastor-greeting-text').text;
+    if (greetTag) greetTag.hidden = !!greet;
+    var bioEl = document.getElementById('pastor-bio');
+    var bio = String(s.pastor_bio || '').trim();
+    if (bioEl) bioEl.textContent = bio || def('pastor-bio').text;
+    /* 예배 시간 */
+    function setWorship(id, raw, whenWord){
+      var el = document.getElementById(id); if (!el) return;
+      var v = String(raw || '').trim();
+      if (!v) { el.innerHTML = def(id).html; return; }
+      var p = splitPeriod(v);
+      var html = '';
+      if (whenWord) html += '<span class="when">' + esc(whenWord) + '</span> ';
+      if (p.period) html += esc(p.period) + ' ';
+      html += '<strong>' + esc(p.time) + '</strong>';
+      el.innerHTML = html;
+    }
+    setWorship('worship-am', s.worship_sunday_am, '주일');
+    setWorship('worship-pm', s.worship_sunday_pm, '주일');
+    setWorship('worship-wed', s.worship_wed, '수요일');
+    setWorship('worship-fri', s.worship_fri, '금요일');
+    setWorship('worship-dawn', s.worship_dawn, '매일');
+    var amRaw = String(s.worship_sunday_am || '').trim();
+    var pmRaw = String(s.worship_sunday_pm || '').trim();
+    var heroAm = document.getElementById('hero-sunday-am');
+    if (heroAm) heroAm.textContent = amRaw ? ('주일 ' + amRaw) : def('hero-sunday-am').text;
+    var chipMain = document.getElementById('hero-chip-main');
+    if (chipMain) chipMain.textContent = amRaw ? ('주일 ' + amRaw) : def('hero-chip-main').text;
+    var chipNote = document.getElementById('hero-chip-note');
+    if (chipNote) {
+      if (!pmRaw && !s.worship_wed && !s.worship_fri && !s.worship_dawn) chipNote.textContent = def('hero-chip-note').text;
+      else {
+        var stripAp = function(x){ return String(x || '').trim().replace(/^(오전|오후)\s*/, ''); };
+        var parts = [];
+        if (pmRaw) parts.push('주일 ' + pmRaw);
+        if (s.worship_wed) parts.push('수요 ' + stripAp(s.worship_wed));
+        if (s.worship_fri) parts.push('금 ' + stripAp(s.worship_fri));
+        if (s.worship_dawn) parts.push(String(s.worship_dawn).trim());
+        chipNote.textContent = parts.join(' · ');
+      }
+    }
+    /* 전화번호 */
+    var phone = String(s.phone || '').trim();
+    var telHref = 'tel:' + phone.replace(/[^0-9+]/g, '');
+    var phoneEl = document.getElementById('phone-value');
+    if (phoneEl) phoneEl.innerHTML = phone ? ('<a href="' + esc(telHref) + '">' + esc(phone) + '</a>') : '<span class="pending">준비 중</span>';
+    var cp = document.getElementById('contact-phone');
+    if (cp) { cp.hidden = !phone; if (phone) cp.setAttribute('href', telHref); }
+    var cpt = document.getElementById('contact-phone-text');
+    if (cpt) cpt.textContent = phone || def('contact-phone-text').text;
+    var cpp = document.getElementById('contact-phone-pending');
+    if (cpp) cpp.hidden = !!phone;
+    var fp = document.getElementById('footer-phone');
+    if (fp) { fp.hidden = !phone; if (phone) { fp.setAttribute('href', telHref); fp.textContent = phone; } }
+    /* 인스타그램 */
+    var ig = igInfo(s.instagram_url);
+    var igEl = document.getElementById('ig-value');
+    if (igEl) igEl.innerHTML = ig ? ('<a href="' + esc(ig.url) + '" target="_blank" rel="noopener">' + esc(ig.handle) + ' ↗</a>') : '<span class="pending">준비 중</span>';
+    var ci = document.getElementById('contact-ig');
+    if (ci) { ci.hidden = !ig; if (ig) ci.setAttribute('href', ig.url); }
+    var cit = document.getElementById('contact-ig-text');
+    if (cit) cit.textContent = ig ? ig.handle : def('contact-ig-text').text;
+    var cip = document.getElementById('contact-ig-pending');
+    if (cip) cip.hidden = !!ig;
+    var fi = document.getElementById('footer-ig');
+    if (fi) { fi.hidden = !ig; if (ig) { fi.setAttribute('href', ig.url); fi.textContent = ig.handle; } }
+    /* 네이버 밴드 */
+    var bandUrl = String(s.band_url || '').trim();
+    var bandOk = /^https?:\/\//i.test(bandUrl);
+    var bandLink = document.getElementById('band-link');
+    if (bandLink) { bandLink.hidden = !bandOk; if (bandOk) bandLink.setAttribute('href', bandUrl); }
+    var bandStatus = document.getElementById('band-status');
+    if (bandStatus) bandStatus.textContent = bandOk ? '공개 밴드 연결됨' : def('band-status').text;
+    var bandText = document.getElementById('band-text');
+    if (bandText) bandText.textContent = bandOk ? '교회 소식과 사진을 네이버 밴드에서 나누고 있습니다. 아래 버튼으로 바로 이동하세요.' : def('band-text').text;
+  }
+
+  /* ---------- 관리자 기본정보 폼 ---------- */
+  var SETTING_FIELDS = [
+    ['sa-sermon-title', 'sermon_title'], ['sa-sermon-passage', 'sermon_passage'], ['sa-sermon-date', 'sermon_date'], ['sa-sermon-youtube', 'sermon_youtube'],
+    ['sa-about-lead', 'about_lead'], ['sa-pastor-greeting', 'pastor_greeting'], ['sa-pastor-bio', 'pastor_bio'],
+    ['sa-w-am', 'worship_sunday_am'], ['sa-w-pm', 'worship_sunday_pm'], ['sa-w-wed', 'worship_wed'], ['sa-w-fri', 'worship_fri'], ['sa-w-dawn', 'worship_dawn'],
+    ['sa-phone', 'phone'], ['sa-instagram', 'instagram_url'], ['sa-band', 'band_url']
+  ];
+  function fillSettingsForm(){
+    SETTING_FIELDS.forEach(function(pair){
+      var el = document.getElementById(pair[0]); if (!el) return;
+      var v = siteSettings[pair[1]];
+      el.value = v == null ? '' : v;
+    });
+    var d = document.getElementById('sa-sermon-date');
+    if (d && siteSettings.sermon_date) d.value = String(siteSettings.sermon_date).slice(0, 10);
+    var errEl = document.getElementById('site-settings-error'); if (errEl) errEl.textContent = '';
+    var stEl = document.getElementById('site-settings-status'); if (stEl) stEl.textContent = '';
+  }
+  function collectSettingsForm(){
+    var out = {};
+    SETTING_FIELDS.forEach(function(pair){
+      var el = document.getElementById(pair[0]); if (!el) return;
+      out[pair[1]] = String(el.value || '').trim();
+    });
+    if (out.instagram_url) { var ig = igInfo(out.instagram_url); if (ig) out.instagram_url = ig.url; }
+    return out;
+  }
+
+  /* ---------- 저장 / 불러오기 (기기의 기관·탭 선택만 저장) ---------- */
   function setSaveBadge(text){ var el = document.getElementById('save-badge-text'); if (el) el.textContent = text; }
   function load(){
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (!raw) return;
       var parsed = JSON.parse(raw);
-      if (parsed && parsed.data && typeof parsed.data === 'object') {
-        state.data = parsed.data;
-        if (parsed.org && ORGS.some(function(o){ return o.id === parsed.org; })) state.org = parsed.org;
-        if (parsed.tab && TABS[parsed.tab]) state.tab = parsed.tab;
-      }
+      if (parsed && parsed.org && ORGS.some(function(o){ return o.id === parsed.org; })) state.org = parsed.org;
+      if (parsed && parsed.tab && TABS[parsed.tab]) state.tab = parsed.tab;
     } catch (e) { /* 저장소를 못 쓰는 환경은 메모리로만 동작 */ }
   }
   function save(){
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; }
-    catch (e) {
-      setSaveBadge('현재 화면에서만 임시 유지 · 새로고침 시 사라질 수 있음');
-      toast('브라우저 저장 공간이 부족해 저장하지 못했습니다. 사진 수를 줄여 주세요.');
-      return false;
-    }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ org: state.org, tab: state.tab })); } catch (e) {}
+    return true;
   }
 
   /* ---------- 토스트 ---------- */
@@ -2126,18 +2666,19 @@ button{font:inherit;color:inherit}
     updateTabUI();
   }
   function isLockedTab(){
-    return !isOfficer && (state.tab === 'meeting' || state.tab === 'finance' || state.tab === 'overview');
+    return !isOfficer && (state.tab === 'meeting' || state.tab === 'finance' || state.tab === 'overview' || state.tab === 'settle');
   }
   function updateTabUI(){
     var locked = !isOfficer;
     var overviewOn = state.tab === 'overview';
+    var settleOn = state.tab === 'settle';
     tabButtons.forEach(function(btn, i){
       var on = btn.getAttribute('data-tab') === state.tab;
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
       btn.setAttribute('tabindex', (on || (overviewOn && i === 0)) ? '0' : '-1');
     });
     var lockTab = isLockedTab();
-    ['event','meeting','finance','overview'].forEach(function(t){
+    ['event','meeting','finance','overview','settle'].forEach(function(t){
       var p = document.getElementById('panel-' + t);
       if (!p) return;
       if (t === state.tab && !lockTab) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
@@ -2150,6 +2691,14 @@ button{font:inherit;color:inherit}
     }
     var ovLock = document.getElementById('all-fin-open-lock');
     if (ovLock) ovLock.hidden = !locked;
+    /* 월말·연말 결산 버튼 상태 */
+    var stBtn = document.getElementById('settle-open');
+    if (stBtn) {
+      stBtn.setAttribute('aria-pressed', settleOn ? 'true' : 'false');
+      stBtn.classList.toggle('is-active', settleOn);
+    }
+    var stLock = document.getElementById('settle-open-lock');
+    if (stLock) stLock.hidden = !locked;
     /* 임원 잠금 화면 */
     var lock = document.getElementById('org-lock');
     if (lock) {
@@ -2157,11 +2706,14 @@ button{font:inherit;color:inherit}
         lock.removeAttribute('hidden');
         var isMeeting = state.tab === 'meeting';
         var isOverview = state.tab === 'overview';
+        var isSettle = state.tab === 'settle';
         var lt = document.getElementById('lock-title');
         var ld = document.getElementById('lock-desc');
-        if (lt) lt.textContent = isOverview ? '전체 재정 현황 · 임원 전용' : isMeeting ? '회의록 · 임원 전용' : '지출·수입 · 임원 전용';
+        if (lt) lt.textContent = isOverview ? '전체 재정 현황 · 임원 전용' : isSettle ? '월말·연말 결산 · 임원 전용' : isMeeting ? '회의록 · 임원 전용' : '지출·수입 · 임원 전용';
         if (ld) ld.textContent = isOverview
           ? '전체 재정 현황은 모든 기관·부서의 수입·지출을 합산해 보여 주는 교회 임원 전용 화면입니다. 임원 비밀번호를 입력하면 열립니다.'
+          : isSettle
+          ? '월말·연말 결산은 15개 기관·부서의 지출·수입을 월별·연도별로 정리한 교회 임원 전용 결산서입니다. 임원 비밀번호를 입력하면 열립니다.'
           : isMeeting
           ? '회의록은 교회 임원만 열람하고 작성할 수 있습니다. 임원 비밀번호를 입력하면 열립니다.'
           : '지출·수입 내역은 교회 임원만 열람하고 작성할 수 있습니다. 임원 비밀번호를 입력하면 열립니다.';
@@ -2189,6 +2741,9 @@ button{font:inherit;color:inherit}
     if (chip) chip.hidden = locked;
     if (loginBtn) loginBtn.hidden = !locked;
     if (logoutBtn) logoutBtn.hidden = locked;
+    /* 홈페이지 기본정보 관리 패널: 임원 로그인 후에만 표시 */
+    var siteAdmin = document.getElementById('site-admin');
+    if (siteAdmin) siteAdmin.hidden = locked;
     if (orgApp) orgApp.classList.toggle('is-locked', locked);
   }
 
@@ -2232,6 +2787,10 @@ button{font:inherit;color:inherit}
       if (el) { el.textContent = '0원'; el.classList.remove('neg'); }
     });
     var oem = document.getElementById('all-fin-empty'); if (oem) oem.setAttribute('hidden', '');
+    /* 월말·연말 결산도 잠금 상태에서는 DOM에서 지운다 */
+    ['sm-org-tbody','sm-org-tfoot','sy-org-tbody','sy-org-tfoot','sy-month-tbody','sy-month-tfoot'].forEach(function(id){ var el = document.getElementById(id); if (el) el.innerHTML = ''; });
+    ['sm-carry','sm-income','sm-expense','sm-balance','sy-income','sy-expense','sy-balance','sy-carry'].forEach(function(id){ var el = document.getElementById(id); if (el) { el.textContent = '0원'; el.classList.remove('neg'); } });
+    ['sm-donation-chips','sy-donation-chips'].forEach(function(id){ var el = document.getElementById(id); if (el) el.innerHTML = ''; });
     closeItemMenu();
     var ps = document.getElementById('print-sheet'); if (ps) ps.innerHTML = '';
   }
@@ -2251,6 +2810,7 @@ button{font:inherit;color:inherit}
       renderMeetings(d.meetings);
       renderFinance(d.finance);
       renderOverview();
+      if (state.tab === 'settle') renderSettle();
     } else {
       clearSensitiveViews();
     }
@@ -2263,7 +2823,7 @@ button{font:inherit;color:inherit}
     document.getElementById('count-event').textContent = c0.events;
     document.getElementById('count-meeting').textContent = c0.meetings;
     document.getElementById('count-finance').textContent = c0.finance;
-    if (isOfficer) renderOverview();
+    if (isOfficer) { renderOverview(); if (state.tab === 'settle') renderSettle(); }
     renderOrgBadges();
   }
 
@@ -2410,6 +2970,53 @@ button{font:inherit;color:inherit}
   }
 
   /* 셀을 눌러 바로 입력하면 즉시 상태 · 합계 · 저장 반영 (재렌더 없이 포커스 유지) */
+  /* ---------- 지출·수입 서버 저장 (입력 후 잠시 멈추면 자동 저장) ---------- */
+  var finSyncTimers = {};
+  function serverFinanceIdMap(orgId){
+    if (!serverFinanceIds[orgId]) serverFinanceIds[orgId] = {};
+    return serverFinanceIds[orgId];
+  }
+  function flashSaved(){
+    if (!serverOnline) return;
+    var el = document.getElementById('save-badge-text');
+    if (el) el.textContent = '저장됨 · 교회 서버(Google Sheets)에 반영';
+  }
+  function scheduleFinanceSync(orgId, rowId){
+    if (!isOfficer) return;
+    var key = orgId + ':' + rowId;
+    if (finSyncTimers[key]) clearTimeout(finSyncTimers[key]);
+    finSyncTimers[key] = setTimeout(function(){ delete finSyncTimers[key]; syncFinanceRow(orgId, rowId); }, 600);
+  }
+  function deleteFinanceOnServer(orgId, rowId){
+    var ids = serverFinanceIdMap(orgId);
+    if (!ids[rowId]) return;
+    apiPost({ action:'delete_finance', id: rowId }).then(function(res){
+      if (res && res.ok) delete ids[rowId];
+    }).catch(function(){});
+  }
+  function syncFinanceRow(orgId, rowId){
+    if (!isOfficer) return;
+    var d = bucket(orgId);
+    var row = null;
+    for (var i = 0; i < d.finance.length; i++) if (d.finance[i].id === rowId) { row = d.finance[i]; break; }
+    var ids = serverFinanceIdMap(orgId);
+    if (!row) { if (ids[rowId]) deleteFinanceOnServer(orgId, rowId); return; }
+    if (!isFilledRow(row)) { if (ids[rowId]) deleteFinanceOnServer(orgId, rowId); return; }
+    var org = orgById(orgId);
+    apiPost({ action:'save_finance', finance: {
+      id: row.id, org_id: org.id, org_name: org.name, date: row.date || '',
+      type: row.type === 'expense' ? 'expense' : 'income', category: row.item || '',
+      description: '', amount: Number(row.amount) || 0, memo: row.memo || ''
+    }}).then(function(res){
+      if (!res || !res.ok) throw new Error((res && res.error) || 'SAVE_FAILED');
+      ids[row.id] = true;
+      flashSaved();
+    }).catch(function(){
+      toast('지출·수입을 서버에 저장하지 못했습니다. 잠시 후 다시 입력해 주세요.');
+      setSaveBadge('서버 저장 실패 · 연결 상태를 확인해 주세요');
+    });
+  }
+
   function onFinEdit(e){
     if (!isOfficer) return;
     var el = e.target;
@@ -2431,6 +3038,7 @@ button{font:inherit;color:inherit}
     }
     if (field === 'type') row.classList.toggle('is-expense', el.value === 'expense');
     save();
+    scheduleFinanceSync(state.org, id);
     updateFinTotals(d.finance);
     updateCountsOnly();
   }
@@ -2565,6 +3173,7 @@ button{font:inherit;color:inherit}
     target.type = type === 'expense' ? 'expense' : 'income';
     target.item = item;
     save();
+    scheduleFinanceSync(state.org, target.id);
     renderFinance(d.finance);
     updateCountsOnly();
     var amt = finTbody.querySelector('tr.fin-row[data-id="' + target.id + '"] [data-field="amount"]');
@@ -2708,33 +3317,106 @@ button{font:inherit;color:inherit}
     });
   }
 
-  /* ---------- 임원 잠금 / 해제 ---------- */
+  /* ---------- 서버에서 불러오기 ---------- */
+  function updateSaveBadge(){
+    if (!serverOnline) return setSaveBadge('교회 서버 연결 중…');
+    setSaveBadge(isOfficer ? '교회 서버(Google Sheets)와 동기화됨 · 자동 저장' : '공개 정보 · 교회 서버(Google Sheets)에서 불러옴');
+  }
+  function pullPublic(){
+    return apiGet({ action:'public' }).then(function(res){
+      if (!res || !res.ok) throw new Error((res && res.error) || 'PUBLIC_LOAD_FAILED');
+      serverOnline = true;
+      applyPublicData(res);
+      updateSaveBadge();
+      renderAll();
+      return res;
+    }).catch(function(){
+      serverOnline = false;
+      setSaveBadge('서버에 연결하지 못했습니다 · 새로고침 후 다시 시도해 주세요');
+      return null;
+    });
+  }
+  function pullAdmin(){
+    if (!officerPin) return Promise.resolve(null);
+    return apiGet({ action:'admin', pin: officerPin }).then(function(res){
+      if (!res || !res.ok) {
+        if (res && res.error === 'INVALID_PIN') {
+          clearOfficerPin(); isOfficer = false; renderAll();
+          toast('임원 인증이 만료되었습니다. 다시 로그인해 주세요.');
+        }
+        return null;
+      }
+      serverOnline = true;
+      isOfficer = true;
+      applyAdminData(res);
+      updateSaveBadge();
+      renderAll();
+      fillSettingsForm();
+      return res;
+    }).catch(function(){ return null; });
+  }
+  function refreshAll(){
+    return pullPublic().then(function(){ return isOfficer || officerPin ? pullAdmin() : null; });
+  }
+
+  /* ---------- 임원 잠금 / 해제 (서버 인증) ---------- */
   var lockForm = document.getElementById('lock-form');
   var lockError = document.getElementById('lock-error');
   function setOfficer(v){
     isOfficer = !!v;
-    storeOfficer();
     if (!isOfficer) {
+      clearOfficerPin();
       var ps = document.getElementById('print-sheet'); if (ps) ps.innerHTML = '';
       if (lockError) lockError.textContent = '';
+      /* 잠그면 서버에서 받아 둔 임원 전용 데이터(회의록·지출/수입·결산)를 메모리에서 지운다 */
+      ORGS.forEach(function(o){ var d = bucket(o.id); d.meetings = []; d.finance = []; });
+      serverFinanceIds = {};
+      if (state.tab === 'settle' || state.tab === 'overview' || state.tab === 'meeting' || state.tab === 'finance') { state.tab = 'event'; save(); }
+      updateSaveBadge();
+    } else if (onOfficerReady) {
+      updateSaveBadge();
     }
     renderAll();
+    if (isOfficer) fillSettingsForm();
   }
+  var onOfficerReady = false;
   if (lockForm) {
     lockForm.addEventListener('submit', function(e){
       e.preventDefault();
       var input = document.getElementById('lock-code');
       var code = String(input.value || '').trim();
-      if (code === OFFICER_CODE) {
-        if (lockError) lockError.textContent = '';
-        input.value = '';
-        setOfficer(true);
-        toast('임원 모드로 잠금이 해제되었습니다.');
-      } else {
-        if (lockError) lockError.textContent = code ? '비밀번호가 맞지 않습니다. 다시 입력해 주세요.' : '임원 비밀번호를 입력해 주세요.';
-        input.focus();
-        input.select();
-      }
+      if (!code) { if (lockError) lockError.textContent = '임원 비밀번호를 입력해 주세요.'; input.focus(); return; }
+      var submitBtn = lockForm.querySelector('button[type="submit"]');
+      if (lockError) lockError.textContent = '';
+      if (submitBtn) submitBtn.disabled = true;
+      apiPost({ action:'verify_pin', pin: code }).then(function(res){
+        if (!res || !res.ok) {
+          if (res && res.error === 'INVALID_PIN') {
+            if (lockError) lockError.textContent = '비밀번호가 맞지 않습니다. 다시 입력해 주세요.';
+            input.focus(); input.select();
+            return null;
+          }
+          throw new Error((res && res.error) || 'VERIFY_FAILED');
+        }
+        officerPin = code;
+        try { sessionStorage.setItem(OFFICER_KEY, code); } catch (err) {}
+        return apiGet({ action:'admin', pin: code }).then(function(adm){
+          if (!adm || !adm.ok) throw new Error((adm && adm.error) || 'ADMIN_LOAD_FAILED');
+          serverOnline = true;
+          onOfficerReady = true;
+          isOfficer = true;
+          input.value = '';
+          applyAdminData(adm);
+          updateSaveBadge();
+          renderAll();
+          fillSettingsForm();
+          toast('임원 모드로 잠금이 해제되었습니다.');
+        });
+      }).catch(function(err){
+        var m = (err && err.message) || '';
+        if (m === 'INVALID_PIN') return;
+        if (lockError) lockError.textContent = '서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.' + (m ? ' (' + m + ')' : '');
+      }).then(function(){ if (submitBtn) submitBtn.disabled = false; });
     });
   }
   function openLogin(){
@@ -2754,7 +3436,7 @@ button{font:inherit;color:inherit}
   var logoutBtn = document.getElementById('officer-logout');
   if (logoutBtn) logoutBtn.addEventListener('click', function(){
     setOfficer(false);
-    toast('잠금했습니다. 회의록·지출/수입은 임원 로그인 후 다시 열람할 수 있습니다.');
+    toast('잠금했습니다. 회의록·지출/수입·결산은 임원 로그인 후 다시 열람할 수 있습니다.');
   });
   function ensureAccess(kind){
     if (kind === 'event' || isOfficer) return true;
@@ -2762,29 +3444,94 @@ button{font:inherit;color:inherit}
     return false;
   }
 
-  /* ---------- 폼 : 행사 등록 ---------- */
+  /* ---------- 홈페이지 기본정보 관리 폼 ---------- */
+  var siteForm = document.getElementById('site-settings-form');
+  if (siteForm) {
+    siteForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!isOfficer) return;
+      var errEl = document.getElementById('site-settings-error');
+      var stEl = document.getElementById('site-settings-status');
+      var btn = document.getElementById('site-settings-save');
+      var payload = collectSettingsForm();
+      if (payload.sermon_date && !/^\d{4}-\d{2}-\d{2}$/.test(payload.sermon_date)) { if (errEl) errEl.textContent = '설교 날짜를 올바르게 선택해 주세요.'; return; }
+      if (payload.sermon_youtube && !youtubeId(payload.sermon_youtube)) { if (errEl) errEl.textContent = '유튜브 링크를 확인해 주세요. (예: https://youtu.be/영상ID)'; return; }
+      if (payload.band_url && !/^https?:\/\//i.test(payload.band_url)) { if (errEl) errEl.textContent = '네이버 밴드 링크는 https:// 로 시작하는 주소를 입력해 주세요.'; return; }
+      if (payload.phone && !/^[0-9+\-\s()]{7,20}$/.test(payload.phone)) { if (errEl) errEl.textContent = '대표 전화번호 형식을 확인해 주세요. (예: 031-269-7166)'; return; }
+      if (errEl) errEl.textContent = '';
+      if (btn) btn.disabled = true;
+      if (stEl) stEl.textContent = '저장 중…';
+      apiPost({ action:'save_settings', settings: payload }).then(function(res){
+        if (!res || !res.ok) throw new Error((res && res.error) || 'SAVE_FAILED');
+        siteSettings = res.settings || payload;
+        applySiteSettings(siteSettings);
+        fillSettingsForm();
+        if (stEl) stEl.textContent = '저장 완료 · 홈페이지에 바로 반영되었습니다.';
+        flashSaved();
+        toast('홈페이지 기본정보가 저장되었습니다.');
+      }).catch(function(err){
+        if (errEl) errEl.textContent = '저장하지 못했습니다.' + (err && err.message ? ' (' + err.message + ')' : '') + ' 잠시 후 다시 시도해 주세요.';
+        if (stEl) stEl.textContent = '';
+      }).then(function(){ if (btn) btn.disabled = false; });
+    });
+  }
+  var settingsReload = document.getElementById('site-settings-reload');
+  if (settingsReload) settingsReload.addEventListener('click', function(){
+    if (!isOfficer) return;
+    refreshAll().then(function(){ fillSettingsForm(); toast('서버의 최신 값으로 다시 불러왔습니다.'); });
+  });
+
+  /* ---------- 폼 : 행사 등록 (사진은 서버 Drive에 업로드) ---------- */
   var eventForm = document.getElementById('event-form');
   eventForm.addEventListener('submit', function(e){
     e.preventDefault();
     if (!isOfficer) return;
     var f = e.target, el = f.elements;
-    var err = document.getElementById('event-error');
+    var errEl = document.getElementById('event-error');
     var name = el.name.value.trim();
     var when = el.when.value;
-    if (!name) { err.textContent = '행사명을 입력해 주세요.'; el.name.focus(); return; }
-    if (!when) { err.textContent = '행사 일시를 입력해 주세요.'; el.when.focus(); return; }
-    err.textContent = '';
-    var photos = pendingPhotos.map(function(p){ return p.dataUrl; });
-    ensureOrg(state.org).events.unshift({
-      id: uid(), name: name, when: when,
-      place: el.place.value.trim(), owner: el.owner.value.trim(), desc: el.desc.value.trim(),
-      photos: photos
+    if (!name) { errEl.textContent = '행사명을 입력해 주세요.'; el.name.focus(); return; }
+    if (!when) { errEl.textContent = '행사 일시를 입력해 주세요.'; el.when.focus(); return; }
+    errEl.textContent = '';
+    var submitBtn = f.querySelector('button[type="submit"]');
+    var submitHTML = submitBtn ? submitBtn.innerHTML : '';
+    var org = currentOrg();
+    var pending = pendingPhotos.slice();
+    var urls = [];
+    if (submitBtn) { submitBtn.disabled = true; if (pending.length) submitBtn.textContent = '사진 업로드 중…'; else submitBtn.textContent = '저장 중…'; }
+    var chain = Promise.resolve();
+    pending.forEach(function(p, idx){
+      chain = chain.then(function(){
+        if (submitBtn) submitBtn.textContent = '사진 업로드 중… (' + (idx + 1) + '/' + pending.length + ')';
+        var b64 = String(p.dataUrl || '').split(',')[1] || '';
+        return apiPost({ action:'upload_photo', base64: b64, mimeType: 'image/jpeg', filename: (p.name || ('photo-' + Date.now() + '.jpg')) }).then(function(res){
+          if (!res || !res.ok || !res.url) throw new Error((res && res.error) || 'UPLOAD_FAILED');
+          urls.push(res.url);
+        });
+      });
     });
-    var ok = save();
-    f.reset();
-    clearPendingPhotos();
-    renderAll();
-    toast(ok ? '행사가 등록되었습니다.' : '사진 용량이 커서 저장되지 않았습니다. 사진 수를 줄여 주세요.');
+    chain.then(function(){
+      if (submitBtn) submitBtn.textContent = '저장 중…';
+      return apiPost({ action:'save_event', event: {
+        org_id: org.id, org_name: org.name, title: name, date: when,
+        place: el.place.value.trim(), owner: el.owner.value.trim(), summary: el.desc.value.trim(), photos: urls
+      }});
+    }).then(function(res){
+      if (!res || !res.ok || !res.event) throw new Error((res && res.error) || 'SAVE_FAILED');
+      bucket(org.id).events.unshift(eventFromServer(res.event));
+      f.reset();
+      clearPendingPhotos();
+      renderAll();
+      flashSaved();
+      toast('행사가 등록되었습니다.');
+    }).catch(function(err){
+      var m = (err && err.message) || '';
+      var msg = m === 'UPLOAD_FAILED' ? '사진 업로드에 실패했습니다. 잠시 후 다시 시도해 주세요.' : '행사를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+      errEl.textContent = msg + (m ? ' (' + m + ')' : '');
+      toast(msg);
+    }).then(function(){
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitHTML; }
+    });
   });
   eventForm.addEventListener('reset', function(){
     document.getElementById('event-error').textContent = '';
@@ -2793,29 +3540,37 @@ button{font:inherit;color:inherit}
     renderPhotoPreviews();
   });
 
-  /* ---------- 폼 : 회의록 작성 (임원 전용) ---------- */
+  /* ---------- 폼 : 회의록 작성 (임원 전용 · 서버 저장) ---------- */
   var meetingForm = document.getElementById('meeting-form');
   meetingForm.addEventListener('submit', function(e){
     e.preventDefault();
     if (!isOfficer) return;
     var f = e.target, el = f.elements;
-    var err = document.getElementById('meeting-error');
+    var errEl = document.getElementById('meeting-error');
     var date = el.date.value;
     var attendees = el.attendees.value.trim();
     var agenda = el.agenda.value.trim();
-    if (!date) { err.textContent = '회의 날짜를 입력해 주세요.'; el.date.focus(); return; }
-    if (!attendees) { err.textContent = '참여인원을 입력해 주세요.'; el.attendees.focus(); return; }
-    if (!agenda) { err.textContent = '안건을 입력해 주세요.'; el.agenda.focus(); return; }
-    err.textContent = '';
-    ensureOrg(state.org).meetings.unshift({
-      id: uid(), date: date, attendees: attendees,
-      hymn: el.hymn.value.trim(), prayer: el.prayer.value.trim(),
-      agenda: agenda, decisions: el.decisions.value.trim()
-    });
-    save();
-    renderAll();
-    f.reset();
-    toast('회의록이 저장되었습니다.');
+    if (!date) { errEl.textContent = '회의 날짜를 입력해 주세요.'; el.date.focus(); return; }
+    if (!attendees) { errEl.textContent = '참여인원을 입력해 주세요.'; el.attendees.focus(); return; }
+    if (!agenda) { errEl.textContent = '안건을 입력해 주세요.'; el.agenda.focus(); return; }
+    errEl.textContent = '';
+    var submitBtn = f.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    var org = currentOrg();
+    apiPost({ action:'save_minute', minute: {
+      org_id: org.id, org_name: org.name, date: date, attendees: attendees,
+      hymn: el.hymn.value.trim(), prayer: el.prayer.value.trim(), agenda: agenda, decision: el.decisions.value.trim()
+    }}).then(function(res){
+      if (!res || !res.ok || !res.minute) throw new Error((res && res.error) || 'SAVE_FAILED');
+      bucket(org.id).meetings.unshift(minuteFromServer(res.minute));
+      f.reset();
+      renderAll();
+      flashSaved();
+      toast('회의록이 저장되었습니다.');
+    }).catch(function(err){
+      var m = (err && err.message) || '';
+      errEl.textContent = '회의록을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.' + (m ? ' (' + m + ')' : '');
+    }).then(function(){ if (submitBtn) submitBtn.disabled = false; });
   });
   meetingForm.addEventListener('reset', function(){ document.getElementById('meeting-error').textContent = ''; });
 
@@ -2835,6 +3590,8 @@ button{font:inherit;color:inherit}
       if (!isOfficer) return;
       var rid = rowDel.getAttribute('data-del-row');
       var d = ensureOrg(state.org);
+      if (finSyncTimers[state.org + ':' + rid]) { clearTimeout(finSyncTimers[state.org + ':' + rid]); delete finSyncTimers[state.org + ':' + rid]; }
+      deleteFinanceOnServer(state.org, rid);
       d.finance = d.finance.filter(function(f){ return f.id !== rid; });
       if (!d.finance.length) d.finance.push(newFinRow());
       save();
@@ -2848,14 +3605,29 @@ button{font:inherit;color:inherit}
       if (!isOfficer) return;
       var kind = del.getAttribute('data-del');
       var id = del.getAttribute('data-id');
-      var org = ensureOrg(state.org);
-      var arr = kind === 'event' ? org.events : kind === 'meeting' ? org.meetings : org.finance;
-      for (var i = 0; i < arr.length; i++) {
-        if (arr[i].id === id) { arr.splice(i, 1); break; }
-      }
-      save();
-      renderAll();
-      toast('삭제되었습니다.');
+      var action = kind === 'event' ? 'delete_event' : kind === 'meeting' ? 'delete_minute' : 'delete_finance';
+      del.disabled = true;
+      apiPost({ action: action, id: id }).then(function(res){
+        if (!res || !res.ok) throw new Error((res && res.error) || 'DELETE_FAILED');
+        var org = bucket(state.org);
+        var arr = kind === 'event' ? org.events : kind === 'meeting' ? org.meetings : org.finance;
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i].id === id) { arr.splice(i, 1); break; }
+        }
+        if (kind === 'finance') {
+          var ids = serverFinanceIdMap(state.org); delete ids[id];
+          if (!org.finance.length) org.finance.push(newFinRow());
+          renderFinance(org.finance);
+          updateCountsOnly();
+        } else {
+          renderAll();
+        }
+        save();
+        toast('삭제되었습니다.');
+      }).catch(function(){
+        del.disabled = false;
+        toast('삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      });
       return;
     }
     var csvBtn = t.closest('[data-csv]');
@@ -2939,7 +3711,7 @@ button{font:inherit;color:inherit}
   }
   document.getElementById('fin-download').addEventListener('click', exportFinanceExcel);
 
-  /* ---------- 전체 재정 현황 (임원 전용 · 13개 기관·부서 통합) ---------- */
+  /* ---------- 전체 재정 현황 (임원 전용 · 15개 기관·부서 통합) ---------- */
   var GROUP_ORDER = ['전도회', '교육부서', '재정·사역부서'];
   var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function computeOverview(){
@@ -3085,10 +3857,376 @@ button{font:inherit;color:inherit}
     var ov = computeOverview();
     if (!ov.total.count) { toast('내려받을 지출·수입 내역이 없습니다.'); return; }
     downloadCSV('쉼의교회_전체기관_지출수입_' + todayStr() + '.csv', overviewCSVRows(ov));
-    toast('13개 기관 전체 내역을 엑셀 파일(.csv)로 내려받았습니다.');
+    toast('15개 기관 전체 내역을 엑셀 파일(.csv)로 내려받았습니다.');
   }
   var allFinDownload = document.getElementById('all-fin-download');
   if (allFinDownload) allFinDownload.addEventListener('click', exportOverviewExcel);
+
+  /* ---------- 월말 · 연말 결산 (임원 전용 · 15개 기관·부서) ---------- */
+  function finYearMonth(f){
+    var m = String(f.date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]);
+    if (!(y >= 1900 && mo >= 1 && mo <= 12)) return null;
+    return { ym: m[1] + '-' + m[2], y: y, m: mo };
+  }
+  function computeMonthSettlement(ym){
+    var perOrg = {};
+    var total = { carry:0, income:0, expense:0, net:0, balance:0 };
+    ORGS.forEach(function(o){
+      var inc = 0, exp = 0, prior = 0;
+      bucket(o.id).finance.forEach(function(f){
+        if (!isFilledRow(f)) return;
+        var dt = finYearMonth(f);
+        if (!dt) return;
+        var amt = Number(f.amount) || 0;
+        var sign = f.type === 'expense' ? -1 : 1;
+        if (dt.ym < ym) prior += sign * amt;
+        else if (dt.ym === ym) { if (sign > 0) inc += amt; else exp += amt; }
+      });
+      perOrg[o.id] = { carry: prior, income: inc, expense: exp, net: inc - exp, balance: prior + inc - exp };
+      total.carry += prior; total.income += inc; total.expense += exp;
+    });
+    total.net = total.income - total.expense;
+    total.balance = total.carry + total.net;
+    var dsums = {};
+    DONATION_ITEMS.forEach(function(n){ dsums[n] = 0; });
+    bucket('finance').finance.forEach(function(f){
+      if (!isFilledRow(f) || f.type === 'expense') return;
+      var dt = finYearMonth(f);
+      if (!dt || dt.ym !== ym) return;
+      var it = String(f.item || '').trim();
+      if (Object.prototype.hasOwnProperty.call(dsums, it)) dsums[it] += Number(f.amount) || 0;
+    });
+    return { ym: ym, perOrg: perOrg, total: total, donations: dsums };
+  }
+  function computeYearSettlement(year){
+    var y = Number(year);
+    var months = [];
+    for (var m = 1; m <= 12; m++) months.push({ month: m, income: 0, expense: 0, net: 0, balance: 0 });
+    var perOrg = {};
+    ORGS.forEach(function(o){ perOrg[o.id] = { carry: 0, income: 0, expense: 0, net: 0, balance: 0 }; });
+    var dsums = {};
+    DONATION_ITEMS.forEach(function(n){ dsums[n] = 0; });
+    var carryIn = 0;
+    ORGS.forEach(function(o){
+      bucket(o.id).finance.forEach(function(f){
+        if (!isFilledRow(f)) return;
+        var dt = finYearMonth(f);
+        if (!dt) return;
+        var amt = Number(f.amount) || 0;
+        var isExp = f.type === 'expense';
+        if (dt.y < y) { var c = isExp ? -amt : amt; perOrg[o.id].carry += c; carryIn += c; return; }
+        if (dt.y !== y) return;
+        if (isExp) { months[dt.m - 1].expense += amt; perOrg[o.id].expense += amt; }
+        else { months[dt.m - 1].income += amt; perOrg[o.id].income += amt; }
+        if (!isExp && o.id === 'finance') {
+          var it = String(f.item || '').trim();
+          if (Object.prototype.hasOwnProperty.call(dsums, it)) dsums[it] += amt;
+        }
+      });
+    });
+    var total = { carry: carryIn, income: 0, expense: 0, net: 0, balance: 0 };
+    months.forEach(function(mm){ mm.net = mm.income - mm.expense; total.income += mm.income; total.expense += mm.expense; });
+    var running = carryIn;
+    months.forEach(function(mm){ running += mm.net; mm.balance = running; });
+    total.net = total.income - total.expense;
+    total.balance = carryIn + total.net;
+    ORGS.forEach(function(o){ var p = perOrg[o.id]; p.net = p.income - p.expense; p.balance = p.carry + p.net; });
+    return { year: y, months: months, perOrg: perOrg, total: total, donations: dsums };
+  }
+  function settleMonthVal(){
+    var el = document.getElementById('settle-month-input');
+    if (el && !el.value) el.value = todayStr().slice(0, 7);
+    var v = el ? el.value : '';
+    return /^\d{4}-\d{2}$/.test(v || '') ? v : todayStr().slice(0, 7);
+  }
+  function settleYearVal(){
+    var el = document.getElementById('settle-year-input');
+    if (el && !el.value) el.value = todayStr().slice(0, 4);
+    var n = el ? parseInt(el.value, 10) : NaN;
+    return (n >= 2000 && n <= 2100) ? String(n) : todayStr().slice(0, 4);
+  }
+  function shiftYm(ym, delta){
+    var p = String(ym).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1 + delta, 1);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+  function cellMoney(v, cls, signed){
+    var label = signed ? signedMoney(v) : fmtMoney(v);
+    var c = 'num ' + cls + ((v === 0) ? ' s-zero' : '') + ((signed && v < 0) ? ' neg' : '');
+    return '<td class="' + c + '">' + esc(label) + '</td>';
+  }
+  function groupSubtotal(perOrg, gname){
+    var g = { carry:0, income:0, expense:0, net:0, balance:0 };
+    ORGS.forEach(function(o){ if (o.group !== gname) return; var r = perOrg[o.id]; g.carry += r.carry; g.income += r.income; g.expense += r.expense; g.net += r.net; g.balance += r.balance; });
+    return g;
+  }
+  function donationChipsHTML(dsums){
+    return DONATION_ITEMS.map(function(n){
+      return '<span class="donation-chip' + (dsums[n] ? '' : ' is-zero') + '"><span class="donation-name">' + esc(n) + '</span><strong class="donation-amt">' + esc(fmtMoney(dsums[n])) + '</strong></span>';
+    }).join('');
+  }
+  function renderSettleMonth(){
+    if (!isOfficer) return;
+    var ym = settleMonthVal();
+    var s = computeMonthSettlement(ym);
+    var carryEl = document.getElementById('sm-carry');
+    if (carryEl) { carryEl.textContent = signedMoney(s.total.carry); carryEl.classList.toggle('neg', s.total.carry < 0); }
+    txt(document.getElementById('sm-income'), fmtMoney(s.total.income));
+    txt(document.getElementById('sm-expense'), fmtMoney(s.total.expense));
+    var balEl = document.getElementById('sm-balance');
+    if (balEl) { balEl.textContent = signedMoney(s.total.balance); balEl.classList.toggle('neg', s.total.balance < 0); }
+    var chips = document.getElementById('sm-donation-chips');
+    if (chips) chips.innerHTML = donationChipsHTML(s.donations);
+    var tbody = document.getElementById('sm-org-tbody');
+    if (tbody) {
+      var html = '';
+      GROUP_ORDER.forEach(function(gname){
+        var rows = ORGS.filter(function(o){ return o.group === gname; });
+        rows.forEach(function(o){
+          var r = s.perOrg[o.id];
+          html += '<tr><td><span class="all-group-chip">' + esc(o.group) + '</span></td><td class="all-org-name">' + esc(o.name) + '</td>' +
+            cellMoney(r.carry, 's-carry', true) + cellMoney(r.income, 's-income', false) + cellMoney(r.expense, 's-expense', false) + cellMoney(r.net, 's-net', true) + cellMoney(r.balance, 's-balance', true) + '</tr>';
+        });
+        var g = groupSubtotal(s.perOrg, gname);
+        html += '<tr class="s-sub"><td colspan="2">' + esc(gname) + ' 소계 <span class="all-sub-count">(' + rows.length + '곳)</span></td>' +
+          cellMoney(g.carry, 's-carry', true) + cellMoney(g.income, 's-income', false) + cellMoney(g.expense, 's-expense', false) + cellMoney(g.net, 's-net', true) + cellMoney(g.balance, 's-balance', true) + '</tr>';
+      });
+      tbody.innerHTML = html;
+    }
+    var tfoot = document.getElementById('sm-org-tfoot');
+    if (tfoot) {
+      tfoot.innerHTML = '<tr><td colspan="2">전체 합계 (' + ORGS.length + '개 기관·부서)</td>' +
+        cellMoney(s.total.carry, 's-carry', true) + cellMoney(s.total.income, 's-income', false) + cellMoney(s.total.expense, 's-expense', false) + cellMoney(s.total.net, 's-net', true) + cellMoney(s.total.balance, 's-balance', true) + '</tr>';
+    }
+  }
+  function renderSettleYear(){
+    if (!isOfficer) return;
+    var year = settleYearVal();
+    var s = computeYearSettlement(year);
+    txt(document.getElementById('sy-income'), fmtMoney(s.total.income));
+    txt(document.getElementById('sy-expense'), fmtMoney(s.total.expense));
+    var balEl = document.getElementById('sy-balance');
+    if (balEl) { balEl.textContent = signedMoney(s.total.net); balEl.classList.toggle('neg', s.total.net < 0); }
+    var carryEl = document.getElementById('sy-carry');
+    if (carryEl) { carryEl.textContent = signedMoney(s.total.carry); carryEl.classList.toggle('neg', s.total.carry < 0); }
+    var chips = document.getElementById('sy-donation-chips');
+    if (chips) chips.innerHTML = donationChipsHTML(s.donations);
+    var mtb = document.getElementById('sy-month-tbody');
+    if (mtb) {
+      mtb.innerHTML = s.months.map(function(mm){
+        return '<tr><td class="col-group"><strong>' + mm.month + '월</strong></td>' + cellMoney(mm.income, 's-income', false) + cellMoney(mm.expense, 's-expense', false) + cellMoney(mm.net, 's-net', true) + cellMoney(mm.balance, 's-balance', true) + '</tr>';
+      }).join('');
+    }
+    var mtf = document.getElementById('sy-month-tfoot');
+    if (mtf) {
+      mtf.innerHTML = '<tr><td>연간 합계</td>' + cellMoney(s.total.income, 's-income', false) + cellMoney(s.total.expense, 's-expense', false) + cellMoney(s.total.net, 's-net', true) + cellMoney(s.total.balance, 's-balance', true) + '</tr>';
+    }
+    var otb = document.getElementById('sy-org-tbody');
+    if (otb) {
+      var html = '';
+      GROUP_ORDER.forEach(function(gname){
+        var rows = ORGS.filter(function(o){ return o.group === gname; });
+        rows.forEach(function(o){
+          var r = s.perOrg[o.id];
+          html += '<tr><td><span class="all-group-chip">' + esc(o.group) + '</span></td><td class="all-org-name">' + esc(o.name) + '</td>' +
+            cellMoney(r.income, 's-income', false) + cellMoney(r.expense, 's-expense', false) + cellMoney(r.net, 's-net', true) + cellMoney(r.balance, 's-balance', true) + '</tr>';
+        });
+        var g = groupSubtotal(s.perOrg, gname);
+        html += '<tr class="s-sub"><td colspan="2">' + esc(gname) + ' 소계 <span class="all-sub-count">(' + rows.length + '곳)</span></td>' +
+          cellMoney(g.income, 's-income', false) + cellMoney(g.expense, 's-expense', false) + cellMoney(g.net, 's-net', true) + cellMoney(g.balance, 's-balance', true) + '</tr>';
+      });
+      otb.innerHTML = html;
+    }
+    var otf = document.getElementById('sy-org-tfoot');
+    if (otf) {
+      otf.innerHTML = '<tr><td colspan="2">전체 합계 (' + ORGS.length + '개 기관·부서)</td>' +
+        cellMoney(s.total.income, 's-income', false) + cellMoney(s.total.expense, 's-expense', false) + cellMoney(s.total.net, 's-net', true) + cellMoney(s.total.balance, 's-balance', true) + '</tr>';
+    }
+  }
+  function renderSettle(){
+    var sel = settleKind === 'year' ? 'year' : 'month';
+    var tm = document.getElementById('settle-tab-month'), ty = document.getElementById('settle-tab-year');
+    if (tm) { var onM = sel === 'month'; tm.setAttribute('aria-selected', onM ? 'true' : 'false'); tm.tabIndex = onM ? 0 : -1; }
+    if (ty) { var onY = sel === 'year'; ty.setAttribute('aria-selected', onY ? 'true' : 'false'); ty.tabIndex = onY ? 0 : -1; }
+    var pm = document.getElementById('settle-month'), py = document.getElementById('settle-year');
+    if (pm) { if (sel === 'month') pm.removeAttribute('hidden'); else pm.setAttribute('hidden', ''); }
+    if (py) { if (sel === 'year') py.removeAttribute('hidden'); else py.setAttribute('hidden', ''); }
+    if (sel === 'year') renderSettleYear(); else renderSettleMonth();
+  }
+  function settleMonthCSVRows(ym, s){
+    var rows = [];
+    rows.push(['쉼의교회 월말 결산서 (' + ym + ')']);
+    rows.push(['Shim Restore Church', '출력일 ' + stamp()]);
+    rows.push([]);
+    rows.push(['전월 이월 잔액', s.total.carry]);
+    rows.push(['당월 총 수입', s.total.income]);
+    rows.push(['당월 총 지출', s.total.expense]);
+    rows.push(['당월 수지', s.total.net]);
+    rows.push(['당월 누적 잔액 (이월 포함)', s.total.balance]);
+    rows.push([]);
+    rows.push(['구분', '기관/부서명', '전월 이월', '당월 수입', '당월 지출', '당월 수지', '누적 잔액']);
+    GROUP_ORDER.forEach(function(gname){
+      var rowsOrg = ORGS.filter(function(o){ return o.group === gname; });
+      rowsOrg.forEach(function(o){ var r = s.perOrg[o.id]; rows.push([o.group, o.name, r.carry, r.income, r.expense, r.net, r.balance]); });
+      var g = groupSubtotal(s.perOrg, gname);
+      rows.push([gname, gname + ' 소계', g.carry, g.income, g.expense, g.net, g.balance]);
+    });
+    rows.push(['전체', '전체 합계', s.total.carry, s.total.income, s.total.expense, s.total.net, s.total.balance]);
+    rows.push([]);
+    rows.push(['재정부 헌금 5종 당월 소계']);
+    DONATION_ITEMS.forEach(function(n){ rows.push([n, s.donations[n]]); });
+    return rows;
+  }
+  function settleYearCSVRows(year, s){
+    var rows = [];
+    rows.push(['쉼의교회 연말 결산서 (' + year + '년)']);
+    rows.push(['Shim Restore Church', '출력일 ' + stamp()]);
+    rows.push([]);
+    rows.push(['전년도 이월 잔액', s.total.carry]);
+    rows.push(['연간 총 수입', s.total.income]);
+    rows.push(['연간 총 지출', s.total.expense]);
+    rows.push(['연간 잔액 (수지차)', s.total.net]);
+    rows.push(['누적 잔액 (전년도 이월 포함)', s.total.balance]);
+    rows.push([]);
+    rows.push(['[월별 수입·지출·잔액]']);
+    rows.push(['월', '수입', '지출', '수지', '누적 잔액']);
+    s.months.forEach(function(mm){ rows.push([mm.month + '월', mm.income, mm.expense, mm.net, mm.balance]); });
+    rows.push(['연간 합계', s.total.income, s.total.expense, s.total.net, s.total.balance]);
+    rows.push([]);
+    rows.push(['[기관·부서별 연간 결산]']);
+    rows.push(['구분', '기관/부서명', '전년도 이월', '연간 수입', '연간 지출', '연간 수지차', '누적 잔액']);
+    GROUP_ORDER.forEach(function(gname){
+      var rowsOrg = ORGS.filter(function(o){ return o.group === gname; });
+      rowsOrg.forEach(function(o){ var r = s.perOrg[o.id]; rows.push([o.group, o.name, r.carry, r.income, r.expense, r.net, r.balance]); });
+      var g = groupSubtotal(s.perOrg, gname);
+      rows.push([gname, gname + ' 소계', g.carry, g.income, g.expense, g.net, g.balance]);
+    });
+    rows.push(['전체', '전체 합계', s.total.carry, s.total.income, s.total.expense, s.total.net, s.total.balance]);
+    rows.push([]);
+    rows.push(['재정부 헌금 5종 연간 합계']);
+    DONATION_ITEMS.forEach(function(n){ rows.push([n, s.donations[n]]); });
+    return rows;
+  }
+  function exportSettleMonthCSV(){
+    if (!ensureAccess('settle')) return;
+    var ym = settleMonthVal();
+    downloadCSV('쉼의교회_월말결산_' + ym + '.csv', settleMonthCSVRows(ym, computeMonthSettlement(ym)));
+    toast('월말 결산서를 엑셀(CSV)로 내려받았습니다.');
+  }
+  function exportSettleYearCSV(){
+    if (!ensureAccess('settle')) return;
+    var year = settleYearVal();
+    downloadCSV('쉼의교회_연말결산_' + year + '.csv', settleYearCSVRows(year, computeYearSettlement(year)));
+    toast('연말 결산서를 엑셀(CSV)로 내려받았습니다.');
+  }
+  function donationPrintCells(dsums){
+    var cells = '';
+    DONATION_ITEMS.forEach(function(n){ cells += '<th>' + esc(n) + '</th><td class="num">' + esc(fmtMoney(dsums[n])) + '</td>'; });
+    cells += '<th></th><td></td>';
+    return cells;
+  }
+  function monthPrintHTML(){
+    var ym = settleMonthVal();
+    var s = computeMonthSettlement(ym);
+    var h = '<h1>쉼의교회 월말 결산서 (' + esc(ym) + ')</h1>' +
+      '<p class="ps-meta">Shim Restore Church · 15개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
+      '<table class="ps-overview-summary"><tbody><tr>' +
+      '<th>전월 이월 잔액</th><td class="num">' + esc(signedMoney(s.total.carry)) + '</td>' +
+      '<th>당월 총 수입</th><td class="num">' + esc(fmtMoney(s.total.income)) + '</td>' +
+      '<th>당월 총 지출</th><td class="num">' + esc(fmtMoney(s.total.expense)) + '</td></tr><tr>' +
+      '<th>당월 수지</th><td class="num">' + esc(signedMoney(s.total.net)) + '</td>' +
+      '<th>당월 누적 잔액</th><td class="num">' + esc(signedMoney(s.total.balance)) + '</td><th></th><td></td></tr></tbody></table>' +
+      '<table class="ps-overview"><thead><tr><th>구분</th><th>기관/부서명</th><th class="num">전월 이월</th><th class="num">당월 수입</th><th class="num">당월 지출</th><th class="num">당월 수지</th><th class="num">누적 잔액</th></tr></thead><tbody>';
+    GROUP_ORDER.forEach(function(gname){
+      var rowsOrg = ORGS.filter(function(o){ return o.group === gname; });
+      rowsOrg.forEach(function(o){ var r = s.perOrg[o.id]; h += '<tr><td>' + esc(o.group) + '</td><td>' + esc(o.name) + '</td><td class="num">' + esc(signedMoney(r.carry)) + '</td><td class="num">' + esc(fmtMoney(r.income)) + '</td><td class="num">' + esc(fmtMoney(r.expense)) + '</td><td class="num">' + esc(signedMoney(r.net)) + '</td><td class="num">' + esc(signedMoney(r.balance)) + '</td></tr>'; });
+      var g = groupSubtotal(s.perOrg, gname);
+      h += '<tr class="ps-sub"><td></td><td>' + esc(gname) + ' 소계</td><td class="num">' + esc(signedMoney(g.carry)) + '</td><td class="num">' + esc(fmtMoney(g.income)) + '</td><td class="num">' + esc(fmtMoney(g.expense)) + '</td><td class="num">' + esc(signedMoney(g.net)) + '</td><td class="num">' + esc(signedMoney(g.balance)) + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr class="ps-total"><td></td><td>전체 합계 (' + ORGS.length + '개 기관·부서)</td><td class="num">' + esc(signedMoney(s.total.carry)) + '</td><td class="num">' + esc(fmtMoney(s.total.income)) + '</td><td class="num">' + esc(fmtMoney(s.total.expense)) + '</td><td class="num">' + esc(signedMoney(s.total.net)) + '</td><td class="num">' + esc(signedMoney(s.total.balance)) + '</td></tr></tfoot></table>' +
+      '<table class="ps-summary"><tbody><tr><th colspan="6">재정부 헌금 5종 · 당월 소계</th></tr><tr>' + donationPrintCells(s.donations) + '</tr></tbody></table>' +
+      '<p class="ps-foot">※ 전월 이월 = 선택한 월 이전까지의 누적 수입−지출, 당월 수지 = 당월 수입−지출, 누적 잔액 = 전월 이월+당월 수지</p>';
+    return h;
+  }
+  function yearPrintHTML(){
+    var year = settleYearVal();
+    var s = computeYearSettlement(year);
+    var h = '<h1>쉼의교회 연말 결산서 (' + esc(year) + '년)</h1>' +
+      '<p class="ps-meta">Shim Restore Church · 15개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
+      '<table class="ps-overview-summary"><tbody><tr>' +
+      '<th>전년도 이월 잔액</th><td class="num">' + esc(signedMoney(s.total.carry)) + '</td>' +
+      '<th>연간 총 수입</th><td class="num">' + esc(fmtMoney(s.total.income)) + '</td>' +
+      '<th>연간 총 지출</th><td class="num">' + esc(fmtMoney(s.total.expense)) + '</td></tr><tr>' +
+      '<th>연간 잔액 (수지차)</th><td class="num">' + esc(signedMoney(s.total.net)) + '</td>' +
+      '<th>누적 잔액 (이월 포함)</th><td class="num">' + esc(signedMoney(s.total.balance)) + '</td><th></th><td></td></tr></tbody></table>' +
+      '<h2>1~12월 월별 수입·지출·잔액</h2>' +
+      '<table><thead><tr><th>월</th><th class="num">수입</th><th class="num">지출</th><th class="num">수지</th><th class="num">누적 잔액</th></tr></thead><tbody>';
+    s.months.forEach(function(mm){ h += '<tr><td>' + mm.month + '월</td><td class="num">' + esc(fmtMoney(mm.income)) + '</td><td class="num">' + esc(fmtMoney(mm.expense)) + '</td><td class="num">' + esc(signedMoney(mm.net)) + '</td><td class="num">' + esc(signedMoney(mm.balance)) + '</td></tr>'; });
+    h += '</tbody><tfoot><tr class="ps-total"><td>연간 합계</td><td class="num">' + esc(fmtMoney(s.total.income)) + '</td><td class="num">' + esc(fmtMoney(s.total.expense)) + '</td><td class="num">' + esc(signedMoney(s.total.net)) + '</td><td class="num">' + esc(signedMoney(s.total.balance)) + '</td></tr></tfoot></table>' +
+      '<h2>기관·부서별 연간 결산</h2>' +
+      '<table class="ps-overview"><thead><tr><th>구분</th><th>기관/부서명</th><th class="num">전년도 이월</th><th class="num">연간 수입</th><th class="num">연간 지출</th><th class="num">연간 수지차</th><th class="num">누적 잔액</th></tr></thead><tbody>';
+    GROUP_ORDER.forEach(function(gname){
+      var rowsOrg = ORGS.filter(function(o){ return o.group === gname; });
+      rowsOrg.forEach(function(o){ var r = s.perOrg[o.id]; h += '<tr><td>' + esc(o.group) + '</td><td>' + esc(o.name) + '</td><td class="num">' + esc(signedMoney(r.carry)) + '</td><td class="num">' + esc(fmtMoney(r.income)) + '</td><td class="num">' + esc(fmtMoney(r.expense)) + '</td><td class="num">' + esc(signedMoney(r.net)) + '</td><td class="num">' + esc(signedMoney(r.balance)) + '</td></tr>'; });
+      var g = groupSubtotal(s.perOrg, gname);
+      h += '<tr class="ps-sub"><td></td><td>' + esc(gname) + ' 소계</td><td class="num">' + esc(signedMoney(g.carry)) + '</td><td class="num">' + esc(fmtMoney(g.income)) + '</td><td class="num">' + esc(fmtMoney(g.expense)) + '</td><td class="num">' + esc(signedMoney(g.net)) + '</td><td class="num">' + esc(signedMoney(g.balance)) + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr class="ps-total"><td></td><td>전체 합계 (' + ORGS.length + '개 기관·부서)</td><td class="num">' + esc(signedMoney(s.total.carry)) + '</td><td class="num">' + esc(fmtMoney(s.total.income)) + '</td><td class="num">' + esc(fmtMoney(s.total.expense)) + '</td><td class="num">' + esc(signedMoney(s.total.net)) + '</td><td class="num">' + esc(signedMoney(s.total.balance)) + '</td></tr></tfoot></table>' +
+      '<table class="ps-summary"><tbody><tr><th colspan="6">재정부 헌금 5종 · 연간 합계</th></tr><tr>' + donationPrintCells(s.donations) + '</tr></tbody></table>' +
+      '<p class="ps-foot">※ 연간 수지차 = 연간 수입−연간 지출, 누적 잔액 = 전년도 이월 잔액+연간 수지차</p>';
+    return h;
+  }
+  function setSettle(open){
+    if (open) {
+      state.tab = 'settle';
+      save();
+      if (isOfficer) { renderAll(); scrollToOrgPanel(); }
+      else {
+        clearSensitiveViews(); updateTabUI();
+        var lk = document.getElementById('org-lock');
+        if (lk && lk.scrollIntoView) { try { lk.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { lk.scrollIntoView(); } }
+      }
+    } else {
+      state.tab = isOfficer ? 'finance' : 'event';
+      save(); renderAll(); scrollToOrgPanel();
+    }
+  }
+  var settleOpenBtn = document.getElementById('settle-open');
+  if (settleOpenBtn) settleOpenBtn.addEventListener('click', function(){ setSettle(state.tab !== 'settle'); });
+  var settleCloseBtn = document.getElementById('settle-close');
+  if (settleCloseBtn) settleCloseBtn.addEventListener('click', function(){ setSettle(false); });
+  ['settle-tab-month','settle-tab-year'].forEach(function(id){
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function(){ settleKind = b.getAttribute('data-settle') === 'year' ? 'year' : 'month'; renderSettle(); });
+    b.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      settleKind = settleKind === 'month' ? 'year' : 'month';
+      renderSettle();
+      var other = document.getElementById(settleKind === 'year' ? 'settle-tab-year' : 'settle-tab-month'); if (other) other.focus();
+    });
+  });
+  var smInput = document.getElementById('settle-month-input');
+  if (smInput) smInput.addEventListener('change', function(){ if (isOfficer) renderSettleMonth(); });
+  var syInput = document.getElementById('settle-year-input');
+  if (syInput) syInput.addEventListener('change', function(){ if (isOfficer) renderSettleYear(); });
+  var smPrev = document.getElementById('settle-month-prev');
+  if (smPrev) smPrev.addEventListener('click', function(){ if (!isOfficer) return; var el = document.getElementById('settle-month-input'); if (el) el.value = shiftYm(settleMonthVal(), -1); renderSettleMonth(); });
+  var smNext = document.getElementById('settle-month-next');
+  if (smNext) smNext.addEventListener('click', function(){ if (!isOfficer) return; var el = document.getElementById('settle-month-input'); if (el) el.value = shiftYm(settleMonthVal(), 1); renderSettleMonth(); });
+  var syPrev = document.getElementById('settle-year-prev');
+  if (syPrev) syPrev.addEventListener('click', function(){ if (!isOfficer) return; var el = document.getElementById('settle-year-input'); if (el) el.value = String(Number(settleYearVal()) - 1); renderSettleYear(); });
+  var syNext = document.getElementById('settle-year-next');
+  if (syNext) syNext.addEventListener('click', function(){ if (!isOfficer) return; var el = document.getElementById('settle-year-input'); if (el) el.value = String(Number(settleYearVal()) + 1); renderSettleYear(); });
+  var smCsv = document.getElementById('settle-month-csv'); if (smCsv) smCsv.addEventListener('click', exportSettleMonthCSV);
+  var syCsv = document.getElementById('settle-year-csv'); if (syCsv) syCsv.addEventListener('click', exportSettleYearCSV);
+  var smPrint = document.getElementById('settle-month-print');
+  if (smPrint) smPrint.addEventListener('click', function(){ if (!ensureAccess('settle')) return; settleKind = 'month'; renderSettle(); buildPrintSheet('settle'); try { window.print(); } catch (e) {} });
+  var syPrint = document.getElementById('settle-year-print');
+  if (syPrint) syPrint.addEventListener('click', function(){ if (!ensureAccess('settle')) return; settleKind = 'year'; renderSettle(); buildPrintSheet('settle'); try { window.print(); } catch (e) {} });
 
   /* ---------- 인쇄 전용 시트 ---------- */
   function buildPrintSheet(kind){
@@ -3096,12 +4234,16 @@ button{font:inherit;color:inherit}
     var sheet = document.getElementById('print-sheet');
     if (!sheet) return;
     if (!ensureAccess(kind)) { sheet.innerHTML = ''; return; }
+    if (kind === 'settle') {
+      sheet.innerHTML = settleKind === 'year' ? yearPrintHTML() : monthPrintHTML();
+      return;
+    }
     var org = currentOrg();
     var d = ensureOrg(state.org);
     if (kind === 'overview') {
       var ovp = computeOverview();
       var oh = '<h1>쉼의교회 전체 재정 현황</h1>' +
-               '<p class="ps-meta">Shim Restore Church · 13개 기관·부서 수입·지출 통합 현황 · 출력일 ' + esc(stamp()) + '</p>' +
+               '<p class="ps-meta">Shim Restore Church · 15개 기관·부서 수입·지출 통합 현황 · 출력일 ' + esc(stamp()) + '</p>' +
                '<table class="ps-overview-summary"><tbody>' +
                '<tr><th>전체 총 수입</th><td class="num">' + esc(fmtMoney(ovp.total.income)) + '</td><th>전체 총 지출</th><td class="num">' + esc(fmtMoney(ovp.total.expense)) + '</td><th>전체 현재 잔액</th><td class="num">' + esc(signedMoney(ovp.total.balance)) + '</td></tr>' +
                '<tr><th>내역 건수</th><td class="num">' + ovp.total.count + '건</td><th>기관·부서</th><td class="num">' + ORGS.length + '곳</td><th></th><td></td></tr>' +
@@ -3173,14 +4315,21 @@ button{font:inherit;color:inherit}
   window.addEventListener('beforeprint', function(){ buildPrintSheet(state.tab); });
 
   /* ---------- 초기화 ---------- */
+  captureDefaults();
   load();
-  loadOfficer();
-  ORGS.forEach(function(o){ ensureOrg(o.id); });
+  loadOfficerPin();
+  ORGS.forEach(function(o){ bucket(o.id); });
   buildOrgButtons();
   var mtDate = document.getElementById('mt-date');
   if (mtDate) mtDate.defaultValue = todayStr();
+  var smEl = document.getElementById('settle-month-input');
+  if (smEl && !smEl.value) smEl.value = todayStr().slice(0, 7);
+  var syEl = document.getElementById('settle-year-input');
+  if (syEl && !syEl.value) syEl.value = todayStr().slice(0, 4);
   renderPhotoPreviews();
   renderAll();
+  updateSaveBadge();
+  pullPublic().then(function(){ if (officerPin) return pullAdmin(); });
 })();
 </script>
 
