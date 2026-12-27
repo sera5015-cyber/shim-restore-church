@@ -609,6 +609,7 @@ button{font:inherit;color:inherit}
 .save-badge svg{width:14px;height:14px;flex:none}
 .org-picker{padding:0 34px 22px;display:flex;flex-direction:column;gap:10px}
 .org-picker-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.org-picker-row--all{padding-bottom:10px;border-bottom:1px dashed var(--line)}
 .org-picker-label{flex:none;width:96px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
 .org-picker-opts{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
 .org-btn{
@@ -829,7 +830,7 @@ button{font:inherit;color:inherit}
 .item-opt--direct{color:var(--muted);font-weight:600;border-top:1px solid var(--line-soft);border-radius:0 0 9px 9px;margin-top:4px;height:40px}
 .fin-sheet .col-item{min-width:150px}
 
-/* 전체 재정 현황 (임원 전용 · 16개 기관·부서 통합) */
+/* 전체 재정 현황 (임원 전용 · 17개 기관·부서 통합) */
 .org-overview-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:2px}
 .org-overview-row .org-picker-label{width:96px}
 .org-overview-btn{
@@ -1492,8 +1493,8 @@ button{font:inherit;color:inherit}
     <div class="wrap">
       <header class="section-head">
         <p class="eyebrow">Ministry · 기관·행정</p>
-        <h2 class="section-title" id="org-title">전도회 · 기관 · 행정</h2>
-        <p class="section-desc">전도회·교육부서·재정·사역부서를 선택해 <strong>행사</strong>, <strong>회의록</strong>, <strong>지출·수입</strong> 내역을 정리할 수 있습니다. 임원 모드에서는 16개 기관·부서의 수입·지출을 한눈에 보는 <strong>전체 재정 현황</strong>과 <strong>월말·연말 결산</strong>도 열 수 있습니다. 입력한 내용은 교회 서버(Google Sheets)에 저장되어 모든 임원이 함께 확인합니다.</p>
+        <h2 class="section-title" id="org-title">교회 전체 · 기관 · 행정</h2>
+        <p class="section-desc">교회 전체·전도회·교육부서·재정·사역부서를 선택해 <strong>행사</strong>, <strong>회의록</strong>, <strong>지출·수입</strong> 내역을 정리할 수 있습니다. 임원 모드에서는 17개 기관·부서의 수입·지출을 한눈에 보는 <strong>전체 재정 현황</strong>과 <strong>월말·연말 결산</strong>도 열 수 있습니다. 입력한 내용은 교회 서버(Google Sheets)에 저장되어 모든 임원이 함께 확인합니다.</p>
       </header>
 
       <div class="org-app" id="org-app">
@@ -1529,7 +1530,7 @@ button{font:inherit;color:inherit}
               <button class="org-overview-btn" type="button" id="all-fin-open" aria-pressed="false" aria-controls="panel-overview">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>
                 <span id="all-fin-open-label">전체 재정 현황</span>
-                <span class="org-overview-sub">16개 기관 수입·지출 한눈에</span>
+                <span class="org-overview-sub">17개 기관 수입·지출 한눈에</span>
                 <span class="org-overview-lock" id="all-fin-open-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
               </button>
               <button class="org-overview-btn" type="button" id="settle-open" aria-pressed="false" aria-controls="panel-settle">
@@ -1539,6 +1540,10 @@ button{font:inherit;color:inherit}
                 <span class="org-overview-lock" id="settle-open-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
               </button>
             </div>
+          </div>
+          <div class="org-picker-row org-picker-row--all">
+            <span class="org-picker-label">교회 전체</span>
+            <div class="org-picker-opts" id="org-picker-all"></div>
           </div>
           <div class="org-picker-row">
             <span class="org-picker-label">전도회</span>
@@ -1555,7 +1560,7 @@ button{font:inherit;color:inherit}
         </div>
 
         <div class="org-current">
-          <p class="org-current-title"><span id="org-current-name">1여전도회</span><span class="org-current-group" id="org-current-group">전도회</span></p>
+          <p class="org-current-title"><span id="org-current-name">교회 전체 · 이벤트</span><span class="org-current-group" id="org-current-group">교회 전체</span></p>
           <p class="org-current-summary" id="org-current-summary">행사 0 · 회의록 0 · 지출/수입 0</p>
         </div>
 
@@ -1752,11 +1757,11 @@ button{font:inherit;color:inherit}
           <p class="fin-note">※ 표의 칸을 클릭해 날짜 · 구분 · 항목 · 금액 · 비고를 바로 입력하거나 수정할 수 있습니다. <strong>재정·사역부서</strong>(재정부·건축부·장학부·선교부·양육부·성가대·어웨이크 싱어즈)는 항목 칸 오른쪽 <strong>▾</strong> 버튼이나 위의 <strong>항목 빠른 추가</strong>로 추천 항목을 고를 수 있고, 직접 입력도 그대로 됩니다. <strong>재정부</strong>는 헌금 5종(예배헌금·십일조·감사·일천번제·절기헌금) 소계를 위에 자동으로 표시합니다. 입력 내용은 즉시 교회 서버에 자동 저장되며, <strong>‘+ 행 추가’</strong>로 줄을 늘리고 오른쪽 <strong>삭제</strong>로 지울 수 있습니다. <strong>‘엑셀로 내려받기’</strong>는 한국어 Excel에서 바로 열리는 UTF-8 CSV 파일로 저장합니다.</p>
         </section>
 
-        <!-- 4) 전체 재정 현황 (임원 전용 · 16개 기관·부서 통합) -->
+        <!-- 4) 전체 재정 현황 (임원 전용 · 17개 기관·부서 통합) -->
         <section class="org-panel" id="panel-overview" role="region" aria-labelledby="all-fin-open-label" hidden>
           <div class="overview-head">
             <div>
-              <h4 class="overview-title">전체 재정 현황 <span class="overview-sub">전도회 5 · 교육부서 4 · 재정·사역부서 7 = 16개 기관·부서</span></h4>
+              <h4 class="overview-title">전체 재정 현황 <span class="overview-sub">교회 전체 1 · 전도회 5 · 교육부서 4 · 재정·사역부서 7 = 17개 기관·부서</span></h4>
               <p class="overview-desc">모든 기관·부서의 지출·수입을 한자리에서 합산해 보여 줍니다. <strong>각 행이나 ‘열기’ 버튼</strong>을 누르면 그 기관의 <strong>지출·수입</strong> 탭으로 바로 이동해 상세 내역을 보거나 수정할 수 있습니다.</p>
             </div>
             <div class="overview-actions">
@@ -1766,8 +1771,8 @@ button{font:inherit;color:inherit}
             </div>
           </div>
           <div class="fin-summary overview-summary" aria-live="polite">
-            <div class="fin-card fin-card--income"><small>전체 총 수입 (16개 기관 합산)</small><strong id="all-total-income">0원</strong></div>
-            <div class="fin-card fin-card--expense"><small>전체 총 지출 (16개 기관 합산)</small><strong id="all-total-expense">0원</strong></div>
+            <div class="fin-card fin-card--income"><small>전체 총 수입 (17개 기관 합산)</small><strong id="all-total-income">0원</strong></div>
+            <div class="fin-card fin-card--expense"><small>전체 총 지출 (17개 기관 합산)</small><strong id="all-total-expense">0원</strong></div>
             <div class="fin-card fin-card--balance"><small>전체 현재 잔액 (전체 수입 − 전체 지출)</small><strong id="all-total-balance">0원</strong></div>
           </div>
           <p class="all-fin-empty" id="all-fin-empty" hidden>아직 입력된 지출·수입 내역이 없습니다. 기관을 열어 지출·수입을 입력하면 이 표와 합계가 바로 반영됩니다.</p>
@@ -1788,14 +1793,14 @@ button{font:inherit;color:inherit}
               <tfoot id="all-fin-tfoot"></tfoot>
             </table>
           </div>
-          <p class="fin-note">※ 금액은 교회 서버(Google Sheets)에 저장된 입력값을 기준으로 실시간 합산합니다. <strong>건수</strong>는 지출·수입 내역(날짜·항목·금액 중 하나라도 입력된 행) 수입니다. <strong>전체 엑셀로 내려받기</strong>는 16개 기관의 요약표와 모든 상세 내역(기관명 컬럼 포함)을 UTF-8 CSV 파일 하나로 저장합니다.</p>
+          <p class="fin-note">※ 금액은 교회 서버(Google Sheets)에 저장된 입력값을 기준으로 실시간 합산합니다. <strong>건수</strong>는 지출·수입 내역(날짜·항목·금액 중 하나라도 입력된 행) 수입니다. <strong>전체 엑셀로 내려받기</strong>는 17개 기관의 요약표와 모든 상세 내역(기관명 컬럼 포함)을 UTF-8 CSV 파일 하나로 저장합니다.</p>
         </section>
 
-        <!-- 5) 월말 · 연말 결산 (임원 전용 · 16개 기관·부서) -->
+        <!-- 5) 월말 · 연말 결산 (임원 전용 · 17개 기관·부서) -->
         <section class="org-panel" id="panel-settle" role="region" aria-labelledby="settle-open-label" hidden>
           <div class="overview-head">
             <div>
-              <h4 class="overview-title">월말 · 연말 결산 <span class="overview-sub">전도회 5 · 교육부서 4 · 재정·사역부서 7 = 16개 기관·부서</span></h4>
+              <h4 class="overview-title">월말 · 연말 결산 <span class="overview-sub">교회 전체 1 · 전도회 5 · 교육부서 4 · 재정·사역부서 7 = 17개 기관·부서</span></h4>
               <p class="overview-desc">기관별 <strong>지출·수입</strong> 내역을 날짜 기준으로 합산해 <strong>월말 결산</strong>과 <strong>연말 결산</strong>을 보여 줍니다. 결산서는 인쇄하거나 엑셀(UTF-8 CSV)로 내려받을 수 있습니다.</p>
             </div>
             <div class="overview-actions">
@@ -1831,7 +1836,7 @@ button{font:inherit;color:inherit}
               <span class="fin-donation-title">재정부 헌금 5종 · 당월 소계</span>
               <div class="fin-donation-chips" id="sm-donation-chips"></div>
             </div>
-            <h5 class="settle-subtitle" id="sm-table-title">16개 기관·부서 월말 결산표</h5>
+            <h5 class="settle-subtitle" id="sm-table-title">17개 기관·부서 월말 결산표</h5>
             <div class="table-wrap">
               <table class="fin-table settle-table" aria-labelledby="sm-table-title">
                 <thead><tr>
@@ -1877,7 +1882,7 @@ button{font:inherit;color:inherit}
                 <tfoot id="sy-month-tfoot"></tfoot>
               </table>
             </div>
-            <h5 class="settle-subtitle">16개 기관·부서 연간 결산표</h5>
+            <h5 class="settle-subtitle">17개 기관·부서 연간 결산표</h5>
             <div class="table-wrap">
               <table class="fin-table settle-table" aria-label="기관·부서별 연간 결산표">
                 <thead><tr><th class="col-group">구분</th><th>기관/부서명</th><th class="num">연간 수입</th><th class="num">연간 지출</th><th class="num">연간 수지차</th><th class="num">누적 잔액</th></tr></thead>
@@ -2163,7 +2168,7 @@ button{font:inherit;color:inherit}
   'use strict';
 
   var API_URL = 'https://script.google.com/macros/s/AKfycbxT4om716y-zHEkPXXjlf3ml52_uVVXgVWuBHScfpTLhCBifh12ypnjZsVbWhHjOrLGGw/exec';
-  var STORE_KEY = 'shim-rest-church-prefs-v1'; /* 기관·탭 선택만 이 기기에 저장 */
+  var STORE_KEY = 'shim-rest-church-prefs-v2'; /* 기관·탭 선택만 이 기기에 저장 */
   var OFFICER_KEY = 'shim-rest-church-officer-v1'; /* 탭 세션에만 임원 인증 유지 */
   var MAX_PHOTOS = 6;
   var serverOnline = false;
@@ -2179,6 +2184,7 @@ button{font:inherit;color:inherit}
     settle:   { label:'월말·연말 결산', printTitle:'월말·연말 결산' }
   };
   var ORGS = [
+    { id:'church_all', name:'교회 전체 · 이벤트', group:'교회 전체' },
     { id:'women1', name:'1여전도회', group:'전도회' },
     { id:'women2', name:'2여전도회', group:'전도회' },
     { id:'women3', name:'3여전도회', group:'전도회' },
@@ -2241,7 +2247,7 @@ button{font:inherit;color:inherit}
     return sums;
   }
 
-  var state = { version:1, org:'women1', tab:'event', data:{} };
+  var state = { version:1, org:'church_all', tab:'event', data:{} };
   var isOfficer = false;
   var pendingPhotos = [];
   var settleKind = 'month';
@@ -2626,9 +2632,11 @@ button{font:inherit;color:inherit}
   /* ---------- 기관 버튼 ---------- */
   var orgApp = document.getElementById('org-app');
   function buildOrgButtons(){
+    var allHost = document.getElementById('org-picker-all');
     var society = document.getElementById('org-picker-society');
     var edu = document.getElementById('org-picker-edu');
     var ministry = document.getElementById('org-picker-ministry');
+    if (allHost) allHost.innerHTML = '';
     society.innerHTML = ''; edu.innerHTML = ''; if (ministry) ministry.innerHTML = '';
     ORGS.forEach(function(o){
       var btn = document.createElement('button');
@@ -2638,7 +2646,7 @@ button{font:inherit;color:inherit}
       btn.setAttribute('aria-pressed', 'false');
       btn.innerHTML = esc(o.name) + ' <span class="org-count" hidden></span>';
       btn.addEventListener('click', function(){ selectOrg(o.id); });
-      var host = o.group === '전도회' ? society : o.group === '교육부서' ? edu : ministry;
+      var host = o.group === '교회 전체' ? allHost : o.group === '전도회' ? society : o.group === '교육부서' ? edu : ministry;
       if (host) host.appendChild(btn);
     });
   }
@@ -2714,7 +2722,7 @@ button{font:inherit;color:inherit}
         if (ld) ld.textContent = isOverview
           ? '전체 재정 현황은 모든 기관·부서의 수입·지출을 합산해 보여 주는 교회 임원 전용 화면입니다. 임원 비밀번호를 입력하면 열립니다.'
           : isSettle
-          ? '월말·연말 결산은 16개 기관·부서의 지출·수입을 월별·연도별로 정리한 교회 임원 전용 결산서입니다. 임원 비밀번호를 입력하면 열립니다.'
+          ? '월말·연말 결산은 17개 기관·부서의 지출·수입을 월별·연도별로 정리한 교회 임원 전용 결산서입니다. 임원 비밀번호를 입력하면 열립니다.'
           : isMeeting
           ? '회의록은 교회 임원만 열람하고 작성할 수 있습니다. 임원 비밀번호를 입력하면 열립니다.'
           : '지출·수입 내역은 교회 임원만 열람하고 작성할 수 있습니다. 임원 비밀번호를 입력하면 열립니다.';
@@ -3712,8 +3720,8 @@ button{font:inherit;color:inherit}
   }
   document.getElementById('fin-download').addEventListener('click', exportFinanceExcel);
 
-  /* ---------- 전체 재정 현황 (임원 전용 · 16개 기관·부서 통합) ---------- */
-  var GROUP_ORDER = ['전도회', '교육부서', '재정·사역부서'];
+  /* ---------- 전체 재정 현황 (임원 전용 · 17개 기관·부서 통합) ---------- */
+  var GROUP_ORDER = ['교회 전체', '전도회', '교육부서', '재정·사역부서'];
   var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function computeOverview(){
     var groups = GROUP_ORDER.map(function(g){ return { group:g, rows:[], count:0, income:0, expense:0, balance:0 }; });
@@ -3858,12 +3866,12 @@ button{font:inherit;color:inherit}
     var ov = computeOverview();
     if (!ov.total.count) { toast('내려받을 지출·수입 내역이 없습니다.'); return; }
     downloadCSV('쉼의교회_전체기관_지출수입_' + todayStr() + '.csv', overviewCSVRows(ov));
-    toast('16개 기관 전체 내역을 엑셀 파일(.csv)로 내려받았습니다.');
+    toast('17개 기관 전체 내역을 엑셀 파일(.csv)로 내려받았습니다.');
   }
   var allFinDownload = document.getElementById('all-fin-download');
   if (allFinDownload) allFinDownload.addEventListener('click', exportOverviewExcel);
 
-  /* ---------- 월말 · 연말 결산 (임원 전용 · 16개 기관·부서) ---------- */
+  /* ---------- 월말 · 연말 결산 (임원 전용 · 17개 기관·부서) ---------- */
   function finYearMonth(f){
     var m = String(f.date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return null;
@@ -4132,7 +4140,7 @@ button{font:inherit;color:inherit}
     var ym = settleMonthVal();
     var s = computeMonthSettlement(ym);
     var h = '<h1>쉼의교회 월말 결산서 (' + esc(ym) + ')</h1>' +
-      '<p class="ps-meta">Shim Restore Church · 16개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
+      '<p class="ps-meta">Shim Restore Church · 17개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
       '<table class="ps-overview-summary"><tbody><tr>' +
       '<th>전월 이월 잔액</th><td class="num">' + esc(signedMoney(s.total.carry)) + '</td>' +
       '<th>당월 총 수입</th><td class="num">' + esc(fmtMoney(s.total.income)) + '</td>' +
@@ -4155,7 +4163,7 @@ button{font:inherit;color:inherit}
     var year = settleYearVal();
     var s = computeYearSettlement(year);
     var h = '<h1>쉼의교회 연말 결산서 (' + esc(year) + '년)</h1>' +
-      '<p class="ps-meta">Shim Restore Church · 16개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
+      '<p class="ps-meta">Shim Restore Church · 17개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
       '<table class="ps-overview-summary"><tbody><tr>' +
       '<th>전년도 이월 잔액</th><td class="num">' + esc(signedMoney(s.total.carry)) + '</td>' +
       '<th>연간 총 수입</th><td class="num">' + esc(fmtMoney(s.total.income)) + '</td>' +
@@ -4244,7 +4252,7 @@ button{font:inherit;color:inherit}
     if (kind === 'overview') {
       var ovp = computeOverview();
       var oh = '<h1>쉼의교회 전체 재정 현황</h1>' +
-               '<p class="ps-meta">Shim Restore Church · 16개 기관·부서 수입·지출 통합 현황 · 출력일 ' + esc(stamp()) + '</p>' +
+               '<p class="ps-meta">Shim Restore Church · 17개 기관·부서 수입·지출 통합 현황 · 출력일 ' + esc(stamp()) + '</p>' +
                '<table class="ps-overview-summary"><tbody>' +
                '<tr><th>전체 총 수입</th><td class="num">' + esc(fmtMoney(ovp.total.income)) + '</td><th>전체 총 지출</th><td class="num">' + esc(fmtMoney(ovp.total.expense)) + '</td><th>전체 현재 잔액</th><td class="num">' + esc(signedMoney(ovp.total.balance)) + '</td></tr>' +
                '<tr><th>내역 건수</th><td class="num">' + ovp.total.count + '건</td><th>기관·부서</th><td class="num">' + ORGS.length + '곳</td><th></th><td></td></tr>' +
