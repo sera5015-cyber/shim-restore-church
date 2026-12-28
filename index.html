@@ -335,6 +335,56 @@ button{font:inherit;color:inherit}
 .sermon-channel svg{width:18px;height:18px;flex:none;color:#E0605C}
 .sermon-channel a{color:#DCE8EF;font-weight:600;border-bottom:1px solid rgba(220,232,239,.35);transition:color .18s,border-color .18s}
 .sermon-channel a:hover{color:#fff;border-color:#fff}
+@keyframes sermonPulse{0%{box-shadow:0 0 0 0 rgba(127,209,181,.7),0 34px 70px -24px rgba(0,0,0,.65)}100%{box-shadow:0 0 0 14px rgba(127,209,181,0),0 34px 70px -24px rgba(0,0,0,.65)}}
+.sermon-media.is-flash{animation:sermonPulse .9s ease}
+
+/* 최근 설교 목록 (유튜브 최신 업로드 자동 연동) */
+.sermon-recent{margin-top:46px}
+.sermon-recent-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:16px}
+.sermon-recent-title{font-family:var(--font-serif);font-weight:600;font-size:20px;letter-spacing:-.02em;color:#F2F6F8;display:flex;align-items:center;gap:9px}
+.sermon-recent-title::before{content:"";width:7px;height:7px;border-radius:50%;background:#7FD1B5;flex:none}
+.sermon-recent-sub{font-size:13px;color:#8FA3B3}
+.sermon-recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sermon-card{
+  position:relative;display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;
+  border-radius:18px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.04);
+  color:#E8EEF2;cursor:pointer;font:inherit;
+  transition:transform .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease;
+}
+.sermon-card:hover{transform:translateY(-3px);border-color:rgba(127,209,181,.55);background:rgba(255,255,255,.07)}
+.sermon-card:focus-visible{outline:2px solid #7FD1B5;outline-offset:2px}
+.sermon-card.is-active{border-color:#7FD1B5;background:rgba(127,209,181,.1);box-shadow:0 0 0 1px #7FD1B5,0 18px 34px -18px rgba(0,0,0,.7)}
+.sermon-card-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0E1921}
+.sermon-card-thumb img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .4s ease}
+.sermon-card:hover .sermon-card-thumb img{transform:scale(1.04)}
+.sermon-card-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(16,28,36,.72);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:background-color .2s ease,transform .2s ease,color .2s ease;
+}
+.sermon-card:hover .sermon-card-play,.sermon-card.is-active .sermon-card-play{background:rgba(127,209,181,.92);color:#0E1921;transform:translate(-50%,-50%) scale(1.06)}
+.sermon-card-play svg{width:17px;height:17px;margin-left:2px}
+.sermon-card-now{
+  position:absolute;left:10px;top:10px;display:none;align-items:center;gap:5px;
+  padding:5px 10px;border-radius:999px;background:#7FD1B5;color:#0E1921;font-size:11px;font-weight:700;letter-spacing:.02em;
+}
+.sermon-card-now::before{content:"";width:5px;height:5px;border-radius:50%;background:#0E1921}
+.sermon-card.is-active .sermon-card-now{display:inline-flex}
+.sermon-card-body{display:flex;flex-direction:column;gap:6px;padding:14px 15px 16px;flex:1;min-width:0}
+.sermon-card-date{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#8FBFAF}
+.sermon-card-title{font-family:var(--font-serif);font-weight:600;font-size:16px;line-height:1.42;letter-spacing:-.015em;color:#F2F6F8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.sermon-card-passage{font-size:12.5px;font-weight:600;color:#9FB0BE;line-height:1.5}
+@media (max-width:940px){.sermon-recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media (max-width:600px){
+  .sermon-recent{margin-top:34px}
+  .sermon-recent-grid{grid-template-columns:minmax(0,1fr)}
+  .sermon-card{flex-direction:row;align-items:stretch}
+  .sermon-card-thumb{width:42%;flex:none;align-self:center}
+  .sermon-card-body{padding:12px 14px;justify-content:center}
+  .sermon-card-title{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.sermon-media.is-flash{animation:none}.sermon-card,.sermon-card-thumb img{transition:none}}
 
 /* ---------- 담임목사 인사 ---------- */
 .pastor-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:72px;align-items:center}
@@ -1075,6 +1125,9 @@ button{font:inherit;color:inherit}
 .site-admin .org-panel{padding-top:24px}
 .admin-badge{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--sage-tint);border:1px solid #BFD7CC;color:var(--sage);font-size:11.5px;font-weight:700;letter-spacing:.02em;vertical-align:middle;margin-left:6px}
 .site-admin-form .sa-subhead{margin-top:22px;padding-top:20px;border-top:1px dashed var(--line)}
+.sa-sermon-auto{margin:-4px 0 16px;padding:12px 15px;border-radius:14px;background:var(--sage-tint-2,#EEF5F1);border:1px solid #D3E3DB;font-size:13px;line-height:1.65;color:var(--ink-2,#374151)}
+.sa-sermon-auto strong{color:var(--sage)}
+.sa-sermon-auto a{color:var(--sage);font-weight:700;border-bottom:1px solid rgba(44,90,79,.3)}
 .site-admin-form .form-grid--five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .sa-status{font-size:12.5px;font-weight:600;color:var(--sage);align-self:center}
 @media (max-width:940px){.site-admin-form .form-grid--five{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1436,6 +1489,15 @@ button{font:inherit;color:inherit}
             <span>유튜브 채널 · <a href="https://www.youtube.com/@shimrestorechurch4518" target="_blank" rel="noopener">Shim Restore Church 쉼의교회</a></span>
           </p>
         </div>
+      </div>
+
+      <!-- 최근 설교 목록 (유튜브 채널 최신 업로드에서 자동으로 채워짐) -->
+      <div class="sermon-recent" id="sermon-recent" hidden>
+        <div class="sermon-recent-head">
+          <h3 class="sermon-recent-title">최근 설교</h3>
+          <p class="sermon-recent-sub">카드를 누르면 위 플레이어에서 바로 볼 수 있습니다.</p>
+        </div>
+        <div class="sermon-recent-grid" id="sermon-recent-grid"></div>
       </div>
     </div>
   </section>
@@ -2041,6 +2103,7 @@ button{font:inherit;color:inherit}
         <div class="org-panel">
           <form class="org-form site-admin-form" id="site-settings-form" novalidate>
             <h4>말씀 · 이번 주 설교</h4>
+            <p class="sa-sermon-auto"><strong>자동 연동 중</strong> · 유튜브 채널 <a href="https://www.youtube.com/@shimrestorechurch4518" target="_blank" rel="noopener">@shimrestorechurch4518</a>의 최신 업로드 설교가 「말씀」 영역에 자동으로 반영됩니다. 아래 4개 항목은 자동 연동이 잠시 되지 않을 때 표시되는 기본값입니다.</p>
             <div class="form-grid">
               <div class="field">
                 <label for="sa-sermon-title">설교 제목</label>
@@ -2541,6 +2604,7 @@ button{font:inherit;color:inherit}
     if (!res || !res.ok) return;
     siteSettings = res.settings || {};
     applySiteSettings(siteSettings);
+    applySermonList(res.sermons);
     ORGS.forEach(function(o){ bucket(o.id).events = []; });
     (res.events || []).forEach(function(raw){
       var orgId = orgById(raw.org_id).id;
@@ -2552,6 +2616,8 @@ button{font:inherit;color:inherit}
     if (!res || !res.ok) return;
     siteSettings = res.settings || {};
     applySiteSettings(siteSettings);
+    if (Array.isArray(res.sermons) && res.sermons.length) applySermonList(res.sermons);
+    else if (ytSermons.length) applyYtSermon(ytSermonIndex);
     ORGS.forEach(function(o){ var d = bucket(o.id); d.events = []; d.meetings = []; d.finance = []; d.plans = []; });
     serverFinanceIds = {};
     (res.events || []).forEach(function(raw){ bucket(orgById(raw.org_id).id).events.push(eventFromServer(raw)); });
@@ -2722,6 +2788,250 @@ button{font:inherit;color:inherit}
     if (bandStatus) bandStatus.textContent = bandOk ? '공개 밴드 연결됨' : def('band-status').text;
     var bandText = document.getElementById('band-text');
     if (bandText) bandText.textContent = bandOk ? '교회 소식과 사진을 네이버 밴드에서 나누고 있습니다. 아래 버튼으로 바로 이동하세요.' : def('band-text').text;
+  }
+
+  /* ---------- 유튜브 최신 설교 자동 연동 ---------- */
+  var ytSermons = [];
+  var ytSermonIndex = 0;
+  var ytSermonSig = '';
+  var YT_FEED_URL = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCrPB3-G2pM28J4ECRyBO9oA';
+
+  /* 서버(Apps Script)가 설교 목록을 못 가져왔을 때 브라우저에서 RSS를 직접 읽는 보조 경로 (공개 CORS 프록시) */
+  function parseYoutubeFeedXml(xmlText){
+    var doc = new DOMParser().parseFromString(String(xmlText || ''), 'application/xml');
+    if (!doc || doc.getElementsByTagName('parsererror').length) return [];
+    var nsAtom = 'http://www.w3.org/2005/Atom';
+    var nsYt = 'http://www.youtube.com/xml/schemas/2015';
+    var nsMedia = 'http://search.yahoo.com/mrss/';
+    var entries = doc.getElementsByTagNameNS(nsAtom, 'entry');
+    var out = [];
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var vidEl = e.getElementsByTagNameNS(nsYt, 'videoId')[0];
+      var id = vidEl ? String(vidEl.textContent || '').trim() : '';
+      if (!id) {
+        var idEl = e.getElementsByTagNameNS(nsAtom, 'id')[0];
+        if (idEl) id = String(idEl.textContent || '').replace(/^yt:video:/, '').trim();
+      }
+      if (!id) continue;
+      var tEl = e.getElementsByTagNameNS(nsAtom, 'title')[0];
+      var pEl = e.getElementsByTagNameNS(nsAtom, 'published')[0];
+      var lEl = e.getElementsByTagNameNS(nsAtom, 'link')[0];
+      var thEl = e.getElementsByTagNameNS(nsMedia, 'thumbnail')[0];
+      out.push({
+        id: id,
+        title: tEl ? String(tEl.textContent || '').trim() : '',
+        published: pEl ? String(pEl.textContent || '').trim() : '',
+        link: (lEl && lEl.getAttribute('href')) || ('https://www.youtube.com/watch?v=' + id),
+        thumbnail: (thEl && thEl.getAttribute('url')) || ('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg')
+      });
+    }
+    out.sort(function(a, b){ return String(b.published).localeCompare(String(a.published)); });
+    return out.slice(0, 5);
+  }
+  function fetchSermonsFallback(){
+    var url = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(YT_FEED_URL);
+    return fetch(url, { cache: 'no-store' }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function(text){
+      var list = parseYoutubeFeedXml(text);
+      if (!list.length) throw new Error('EMPTY_FEED');
+      return list;
+    });
+  }
+
+  function ytThumbUrl(id){ return 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg'; }
+  function fmtYTDate(y, m, d){
+    y = Number(y); m = Number(m); d = Number(d);
+    if (!y || !m || !d) return '';
+    return y + '. ' + m + '. ' + d;
+  }
+  function kstPartsFromIso(iso){
+    var t = Date.parse(String(iso || ''));
+    if (isNaN(t)) return null;
+    var d = new Date(t + 9 * 3600 * 1000);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
+  }
+  function cleanPassage(raw){
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    s = s.replace(/\s*[:;]\s*/g, ': ');
+    s = s.replace(/\s*[-–—~]\s*/g, ' – ');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  /* 유튜브 영상 제목 → { date, title, passage }
+     예: '2026 .12. 27 하나님은 행한 대로 갚으신다.(역대상 26 : 1 - 8절)'
+         '2026. 12. 20 도피는 해결이 아니다 (룻기 1: 1 - 5절)'
+         '10/18/2026 The Secret to Prayer...' */
+  function parseSermonTitle(title, published){
+    var s = String(title || '').replace(/\s+/g, ' ').trim();
+    var date = '';
+    var m = s.match(/^(\d{4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*/);
+    if (!m) m = s.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})\s*/);
+    if (m) {
+      date = fmtYTDate(m[1], m[2], m[3]);
+      s = s.slice(m[0].length).trim();
+    } else {
+      m = s.match(/^(\d{1,2})\s*[\/.]\s*(\d{1,2})\s*[\/.]\s*(\d{4})\s*/);
+      if (m) {
+        date = fmtYTDate(m[3], m[1], m[2]);
+        s = s.slice(m[0].length).trim();
+      }
+    }
+    var passage = '';
+    var pm = s.match(/\s*[\(\[]\s*([^\(\)\[\]]+?)\s*[\)\]]\s*$/);
+    if (pm) {
+      var inner = pm[1];
+      var looksRef = /\d/.test(inner) && /(절|장|편|권|[:;]\s*\d)/.test(inner);
+      if (looksRef) {
+        passage = cleanPassage(inner);
+        s = s.slice(0, pm.index).trim();
+      }
+    }
+    s = s.replace(/[\s\-–—:.,]+$/, '').trim();
+    if (!date) {
+      var k = kstPartsFromIso(published);
+      if (k) date = fmtYTDate(k.y, k.m, k.d);
+    }
+    return { date: date, title: s || String(title || '').trim(), passage: passage };
+  }
+  function resetSermonPlayback(){
+    var media = document.getElementById('sermon-media');
+    if (!media) return;
+    if (media.classList.contains('is-playing')) {
+      var fr = media.querySelector('iframe');
+      if (fr && fr.parentNode) fr.parentNode.removeChild(fr);
+      media.classList.remove('is-playing');
+    }
+  }
+  function scrollToSermonPlayer(){
+    var media = document.getElementById('sermon-media');
+    if (!media) return;
+    var y = media.getBoundingClientRect().top + window.pageYOffset - 96;
+    if (y < 0) y = 0;
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+  }
+  function applyYtSermon(idx, opts){
+    if (!ytSermons.length) return;
+    opts = opts || {};
+    idx = Math.max(0, Math.min(Number(idx) || 0, ytSermons.length - 1));
+    ytSermonIndex = idx;
+    var s = ytSermons[idx];
+    var p = s.parsed;
+    var id = s.id;
+    var link = s.link || ('https://www.youtube.com/watch?v=' + id);
+    var kicker = document.getElementById('sermon-kicker');
+    if (kicker) kicker.textContent = (p.date ? p.date + ' ' : '') + '주일예배';
+    var titleEl = document.getElementById('sermon-title-text');
+    if (titleEl) titleEl.textContent = p.title || s.title || '';
+    var passEl = document.getElementById('sermon-passage');
+    if (passEl) {
+      if (p.passage) { passEl.textContent = p.passage; passEl.hidden = false; }
+      else { passEl.hidden = true; }
+    }
+    var badgeEl = document.getElementById('sermon-badge');
+    if (badgeEl) badgeEl.textContent = (idx === 0 ? '최신 설교' : '설교 다시보기') + (p.date ? ' · ' + p.date : '');
+    var playBtn = document.getElementById('sermon-play');
+    if (playBtn) {
+      var fullTitle = (p.date ? p.date + ' ' : '') + (p.title || '') + (p.passage ? ' (' + p.passage + ')' : '') + ' — 윤상영 목사';
+      playBtn.setAttribute('data-embed', id);
+      playBtn.setAttribute('data-title', fullTitle);
+      playBtn.setAttribute('aria-label', '설교 영상 재생 — ' + (p.date ? p.date + ' ' : '') + (p.title || ''));
+    }
+    var ytLink = document.getElementById('sermon-youtube-link');
+    if (ytLink) ytLink.href = link;
+    resetSermonPlayback();
+    var thumb = document.getElementById('sermon-thumb');
+    if (thumb) {
+      thumb.onerror = function(){
+        this.onerror = function(){ this.onerror = null; this.src = 'https://img.youtube.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg'; };
+        this.src = 'https://img.youtube.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg';
+      };
+      var wanted = ytThumbUrl(id);
+      if (thumb.getAttribute('src') !== wanted) thumb.src = wanted;
+      thumb.alt = (p.date ? p.date + ' ' : '') + (p.title || '') + ' 설교 썸네일' + (p.passage ? ' — ' + p.passage : '');
+    }
+    var cards = document.querySelectorAll('#sermon-recent-grid .sermon-card');
+    for (var i = 0; i < cards.length; i++) {
+      var on = Number(cards[i].getAttribute('data-index')) === idx;
+      cards[i].classList.toggle('is-active', on);
+      cards[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (opts.flash) {
+      var media = document.getElementById('sermon-media');
+      if (media) {
+        media.classList.remove('is-flash');
+        void media.offsetWidth;
+        media.classList.add('is-flash');
+      }
+      scrollToSermonPlayer();
+    }
+  }
+  function renderSermonRecent(){
+    var wrapEl = document.getElementById('sermon-recent');
+    var grid = document.getElementById('sermon-recent-grid');
+    if (!wrapEl || !grid) return;
+    if (!ytSermons.length) { wrapEl.hidden = true; grid.innerHTML = ''; return; }
+    var list = ytSermons.slice(0, 4);
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i], p = s.parsed;
+      var alt = ((p.date ? p.date + ' ' : '') + (p.title || '')).trim() + ' 설교 썸네일';
+      html += '<button type="button" class="sermon-card" data-index="' + i + '" aria-pressed="false" aria-label="' + esc(alt) + ' — 위 플레이어에서 보기">' +
+        '<span class="sermon-card-thumb">' +
+          '<img src="' + ytThumbUrl(s.id) + '" alt="' + esc(alt) + '" loading="lazy" width="480" height="360">' +
+          '<span class="sermon-card-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.3 0-1.7L9.1 3.9c-.7-.4-1.6.1-1.6.9Z"/></svg></span>' +
+          '<span class="sermon-card-now">재생 중</span>' +
+        '</span>' +
+        '<span class="sermon-card-body">' +
+          (p.date ? '<span class="sermon-card-date">' + esc(p.date) + '</span>' : '') +
+          '<span class="sermon-card-title">' + esc(p.title || s.title || '') + '</span>' +
+          (p.passage ? '<span class="sermon-card-passage">' + esc(p.passage) + '</span>' : '') +
+        '</span>' +
+      '</button>';
+    }
+    grid.innerHTML = html;
+    wrapEl.hidden = false;
+    var imgs = grid.querySelectorAll('img');
+    for (var k = 0; k < imgs.length; k++) {
+      imgs[k].onerror = function(){
+        this.onerror = null;
+        this.src = this.src.replace('i.ytimg.com', 'img.youtube.com');
+      };
+    }
+    var btns = grid.querySelectorAll('.sermon-card');
+    for (var b = 0; b < btns.length; b++) {
+      btns[b].addEventListener('click', function(){
+        var i = Number(this.getAttribute('data-index'));
+        if (i === ytSermonIndex) { scrollToSermonPlayer(); return; }
+        applyYtSermon(i, { flash: true });
+      });
+    }
+  }
+  function applySermonList(list){
+    if (!Array.isArray(list) || !list.length) return;
+    var clean = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i] || {};
+      var id = String(it.id || '').trim();
+      if (!id) continue;
+      clean.push({
+        id: id,
+        title: String(it.title || '').trim(),
+        published: String(it.published || '').trim(),
+        link: String(it.link || ('https://www.youtube.com/watch?v=' + id)).trim(),
+        thumbnail: String(it.thumbnail || '').trim(),
+        parsed: parseSermonTitle(it.title, it.published)
+      });
+    }
+    if (!clean.length) return;
+    var sig = clean.map(function(s){ return s.id + '|' + s.title; }).join('~~');
+    if (sig === ytSermonSig) { applyYtSermon(ytSermonIndex); return; }
+    ytSermonSig = sig;
+    ytSermons = clean;
+    ytSermonIndex = 0;
+    renderSermonRecent();
+    applyYtSermon(0);
   }
 
   /* ---------- 관리자 기본정보 폼 ---------- */
@@ -3934,6 +4244,9 @@ button{font:inherit;color:inherit}
       if (!res || !res.ok) throw new Error((res && res.error) || 'PUBLIC_LOAD_FAILED');
       serverOnline = true;
       applyPublicData(res);
+      if (!res.sermons || !res.sermons.length) {
+        fetchSermonsFallback().then(function(list){ applySermonList(list); }).catch(function(){});
+      }
       updateSaveBadge();
       renderAll();
       return res;
@@ -4073,6 +4386,7 @@ button{font:inherit;color:inherit}
         if (!res || !res.ok) throw new Error((res && res.error) || 'SAVE_FAILED');
         siteSettings = res.settings || payload;
         applySiteSettings(siteSettings);
+        if (ytSermons.length) applyYtSermon(ytSermonIndex);
         fillSettingsForm();
         if (stEl) stEl.textContent = '저장 완료 · 홈페이지에 바로 반영되었습니다.';
         flashSaved();
