@@ -830,7 +830,7 @@ button{font:inherit;color:inherit}
 .item-opt--direct{color:var(--muted);font-weight:600;border-top:1px solid var(--line-soft);border-radius:0 0 9px 9px;margin-top:4px;height:40px}
 .fin-sheet .col-item{min-width:150px}
 
-/* 전체 재정 현황 (임원 전용 · 18개 기관·부서 통합) */
+/* 전체 재정 현황 (임원 전용 · 19개 기관·부서 통합) */
 .org-overview-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:2px}
 .org-overview-row .org-picker-label{width:96px}
 .org-overview-btn{
@@ -1194,6 +1194,55 @@ button{font:inherit;color:inherit}
   .print-sheet .ps-overview-summary{margin-bottom:12px}
   .print-sheet .ps-foot{font-size:9pt;color:#555;margin-top:10px}
 }
+
+/* 연간 계획안 (기관·부서별 연도별 계획 · 첨부파일) */
+.plan-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.plan-years{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-year-chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;border:1px solid #D6D2C8;background:#fff;font:inherit;font-size:14px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.plan-year-chip:hover{border-color:var(--sage);color:var(--sage)}
+.plan-year-chip[aria-selected="true"]{background:var(--sage);border-color:var(--sage);color:#fff;box-shadow:0 8px 18px rgba(44,90,79,.22)}
+.plan-year-chip .plan-year-dot{width:6px;height:6px;border-radius:50%;background:#D9A05B;flex:none}
+.plan-year-chip[aria-selected="true"] .plan-year-dot{background:#fff}
+.plan-year-chip .plan-year-dot[hidden]{display:none}
+.plan-year-add{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-year-add input{width:92px;height:38px;border:1px solid #D6D2C8;border-radius:999px;padding:0 12px;font:inherit;font-size:14px;text-align:center;background:#fff;color:var(--ink)}
+.plan-year-add input:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(44,90,79,.14)}
+.plan-card{background:var(--bg);border:1px solid var(--line-soft);border-radius:20px;padding:20px 24px;margin-bottom:16px}
+.plan-card h4{font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-card h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage);flex:none}
+.plan-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.plan-toolbar h4{font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.5}
+.plan-table{min-width:840px}
+.plan-table th{padding:11px 10px}
+.plan-table td{padding:4px 5px;vertical-align:middle}
+.plan-table .col-no{width:36px;text-align:center;color:#A0AAB6;font-size:12px;font-weight:600}
+.plan-table .col-period{width:110px}
+.plan-table .col-title{width:190px}
+.plan-table .col-detail{min-width:200px}
+.plan-table .col-budget{width:132px}
+.plan-table .col-owner{width:108px}
+.plan-table .col-del{width:46px;text-align:center}
+.plan-table .cell-title{font-weight:700;color:var(--ink)}
+.plan-table tfoot td{background:var(--bg);font-weight:700;color:var(--ink);border-top:1px solid var(--line);font-size:13px;white-space:nowrap;padding:11px 12px}
+.plan-table tfoot .plan-total{color:var(--sage);text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.plan-file-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plan-file-list:empty{display:none}
+.plan-file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line-soft);border-radius:12px;background:#fff}
+.plan-file-ico{min-width:40px;height:34px;padding:0 6px;border-radius:10px;background:var(--sage-tint);color:var(--sage);display:grid;place-items:center;flex:none;font-size:11px;font-weight:800;letter-spacing:.03em}
+.plan-file-name{font-size:14px;font-weight:600;color:var(--ink);min-width:0;word-break:break-all;flex:1}
+.plan-file-meta{font-size:12px;color:var(--muted);white-space:nowrap}
+.plan-file-pending{font-size:11.5px;font-weight:700;color:#A36A1F;background:#FBF2E2;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.plan-file-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.plan-file-open{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border-radius:9px;border:1px solid #CFCBC0;background:#fff;color:var(--sage);font:inherit;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.plan-file-open:hover{border-color:var(--sage);background:var(--sage-tint-2)}
+.plan-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.plan-save-state{font-size:13px;font-weight:600;color:var(--sage)}
+.plan-save-state.is-busy{color:#A36A1F}
+.plan-save-state.is-error{color:#B4533C}
+@media (max-width:640px){
+  .plan-card{padding:18px 16px}
+  .plan-bar{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
 <body>
@@ -1494,7 +1543,7 @@ button{font:inherit;color:inherit}
       <header class="section-head">
         <p class="eyebrow">Ministry · 기관·행정</p>
         <h2 class="section-title" id="org-title">교회 전체 · 기관 · 행정</h2>
-        <p class="section-desc">교회 전체·전도회·교육부서·재정·사역부서를 선택해 <strong>행사</strong>, <strong>회의록</strong>, <strong>지출·수입</strong> 내역을 정리할 수 있습니다. 임원 모드에서는 18개 기관·부서의 수입·지출을 한눈에 보는 <strong>전체 재정 현황</strong>과 <strong>월말·연말 결산</strong>도 열 수 있습니다. 입력한 내용은 교회 서버(Google Sheets)에 저장되어 모든 임원이 함께 확인합니다.</p>
+        <p class="section-desc">교회 전체·목회실·전도회·교육부서·재정·사역부서를 선택해 <strong>행사</strong>, <strong>회의록</strong>, <strong>지출·수입</strong>, <strong>연간 계획안</strong>을 정리할 수 있습니다. 임원 모드에서는 19개 기관·부서의 수입·지출을 한눈에 보는 <strong>전체 재정 현황</strong>과 <strong>월말·연말 결산</strong>도 열 수 있습니다. 입력한 내용은 교회 서버(Google Sheets)에 저장되어 모든 임원이 함께 확인합니다.</p>
       </header>
 
       <div class="org-app" id="org-app">
@@ -1530,7 +1579,7 @@ button{font:inherit;color:inherit}
               <button class="org-overview-btn" type="button" id="all-fin-open" aria-pressed="false" aria-controls="panel-overview">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>
                 <span id="all-fin-open-label">전체 재정 현황</span>
-                <span class="org-overview-sub">18개 기관 수입·지출 한눈에</span>
+                <span class="org-overview-sub">19개 기관 수입·지출 한눈에</span>
                 <span class="org-overview-lock" id="all-fin-open-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
               </button>
               <button class="org-overview-btn" type="button" id="settle-open" aria-pressed="false" aria-controls="panel-settle">
@@ -1568,6 +1617,7 @@ button{font:inherit;color:inherit}
           <button class="org-tab" type="button" role="tab" id="tab-event" aria-controls="panel-event" aria-selected="true" data-tab="event">행사 안내/등록 <span class="tab-count" id="count-event">0</span></button>
           <button class="org-tab" type="button" role="tab" id="tab-meeting" aria-controls="panel-meeting" aria-selected="false" tabindex="-1" data-tab="meeting">회의록 작성 <span class="tab-count" id="count-meeting">0</span><span class="tab-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></button>
           <button class="org-tab" type="button" role="tab" id="tab-finance" aria-controls="panel-finance" aria-selected="false" tabindex="-1" data-tab="finance">지출·수입 <span class="tab-count" id="count-finance">0</span><span class="tab-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></button>
+          <button class="org-tab" type="button" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="false" tabindex="-1" data-tab="plan">연간 계획안 <span class="tab-count" id="count-plan">0</span><span class="tab-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></button>
         </div>
 
         <!-- 임원 전용 잠금 화면 -->
@@ -1586,7 +1636,7 @@ button{font:inherit;color:inherit}
             </form>
             <p class="lock-error" id="lock-error" role="alert"></p>
             <p class="lock-hint" id="lock-hint">임원 비밀번호는 교회 임원진에게 문의해 주세요.</p>
-            <p class="lock-note">※ 임원 비밀번호는 교회 서버에서 확인하며, 인증된 임원에게만 회의록·지출·수입·전체 재정 현황·결산 자료가 전달됩니다.</p>
+            <p class="lock-note">※ 임원 비밀번호는 교회 서버에서 확인하며, 인증된 임원에게만 회의록·지출·수입·연간 계획안·전체 재정 현황·결산 자료가 전달됩니다.</p>
           </div>
         </div>
 
@@ -1757,11 +1807,91 @@ button{font:inherit;color:inherit}
           <p class="fin-note">※ 표의 칸을 클릭해 날짜 · 구분 · 항목 · 금액 · 비고를 바로 입력하거나 수정할 수 있습니다. <strong>재정·사역부서</strong>(재정부·건축부·장학부·선교부·양육부·성가대·어웨이크 싱어즈·주방사역)는 항목 칸 오른쪽 <strong>▾</strong> 버튼이나 위의 <strong>항목 빠른 추가</strong>로 추천 항목을 고를 수 있고, 직접 입력도 그대로 됩니다. <strong>재정부</strong>는 헌금 5종(예배헌금·십일조·감사·일천번제·절기헌금) 소계를 위에 자동으로 표시합니다. 입력 내용은 즉시 교회 서버에 자동 저장되며, <strong>‘+ 행 추가’</strong>로 줄을 늘리고 오른쪽 <strong>삭제</strong>로 지울 수 있습니다. <strong>‘엑셀로 내려받기’</strong>는 한국어 Excel에서 바로 열리는 UTF-8 CSV 파일로 저장합니다.</p>
         </section>
 
-        <!-- 4) 전체 재정 현황 (임원 전용 · 18개 기관·부서 통합) -->
+        <!-- 3-2) 연간 계획안 (임원 전용 · 기관·부서별 연도별 계획 · 첨부파일) -->
+        <section class="org-panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+          <div class="plan-bar">
+            <div class="plan-years" id="plan-years" role="tablist" aria-label="연간 계획안 연도 선택"></div>
+            <div class="plan-year-add">
+              <input id="plan-year-input" type="text" inputmode="numeric" maxlength="4" placeholder="연도" aria-label="추가할 연도 (4자리)">
+              <button class="btn-tool" type="button" id="plan-year-add-btn">+ 연도 추가</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="plan-copy-prev">이전 연도 계획 불러오기</button>
+            </div>
+          </div>
+
+          <div class="plan-card">
+            <div class="field">
+              <label for="plan-motto">연간 표어 · 핵심 목표</label>
+              <textarea id="plan-motto" placeholder="예: 사랑으로 하나 되어 세상을 향한 빛이 되는 한 해" autocomplete="off"></textarea>
+            </div>
+          </div>
+
+          <div class="plan-toolbar">
+            <h4>세부 사역 계획 <span class="fin-hint" id="plan-sheet-title">표의 칸을 클릭해 바로 입력 · 예산은 자동 합산됩니다</span></h4>
+            <div class="fin-toolbar-right">
+              <button class="btn btn-primary btn-sm" type="button" id="plan-add-row">+ 사역 추가</button>
+            </div>
+          </div>
+          <div class="table-wrap fin-sheet-wrap">
+            <table class="fin-table plan-table" id="plan-table" aria-label="연간 세부 사역 계획 표">
+              <thead>
+                <tr>
+                  <th class="col-no">#</th>
+                  <th class="col-period">시기 / 월</th>
+                  <th class="col-title">사역 · 행사명</th>
+                  <th class="col-detail">세부 내용</th>
+                  <th class="col-budget num">예산 (원)</th>
+                  <th class="col-owner">담당자</th>
+                  <th class="col-del"><span class="sr-only">행 삭제</span></th>
+                </tr>
+              </thead>
+              <tbody id="plan-tbody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4" class="fin-foot-label">연간 총 예산</td>
+                  <td class="num plan-total" id="plan-total-budget">0원</td>
+                  <td colspan="2" id="plan-total-count">사역 0개</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="plan-card" style="margin-top:16px">
+            <h4>계획안 첨부 파일</h4>
+            <label class="file-drop" for="plan-files-input">
+              <span class="file-drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M8 9l4-4 4 4M5 19h14"/></svg></span>
+              <span class="file-drop-text"><strong>파일 선택</strong> · 여러 파일 한 번에 선택 가능</span>
+              <span class="file-drop-hint">PDF · 한글(.hwp/.hwpx) · 엑셀(.xlsx/.xls) · 이미지 · 파일당 최대 10MB</span>
+              <input id="plan-files-input" type="file" multiple accept=".pdf,.hwp,.hwpx,.xls,.xlsx,.csv,.doc,.docx,.ppt,.pptx,.txt,image/*" aria-label="계획안 첨부 파일 선택">
+            </label>
+            <ul class="plan-file-list" id="plan-file-list" aria-live="polite"></ul>
+            <p class="fin-note">※ 파일은 <strong>‘저장’</strong>을 누를 때 교회 서버(Google Drive ‘연간계획안’ 폴더)에 업로드됩니다. 저장된 파일은 <strong>열기 ↗</strong> 링크로 볼 수 있고, 목록에서 <strong>삭제</strong>한 뒤 ‘저장’하면 서버에서도 정리됩니다.</p>
+          </div>
+
+          <div class="plan-card">
+            <div class="field">
+              <label for="plan-note">비고 (메모)</label>
+              <textarea id="plan-note" placeholder="예산 근거, 참고 사항, 협의할 내용 등을 자유롭게 적어 주세요." autocomplete="off"></textarea>
+            </div>
+          </div>
+
+          <div class="plan-actions">
+            <button class="btn btn-primary" type="button" id="plan-save">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              저장
+            </button>
+            <button class="btn-tool" type="button" id="plan-csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M4.5 19.5h15"/></svg>엑셀(CSV) 내려받기</button>
+            <button class="btn-tool" type="button" id="plan-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6.5" rx="1"/></svg>인쇄</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="plan-delete">이 연도 계획 삭제</button>
+            <span class="plan-save-state" id="plan-save-state" role="status" aria-live="polite"></span>
+          </div>
+          <p class="fin-note">※ 연간 계획안은 <strong>교회 임원 로그인 후에만</strong> 열람·작성할 수 있으며, 기관별·연도별로 교회 서버(Google Sheets ‘연간계획안’ 시트)에 저장됩니다. <strong>‘이전 연도 계획 불러오기’</strong>로 직전 연도의 표어와 사역 항목을 복사해 새 연도를 빠르게 작성할 수 있습니다.</p>
+        </section>
+
+        <!-- 4) 전체 재정 현황 (임원 전용 · 19개 기관·부서 통합) -->
         <section class="org-panel" id="panel-overview" role="region" aria-labelledby="all-fin-open-label" hidden>
           <div class="overview-head">
             <div>
-              <h4 class="overview-title">전체 재정 현황 <span class="overview-sub">교회 전체 1 · 전도회 5 · 교육부서 4 · 재정·사역부서 8 = 18개 기관·부서</span></h4>
+              <h4 class="overview-title">전체 재정 현황 <span class="overview-sub">교회 전체 2 · 전도회 5 · 교육부서 4 · 재정·사역부서 8 = 19개 기관·부서</span></h4>
               <p class="overview-desc">모든 기관·부서의 지출·수입을 한자리에서 합산해 보여 줍니다. <strong>각 행이나 ‘열기’ 버튼</strong>을 누르면 그 기관의 <strong>지출·수입</strong> 탭으로 바로 이동해 상세 내역을 보거나 수정할 수 있습니다.</p>
             </div>
             <div class="overview-actions">
@@ -1771,8 +1901,8 @@ button{font:inherit;color:inherit}
             </div>
           </div>
           <div class="fin-summary overview-summary" aria-live="polite">
-            <div class="fin-card fin-card--income"><small>전체 총 수입 (18개 기관 합산)</small><strong id="all-total-income">0원</strong></div>
-            <div class="fin-card fin-card--expense"><small>전체 총 지출 (18개 기관 합산)</small><strong id="all-total-expense">0원</strong></div>
+            <div class="fin-card fin-card--income"><small>전체 총 수입 (19개 기관 합산)</small><strong id="all-total-income">0원</strong></div>
+            <div class="fin-card fin-card--expense"><small>전체 총 지출 (19개 기관 합산)</small><strong id="all-total-expense">0원</strong></div>
             <div class="fin-card fin-card--balance"><small>전체 현재 잔액 (전체 수입 − 전체 지출)</small><strong id="all-total-balance">0원</strong></div>
           </div>
           <p class="all-fin-empty" id="all-fin-empty" hidden>아직 입력된 지출·수입 내역이 없습니다. 기관을 열어 지출·수입을 입력하면 이 표와 합계가 바로 반영됩니다.</p>
@@ -1793,14 +1923,14 @@ button{font:inherit;color:inherit}
               <tfoot id="all-fin-tfoot"></tfoot>
             </table>
           </div>
-          <p class="fin-note">※ 금액은 교회 서버(Google Sheets)에 저장된 입력값을 기준으로 실시간 합산합니다. <strong>건수</strong>는 지출·수입 내역(날짜·항목·금액 중 하나라도 입력된 행) 수입니다. <strong>전체 엑셀로 내려받기</strong>는 18개 기관의 요약표와 모든 상세 내역(기관명 컬럼 포함)을 UTF-8 CSV 파일 하나로 저장합니다.</p>
+          <p class="fin-note">※ 금액은 교회 서버(Google Sheets)에 저장된 입력값을 기준으로 실시간 합산합니다. <strong>건수</strong>는 지출·수입 내역(날짜·항목·금액 중 하나라도 입력된 행) 수입니다. <strong>전체 엑셀로 내려받기</strong>는 19개 기관의 요약표와 모든 상세 내역(기관명 컬럼 포함)을 UTF-8 CSV 파일 하나로 저장합니다.</p>
         </section>
 
-        <!-- 5) 월말 · 연말 결산 (임원 전용 · 18개 기관·부서) -->
+        <!-- 5) 월말 · 연말 결산 (임원 전용 · 19개 기관·부서) -->
         <section class="org-panel" id="panel-settle" role="region" aria-labelledby="settle-open-label" hidden>
           <div class="overview-head">
             <div>
-              <h4 class="overview-title">월말 · 연말 결산 <span class="overview-sub">교회 전체 1 · 전도회 5 · 교육부서 4 · 재정·사역부서 8 = 18개 기관·부서</span></h4>
+              <h4 class="overview-title">월말 · 연말 결산 <span class="overview-sub">교회 전체 2 · 전도회 5 · 교육부서 4 · 재정·사역부서 8 = 19개 기관·부서</span></h4>
               <p class="overview-desc">기관별 <strong>지출·수입</strong> 내역을 날짜 기준으로 합산해 <strong>월말 결산</strong>과 <strong>연말 결산</strong>을 보여 줍니다. 결산서는 인쇄하거나 엑셀(UTF-8 CSV)로 내려받을 수 있습니다.</p>
             </div>
             <div class="overview-actions">
@@ -1836,7 +1966,7 @@ button{font:inherit;color:inherit}
               <span class="fin-donation-title">재정부 헌금 5종 · 당월 소계</span>
               <div class="fin-donation-chips" id="sm-donation-chips"></div>
             </div>
-            <h5 class="settle-subtitle" id="sm-table-title">18개 기관·부서 월말 결산표</h5>
+            <h5 class="settle-subtitle" id="sm-table-title">19개 기관·부서 월말 결산표</h5>
             <div class="table-wrap">
               <table class="fin-table settle-table" aria-labelledby="sm-table-title">
                 <thead><tr>
@@ -1882,7 +2012,7 @@ button{font:inherit;color:inherit}
                 <tfoot id="sy-month-tfoot"></tfoot>
               </table>
             </div>
-            <h5 class="settle-subtitle">18개 기관·부서 연간 결산표</h5>
+            <h5 class="settle-subtitle">19개 기관·부서 연간 결산표</h5>
             <div class="table-wrap">
               <table class="fin-table settle-table" aria-label="기관·부서별 연간 결산표">
                 <thead><tr><th class="col-group">구분</th><th>기관/부서명</th><th class="num">연간 수입</th><th class="num">연간 지출</th><th class="num">연간 수지차</th><th class="num">누적 잔액</th></tr></thead>
@@ -1894,7 +2024,7 @@ button{font:inherit;color:inherit}
           </div>
         </section>
       </div>
-      <p class="org-security-note">※ 행사 안내·사진은 공개 영역이고, 회의록과 지출·수입, 전체 재정 현황, 월말·연말 결산은 교회 서버에서 임원 인증을 거친 뒤에만 전달됩니다. 일반 방문자 화면에는 회의록·재정 자료가 표시되지 않습니다.</p>
+      <p class="org-security-note">※ 행사 안내·사진은 공개 영역이고, 회의록과 지출·수입, 연간 계획안, 전체 재정 현황, 월말·연말 결산은 교회 서버에서 임원 인증을 거친 뒤에만 전달됩니다. 일반 방문자 화면에는 회의록·재정·계획안 자료가 표시되지 않습니다.</p>
 
       <!-- ================= 홈페이지 기본정보 관리 (관리자 전용) ================= -->
       <section class="org-app site-admin" id="site-admin" aria-labelledby="site-admin-title" hidden>
@@ -2180,11 +2310,13 @@ button{font:inherit;color:inherit}
     event:    { label:'행사 안내', printTitle:'행사 안내' },
     meeting:  { label:'회의록',   printTitle:'회의록' },
     finance:  { label:'지출·수입', printTitle:'지출·수입 내역' },
+    plan:     { label:'연간 계획안', printTitle:'연간 계획안' },
     overview: { label:'전체 재정 현황', printTitle:'전체 재정 현황' },
     settle:   { label:'월말·연말 결산', printTitle:'월말·연말 결산' }
   };
   var ORGS = [
     { id:'church_all', name:'교회 전체 · 이벤트', group:'교회 전체' },
+    { id:'pastoral',   name:'목회실', group:'교회 전체' },
     { id:'women1', name:'1여전도회', group:'전도회' },
     { id:'women2', name:'2여전도회', group:'전도회' },
     { id:'women3', name:'3여전도회', group:'전도회' },
@@ -2264,13 +2396,14 @@ button{font:inherit;color:inherit}
     });
   }
   function newFinRow(){ return { id: uid(), date:'', type:'income', item:'', amount:'', memo:'' }; }
-  function emptyOrg(){ return { events:[], meetings:[], finance:[] }; }
+  function emptyOrg(){ return { events:[], meetings:[], finance:[], plans:[] }; }
   function bucket(id){
     if (!state.data[id]) state.data[id] = emptyOrg();
     var d = state.data[id];
     if (!Array.isArray(d.events)) d.events = [];
     if (!Array.isArray(d.meetings)) d.meetings = [];
     if (!Array.isArray(d.finance)) d.finance = [];
+    if (!Array.isArray(d.plans)) d.plans = [];
     return d;
   }
   function ensureOrg(id){
@@ -2295,7 +2428,7 @@ button{font:inherit;color:inherit}
     });
     return { income: income, expense: expense, balance: income - expense };
   }
-  function countsOf(d){ return { events:d.events.length, meetings:d.meetings.length, finance:filledFin(d.finance).length }; }
+  function countsOf(d){ return { events:d.events.length, meetings:d.meetings.length, finance:filledFin(d.finance).length, plans:(d.plans || []).length }; }
 
   /* ---------- 날짜 · 금액 표기 ---------- */
   function fmtDate(s){
@@ -2390,6 +2523,17 @@ button{font:inherit;color:inherit}
   function financeFromServer(f){
     return { id:f.id, date:f.date || '', type:f.type === 'expense' ? 'expense' : 'income', item:f.category || '', amount:(f.amount === 0 || f.amount) ? String(f.amount) : '', memo:f.memo || '' };
   }
+  function planFromServer(p){
+    var items = Array.isArray(p && p.items) ? p.items : [];
+    var files = Array.isArray(p && p.files) ? p.files : [];
+    return {
+      id:(p && p.id) || '', org_id:(p && p.org_id) || '', org_name:(p && p.org_name) || '',
+      year:String((p && p.year) || ''), motto:(p && p.motto) || '',
+      items: items.map(function(it){ it = it || {}; return { period:String(it.period == null ? '' : it.period), title:String(it.title == null ? '' : it.title), detail:String(it.detail == null ? '' : it.detail), budget:Math.max(0, Number(it.budget) || 0), owner:String(it.owner == null ? '' : it.owner) }; }),
+      files: files.map(function(f){ f = f || {}; return { id:String(f.id || ''), name:String(f.name || ''), url:String(f.url || ''), mimeType:String(f.mimeType || ''), size:Number(f.size) || 0 }; }),
+      note:(p && p.note) || '', updated_at:(p && p.updated_at) || ''
+    };
+  }
   function isFilledRow(f){
     return String(f.item || '').trim() !== '' || Number(f.amount) > 0 || String(f.date || '').trim() !== '';
   }
@@ -2408,10 +2552,11 @@ button{font:inherit;color:inherit}
     if (!res || !res.ok) return;
     siteSettings = res.settings || {};
     applySiteSettings(siteSettings);
-    ORGS.forEach(function(o){ var d = bucket(o.id); d.events = []; d.meetings = []; d.finance = []; });
+    ORGS.forEach(function(o){ var d = bucket(o.id); d.events = []; d.meetings = []; d.finance = []; d.plans = []; });
     serverFinanceIds = {};
     (res.events || []).forEach(function(raw){ bucket(orgById(raw.org_id).id).events.push(eventFromServer(raw)); });
     (res.minutes || []).forEach(function(raw){ bucket(orgById(raw.org_id).id).meetings.push(minuteFromServer(raw)); });
+    (res.plans || []).forEach(function(raw){ var p = planFromServer(raw); bucket(orgById(raw.org_id).id).plans.push(p); });
     (res.finance || []).forEach(function(raw){
       var f = financeFromServer(raw);
       var orgId = orgById(raw.org_id).id;
@@ -2680,7 +2825,7 @@ button{font:inherit;color:inherit}
     updateTabUI();
   }
   function isLockedTab(){
-    return !isOfficer && (state.tab === 'meeting' || state.tab === 'finance' || state.tab === 'overview' || state.tab === 'settle');
+    return !isOfficer && (state.tab === 'meeting' || state.tab === 'finance' || state.tab === 'plan' || state.tab === 'overview' || state.tab === 'settle');
   }
   function updateTabUI(){
     var locked = !isOfficer;
@@ -2692,7 +2837,7 @@ button{font:inherit;color:inherit}
       btn.setAttribute('tabindex', (on || (overviewOn && i === 0)) ? '0' : '-1');
     });
     var lockTab = isLockedTab();
-    ['event','meeting','finance','overview','settle'].forEach(function(t){
+    ['event','meeting','finance','plan','overview','settle'].forEach(function(t){
       var p = document.getElementById('panel-' + t);
       if (!p) return;
       if (t === state.tab && !lockTab) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
@@ -2719,17 +2864,20 @@ button{font:inherit;color:inherit}
       if (lockTab) {
         lock.removeAttribute('hidden');
         var isMeeting = state.tab === 'meeting';
+        var isPlan = state.tab === 'plan';
         var isOverview = state.tab === 'overview';
         var isSettle = state.tab === 'settle';
         var lt = document.getElementById('lock-title');
         var ld = document.getElementById('lock-desc');
-        if (lt) lt.textContent = isOverview ? '전체 재정 현황 · 임원 전용' : isSettle ? '월말·연말 결산 · 임원 전용' : isMeeting ? '회의록 · 임원 전용' : '지출·수입 · 임원 전용';
+        if (lt) lt.textContent = isOverview ? '전체 재정 현황 · 임원 전용' : isSettle ? '월말·연말 결산 · 임원 전용' : isMeeting ? '회의록 · 임원 전용' : isPlan ? '연간 계획안 · 임원 전용' : '지출·수입 · 임원 전용';
         if (ld) ld.textContent = isOverview
           ? '전체 재정 현황은 모든 기관·부서의 수입·지출을 합산해 보여 주는 교회 임원 전용 화면입니다. 임원 비밀번호를 입력하면 열립니다.'
           : isSettle
-          ? '월말·연말 결산은 18개 기관·부서의 지출·수입을 월별·연도별로 정리한 교회 임원 전용 결산서입니다. 임원 비밀번호를 입력하면 열립니다.'
+          ? '월말·연말 결산은 19개 기관·부서의 지출·수입을 월별·연도별로 정리한 교회 임원 전용 결산서입니다. 임원 비밀번호를 입력하면 열립니다.'
           : isMeeting
           ? '회의록은 교회 임원만 열람하고 작성할 수 있습니다. 임원 비밀번호를 입력하면 열립니다.'
+          : isPlan
+          ? '연간 계획안(표어·사역 계획·첨부파일)은 교회 임원만 열람하고 작성·수정·삭제할 수 있습니다. 임원 비밀번호를 입력하면 열립니다.'
           : '지출·수입 내역은 교회 임원만 열람하고 작성할 수 있습니다. 임원 비밀번호를 입력하면 열립니다.';
         var err = document.getElementById('lock-error');
         if (err) err.textContent = '';
@@ -2744,10 +2892,11 @@ button{font:inherit;color:inherit}
     if (evForm) evForm.hidden = locked;
     var guestNotice = document.getElementById('guest-notice');
     if (guestNotice) guestNotice.hidden = !locked;
-    /* 탭 카운트: 잠금 상태에서는 회의록 · 지출/수입 개수를 숨김 */
-    var cm = document.getElementById('count-meeting'), cf = document.getElementById('count-finance');
+    /* 탭 카운트: 잠금 상태에서는 회의록 · 지출/수입 · 계획안 개수를 숨김 */
+    var cm = document.getElementById('count-meeting'), cf = document.getElementById('count-finance'), cp = document.getElementById('count-plan');
     if (cm) cm.hidden = locked;
     if (cf) cf.hidden = locked;
+    if (cp) cp.hidden = locked;
     /* 모드 표시 · 버튼 */
     var chip = document.getElementById('mode-chip');
     var loginBtn = document.getElementById('officer-login-open');
@@ -2763,10 +2912,10 @@ button{font:inherit;color:inherit}
 
   /* ---------- 전체 렌더 ---------- */
   function summaryHTML(c){
-    if (!isOfficer) return '행사 <strong>' + c.events + '</strong> <span class="summary-lock">· 회의록·지출/수입은 임원 전용</span>';
-    return '행사 <strong>' + c.events + '</strong> · 회의록 <strong>' + c.meetings + '</strong> · 지출/수입 <strong>' + c.finance + '</strong>';
+    if (!isOfficer) return '행사 <strong>' + c.events + '</strong> <span class="summary-lock">· 회의록·지출/수입·계획안은 임원 전용</span>';
+    return '행사 <strong>' + c.events + '</strong> · 회의록 <strong>' + c.meetings + '</strong> · 지출/수입 <strong>' + c.finance + '</strong> · 연간 계획안 <strong>' + c.plans + '</strong>';
   }
-  function orgBadgeCount(c){ return isOfficer ? (c.events + c.meetings + c.finance) : c.events; }
+  function orgBadgeCount(c){ return isOfficer ? (c.events + c.meetings + c.finance + c.plans) : c.events; }
   function renderOrgBadges(){
     document.querySelectorAll('.org-btn').forEach(function(btn){
       var on = btn.getAttribute('data-org') === state.org;
@@ -2805,6 +2954,16 @@ button{font:inherit;color:inherit}
     ['sm-org-tbody','sm-org-tfoot','sy-org-tbody','sy-org-tfoot','sy-month-tbody','sy-month-tfoot'].forEach(function(id){ var el = document.getElementById(id); if (el) el.innerHTML = ''; });
     ['sm-carry','sm-income','sm-expense','sm-balance','sy-income','sy-expense','sy-balance','sy-carry'].forEach(function(id){ var el = document.getElementById(id); if (el) { el.textContent = '0원'; el.classList.remove('neg'); } });
     ['sm-donation-chips','sy-donation-chips'].forEach(function(id){ var el = document.getElementById(id); if (el) el.innerHTML = ''; });
+    /* 연간 계획안도 잠금 상태에서는 DOM에서 지운다 */
+    var ptb = document.getElementById('plan-tbody'); if (ptb) ptb.innerHTML = '';
+    var pyr = document.getElementById('plan-years'); if (pyr) pyr.innerHTML = '';
+    var pfl = document.getElementById('plan-file-list'); if (pfl) pfl.innerHTML = '';
+    var pmo = document.getElementById('plan-motto'); if (pmo) pmo.value = '';
+    var pno = document.getElementById('plan-note'); if (pno) pno.value = '';
+    var ptb2 = document.getElementById('plan-total-budget'); if (ptb2) ptb2.textContent = '0원';
+    var ptc = document.getElementById('plan-total-count'); if (ptc) ptc.textContent = '사역 0개';
+    var pst = document.getElementById('plan-save-state'); if (pst) { pst.textContent = ''; pst.className = 'plan-save-state'; }
+    planDraft = null; planPending = [];
     closeItemMenu();
     var ps = document.getElementById('print-sheet'); if (ps) ps.innerHTML = '';
   }
@@ -2819,10 +2978,12 @@ button{font:inherit;color:inherit}
     document.getElementById('count-event').textContent = c0.events;
     document.getElementById('count-meeting').textContent = c0.meetings;
     document.getElementById('count-finance').textContent = c0.finance;
+    var cpEl = document.getElementById('count-plan'); if (cpEl) cpEl.textContent = c0.plans;
     renderEvents(d.events);
     if (isOfficer) {
       renderMeetings(d.meetings);
       renderFinance(d.finance);
+      renderPlan();
       renderOverview();
       if (state.tab === 'settle') renderSettle();
     } else {
@@ -2837,7 +2998,8 @@ button{font:inherit;color:inherit}
     document.getElementById('count-event').textContent = c0.events;
     document.getElementById('count-meeting').textContent = c0.meetings;
     document.getElementById('count-finance').textContent = c0.finance;
-    if (isOfficer) { renderOverview(); if (state.tab === 'settle') renderSettle(); }
+    var cpEl = document.getElementById('count-plan'); if (cpEl) cpEl.textContent = c0.plans;
+    if (isOfficer) { renderPlan(); renderOverview(); if (state.tab === 'settle') renderSettle(); }
     renderOrgBadges();
   }
 
@@ -3331,6 +3493,437 @@ button{font:inherit;color:inherit}
     });
   }
 
+  /* ---------- 연간 계획안 (기관·부서별 연도별 계획 · 첨부파일 · 임원 전용) ---------- */
+  var planYear = null;         /* 지금 선택한 연도 (문자열) */
+  var planDraft = null;        /* 작업 중인 계획안 { orgId, id, year, motto, items, files, note, dirty, savedAt } */
+  var planPending = [];        /* 새로 고른 파일 [{ key, name, size, mimeType, base64 }] */
+  var planExtraYears = [];     /* 사용자가 ‘+ 연도 추가’로 넣은 연도 */
+  var PLAN_MAX_FILE = 10 * 1024 * 1024; /* 파일당 최대 10MB */
+
+  function thisPlanYear(){ return todayStr().slice(0, 4); }
+  function planListOf(orgId){ return bucket(orgId).plans || []; }
+  function findPlan(orgId, year){
+    var list = planListOf(orgId);
+    for (var i = 0; i < list.length; i++) if (String(list[i].year) === String(year)) return list[i];
+    return null;
+  }
+  function newPlanItem(){ return { period:'', title:'', detail:'', budget:0, owner:'' }; }
+  function clonePlanItems(items){
+    return (items || []).map(function(it){ it = it || {}; return { period:it.period || '', title:it.title || '', detail:it.detail || '', budget:Math.max(0, Number(it.budget) || 0), owner:it.owner || '' }; });
+  }
+  function planFilledItems(draft){
+    return ((draft && draft.items) || []).filter(function(it){
+      return String(it.period || '').trim() !== '' || String(it.title || '').trim() !== '' || String(it.detail || '').trim() !== '' || String(it.owner || '').trim() !== '' || Number(it.budget) > 0;
+    }).map(function(it){
+      return { period:String(it.period || '').trim(), title:String(it.title || '').trim(), detail:String(it.detail || '').trim(), budget:Math.max(0, Number(it.budget) || 0), owner:String(it.owner || '').trim() };
+    });
+  }
+  function planBudgetSum(items){
+    var sum = 0;
+    (items || []).forEach(function(it){ sum += Math.max(0, Number(it.budget) || 0); });
+    return sum;
+  }
+  function planYearOptions(orgId){
+    var y = Number(thisPlanYear());
+    var set = {}, out = [];
+    function add(v){
+      v = String(v);
+      if (!/^\d{4}$/.test(v) || set[v]) return;
+      set[v] = true; out.push(v);
+    }
+    for (var k = y - 1; k <= y + 2; k++) add(k);
+    planListOf(orgId).forEach(function(p){ add(p.year); });
+    planExtraYears.forEach(function(v){ add(v); });
+    if (planYear) add(planYear);
+    out.sort();
+    return out;
+  }
+  function ensurePlanDraft(){
+    var orgId = state.org;
+    var years = planYearOptions(orgId);
+    if (!planYear || years.indexOf(String(planYear)) < 0) planYear = thisPlanYear();
+    if (planDraft && String(planDraft.year) === String(planYear) && planDraft.orgId === orgId) return planDraft;
+    var saved = findPlan(orgId, planYear);
+    if (saved) {
+      planDraft = {
+        orgId: orgId, id: saved.id, year: String(saved.year), motto: saved.motto || '',
+        items: clonePlanItems(saved.items),
+        files: (saved.files || []).map(function(f){ return { id:f.id, name:f.name, url:f.url, mimeType:f.mimeType, size:f.size }; }),
+        note: saved.note || '', dirty: false, savedAt: saved.updated_at || ''
+      };
+    } else {
+      planDraft = { orgId: orgId, id: '', year: String(planYear), motto: '', items: [newPlanItem()], files: [], note: '', dirty: false, savedAt: '' };
+    }
+    planPending = [];
+    return planDraft;
+  }
+  function planDraftIsDirty(){ return !!(planDraft && planDraft.dirty) || planPending.length > 0; }
+  function markPlanDirty(){
+    if (planDraft) planDraft.dirty = true;
+    var st = document.getElementById('plan-save-state');
+    if (st) { st.className = 'plan-save-state is-busy'; st.textContent = '저장되지 않은 변경 사항이 있습니다.'; }
+  }
+  function fmtBytes(n){
+    n = Number(n) || 0;
+    if (n >= 1024 * 1024) return (Math.round(n / 1024 / 1024 * 10) / 10) + 'MB';
+    if (n >= 1024) return Math.max(1, Math.round(n / 1024)) + 'KB';
+    return n + 'B';
+  }
+  function fmtPlanSaved(iso){
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return (d.getMonth() + 1) + '. ' + d.getDate() + '. ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function fileExtLabel(name, mime){
+    var m = String(name || '').match(/\.([A-Za-z0-9]+)$/);
+    if (m) return m[1].toUpperCase().slice(0, 4);
+    mime = String(mime || '');
+    if (mime.indexOf('image/') === 0) return 'IMG';
+    if (mime === 'application/pdf') return 'PDF';
+    return 'FILE';
+  }
+
+  function renderPlanYears(){
+    var host = document.getElementById('plan-years');
+    if (!host) return;
+    var years = planYearOptions(state.org);
+    host.innerHTML = years.map(function(y){
+      var saved = !!findPlan(state.org, y);
+      var on = String(y) === String(planYear);
+      return '<button type="button" class="plan-year-chip" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-plan-year="' + esc(y) + '" title="' + (saved ? '저장된 계획안 있음' : '작성 전') + '">' + esc(y) + '년<span class="plan-year-dot"' + (saved ? '' : ' hidden') + ' aria-hidden="true"></span></button>';
+    }).join('');
+  }
+  function renderPlanFiles(){
+    var host = document.getElementById('plan-file-list');
+    if (!host || !planDraft) return;
+    var rows = [];
+    (planDraft.files || []).forEach(function(f, i){
+      rows.push('<li class="plan-file" data-plan-file="saved:' + i + '">' +
+        '<span class="plan-file-ico" aria-hidden="true">' + esc(fileExtLabel(f.name, f.mimeType)) + '</span>' +
+        '<span class="plan-file-name">' + esc(f.name) + '</span>' +
+        '<span class="plan-file-meta">' + esc(fmtBytes(f.size)) + '</span>' +
+        '<span class="plan-file-actions">' +
+          '<a class="plan-file-open" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">열기 ↗</a>' +
+          '<button type="button" class="item-del" data-plan-file-del="saved:' + i + '" aria-label="' + esc(f.name) + ' 삭제">' + ICON_TRASH + '삭제</button>' +
+        '</span>' +
+      '</li>');
+    });
+    planPending.forEach(function(p, i){
+      rows.push('<li class="plan-file" data-plan-file="new:' + i + '">' +
+        '<span class="plan-file-ico" aria-hidden="true">' + esc(fileExtLabel(p.name, p.mimeType)) + '</span>' +
+        '<span class="plan-file-name">' + esc(p.name) + '</span>' +
+        '<span class="plan-file-meta">' + esc(fmtBytes(p.size)) + '</span>' +
+        '<span class="plan-file-pending">저장 시 업로드</span>' +
+        '<span class="plan-file-actions">' +
+          '<button type="button" class="item-del" data-plan-file-del="new:' + i + '" aria-label="' + esc(p.name) + ' 삭제">' + ICON_TRASH + '삭제</button>' +
+        '</span>' +
+      '</li>');
+    });
+    host.innerHTML = rows.join('');
+  }
+  function planRowHTML(it, i){
+    var n = i + 1;
+    return '<tr class="plan-row" data-plan-row="' + i + '">' +
+      '<td class="col-no">' + n + '</td>' +
+      '<td class="col-period"><input class="cell-input" type="text" data-plan-field="period" value="' + esc(it.period || '') + '" placeholder="예: 3월 · 1분기" autocomplete="off" aria-label="' + n + '행 시기·월"></td>' +
+      '<td class="col-title"><input class="cell-input cell-title" type="text" data-plan-field="title" value="' + esc(it.title || '') + '" placeholder="사역·행사명" autocomplete="off" aria-label="' + n + '행 사역·행사명"></td>' +
+      '<td class="col-detail"><input class="cell-input" type="text" data-plan-field="detail" value="' + esc(it.detail || '') + '" placeholder="세부 내용" autocomplete="off" aria-label="' + n + '행 세부 내용"></td>' +
+      '<td class="col-budget"><input class="cell-input cell-amount" type="number" inputmode="numeric" min="0" step="1000" data-plan-field="budget" value="' + esc(Number(it.budget) > 0 ? it.budget : '') + '" placeholder="0" aria-label="' + n + '행 예산"></td>' +
+      '<td class="col-owner"><input class="cell-input" type="text" data-plan-field="owner" value="' + esc(it.owner || '') + '" placeholder="담당자" autocomplete="off" aria-label="' + n + '행 담당자"></td>' +
+      '<td class="col-del"><button type="button" class="item-del row-del" data-plan-row-del="' + i + '" aria-label="' + n + '행 삭제" title="행 삭제">' + ICON_TRASH + '</button></td>' +
+    '</tr>';
+  }
+  function updatePlanTotals(){
+    if (!planDraft) return;
+    var total = planBudgetSum(planDraft.items);
+    var tb = document.getElementById('plan-total-budget'); if (tb) tb.textContent = fmtMoney(total);
+    var tc = document.getElementById('plan-total-count'); if (tc) tc.textContent = '사역 ' + planFilledItems(planDraft).length + '개';
+  }
+  function renderPlanTable(){
+    if (!planDraft) return;
+    var tbody = document.getElementById('plan-tbody');
+    if (!tbody) return;
+    if (!planDraft.items.length) planDraft.items.push(newPlanItem());
+    tbody.innerHTML = planDraft.items.map(planRowHTML).join('');
+    updatePlanTotals();
+  }
+  function renderPlan(){
+    if (!isOfficer) return;
+    ensurePlanDraft();
+    var st = document.getElementById('plan-sheet-title');
+    if (st) st.textContent = planYear + '년 · 표의 칸을 클릭해 바로 입력 · 예산은 자동 합산됩니다';
+    var motto = document.getElementById('plan-motto');
+    if (motto && motto.value !== planDraft.motto) motto.value = planDraft.motto || '';
+    var note = document.getElementById('plan-note');
+    if (note && note.value !== planDraft.note) note.value = planDraft.note || '';
+    renderPlanYears();
+    renderPlanTable();
+    renderPlanFiles();
+    var stateEl = document.getElementById('plan-save-state');
+    if (stateEl && !planDraftIsDirty()) {
+      stateEl.className = 'plan-save-state';
+      stateEl.textContent = planDraft.id ? ('저장됨' + (planDraft.savedAt ? ' · 최근 저장 ' + fmtPlanSaved(planDraft.savedAt) : '')) : '아직 저장되지 않은 새 계획안입니다.';
+    }
+    var delBtn = document.getElementById('plan-delete');
+    if (delBtn) delBtn.hidden = !planDraft.id;
+  }
+  function readPlanFile(file, done){
+    var reader = new FileReader();
+    reader.onload = function(){ done(null, String(reader.result || '')); };
+    reader.onerror = function(){ done(new Error('READ_FAILED')); };
+    reader.readAsDataURL(file);
+  }
+  function addPlanFiles(fileList){
+    if (!isOfficer) return;
+    ensurePlanDraft();
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    var errs = [], todo = 0;
+    files.forEach(function(file){
+      if (file.size > PLAN_MAX_FILE) { errs.push(file.name + ' (' + fmtBytes(file.size) + ' · 10MB 초과)'); return; }
+      todo++;
+      readPlanFile(file, function(err, dataUrl){
+        if (err) errs.push(file.name + ' (읽기 실패)');
+        else planPending.push({ key: uid(), name: file.name || ('plan-' + Date.now()), size: file.size || 0, mimeType: file.type || 'application/octet-stream', base64: String(dataUrl).split(',')[1] || '' });
+        todo--;
+        if (todo === 0) done();
+      });
+    });
+    if (todo === 0) done();
+    function done(){
+      if (errs.length) toast('첨부하지 못한 파일: ' + errs.join(', '));
+      if (planPending.length) { markPlanDirty(); renderPlanFiles(); }
+    }
+  }
+  function savePlanToServer(){
+    if (!isOfficer) return;
+    var org = currentOrg();
+    var d = ensurePlanDraft();
+    var stateEl = document.getElementById('plan-save-state');
+    var btn = document.getElementById('plan-save');
+    var items = planFilledItems(d);
+    var payloadFiles = (d.files || []).map(function(f){ return { id:f.id, name:f.name, url:f.url, mimeType:f.mimeType, size:f.size }; })
+      .concat(planPending.map(function(p){ return { name:p.name, mimeType:p.mimeType, base64:p.base64 }; }));
+    var hasContent = String(d.motto || '').trim() !== '' || items.length > 0 || String(d.note || '').trim() !== '' || payloadFiles.length > 0;
+    if (!hasContent) {
+      if (stateEl) { stateEl.className = 'plan-save-state is-error'; stateEl.textContent = '저장할 내용이 없습니다. 표어·사역 계획·첨부파일 중 하나 이상을 입력해 주세요.'; }
+      toast('저장할 계획안 내용을 먼저 입력해 주세요.');
+      return;
+    }
+    if (btn) btn.disabled = true;
+    if (stateEl) {
+      stateEl.className = 'plan-save-state is-busy';
+      stateEl.textContent = planPending.length ? ('저장 중… (첨부 파일 ' + planPending.length + '개 업로드)') : '저장 중…';
+    }
+    apiPost({ action:'savePlan', org_id: org.id, org_name: org.name, id: d.id || '', year: d.year, motto: String(d.motto || ''), items: items, note: String(d.note || ''), files: payloadFiles })
+      .then(function(res){
+        if (!res || !res.ok || !res.plan) throw new Error((res && res.error) || 'SAVE_FAILED');
+        var plan = planFromServer(res.plan);
+        var list = bucket(org.id).plans;
+        var replaced = false;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === plan.id || String(list[i].year) === String(plan.year)) { list[i] = plan; replaced = true; break; }
+        }
+        if (!replaced) list.push(plan);
+        planPending = [];
+        planYear = String(plan.year);
+        planDraft = { orgId: org.id, id: plan.id, year: String(plan.year), motto: plan.motto, items: clonePlanItems(plan.items), files: plan.files.map(function(f){ return { id:f.id, name:f.name, url:f.url, mimeType:f.mimeType, size:f.size }; }), note: plan.note, dirty: false, savedAt: plan.updated_at || '' };
+        if (!planDraft.items.length) planDraft.items.push(newPlanItem());
+        if (stateEl) { stateEl.className = 'plan-save-state'; stateEl.textContent = '저장 완료 · ' + fmtPlanSaved(planDraft.savedAt) + ' (교회 서버에 저장됨)'; }
+        flashSaved();
+        renderAll();
+        var st2 = document.getElementById('plan-save-state');
+        if (st2) { st2.className = 'plan-save-state'; st2.textContent = '저장 완료 · ' + fmtPlanSaved(planDraft.savedAt) + ' (교회 서버에 저장됨)'; }
+        toast('연간 계획안이 교회 서버에 저장되었습니다.');
+      })
+      .catch(function(err){
+        var m = (err && err.message) || '';
+        if (stateEl) { stateEl.className = 'plan-save-state is-error'; stateEl.textContent = '저장하지 못했습니다' + (m ? ' (' + m + ')' : '') + ' · 잠시 후 다시 시도해 주세요.'; }
+        toast('연간 계획안을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      })
+      .then(function(){ if (btn) btn.disabled = false; });
+  }
+  function deletePlanOnServer(){
+    if (!isOfficer) return;
+    var d = planDraft;
+    if (!d || !d.id) { toast('이 연도에 저장된 계획안이 없습니다.'); return; }
+    if (!window.confirm(d.year + '년 연간 계획안을 교회 서버에서 삭제할까요?\n첨부된 파일도 함께 정리됩니다.')) return;
+    var btn = document.getElementById('plan-delete'); if (btn) btn.disabled = true;
+    apiPost({ action:'deletePlan', id: d.id }).then(function(res){
+      if (!res || !res.ok) throw new Error((res && res.error) || 'DELETE_FAILED');
+      bucket(state.org).plans = planListOf(state.org).filter(function(p){ return p.id !== d.id; });
+      planDraft = null; planPending = [];
+      renderAll();
+      var st = document.getElementById('plan-save-state'); if (st) { st.className = 'plan-save-state'; st.textContent = d.year + '년 계획안이 삭제되었습니다.'; }
+      toast(d.year + '년 연간 계획안이 삭제되었습니다.');
+    }).catch(function(){
+      toast('삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }).then(function(){ if (btn) btn.disabled = false; });
+  }
+  function copyPrevPlan(){
+    if (!isOfficer) return;
+    var d = ensurePlanDraft();
+    var prevYear = String(Number(d.year) - 1);
+    var prev = findPlan(state.org, prevYear);
+    if (!prev) { toast(prevYear + '년 연간 계획안이 없어 불러올 수 없습니다.'); return; }
+    var items = clonePlanItems(prev.items);
+    var count = planFilledItems(prev).length;
+    var msg = prevYear + '년 연간 계획안에서 연간 표어와 사역 항목 ' + count + '개를 ' + d.year + '년으로 불러옵니다.\n현재 ' + d.year + '년 폼에 입력한 내용은 덮어씁니다. 계속할까요?';
+    if (!window.confirm(msg)) return;
+    d.motto = prev.motto || '';
+    d.items = items.length ? items : [newPlanItem()];
+    var hasBlank = d.items.some(function(it){ return String(it.period || '').trim() === '' && String(it.title || '').trim() === '' && String(it.detail || '').trim() === '' && String(it.owner || '').trim() === '' && !(Number(it.budget) > 0); });
+    if (!hasBlank) d.items.push(newPlanItem());
+    markPlanDirty();
+    renderPlan();
+    toast(prevYear + '년 계획안을 불러왔습니다. 수정한 뒤 ‘저장’을 눌러 주세요.');
+  }
+  function exportPlanExcel(){
+    if (!isOfficer) return;
+    var org = currentOrg();
+    var d = ensurePlanDraft();
+    var items = planFilledItems(d);
+    var rows = [['쉼의교회 ' + org.name + ' ' + d.year + '년 연간 계획안']];
+    rows.push(['연간 표어 · 핵심 목표', String(d.motto || '').trim()]);
+    rows.push([]);
+    rows.push(['시기/월', '사역·행사명', '세부 내용', '예산(원)', '담당자']);
+    items.forEach(function(it){ rows.push([it.period, it.title, it.detail, it.budget, it.owner]); });
+    rows.push(['연간 총 예산', '', '', planBudgetSum(d.items), '']);
+    rows.push([]);
+    rows.push(['비고', String(d.note || '')]);
+    var files = (d.files || []).map(function(f){ return f.name; }).concat(planPending.map(function(p){ return p.name + ' (저장 시 업로드)'; }));
+    if (files.length) rows.push(['첨부 파일', files.join(', ')]);
+    downloadCSV('쉼의교회_' + org.name + '_' + d.year + '년_연간계획안.csv', rows);
+    toast('연간 계획안을 엑셀(CSV) 파일로 내보냈습니다.');
+  }
+  function planPrintHTML(){
+    var org = currentOrg();
+    var d = ensurePlanDraft();
+    var items = planFilledItems(d);
+    var h = '<h1>쉼의교회 ' + esc(org.name) + ' ' + esc(d.year) + '년 연간 계획안</h1>' +
+      '<p class="ps-meta">Shim Restore Church · ' + esc(org.group) + ' · 출력일 ' + esc(stamp()) + '</p>' +
+      '<table><tbody><tr><th>연간 표어 · 핵심 목표</th><td>' + (String(d.motto || '').trim() ? esc(d.motto) : '—') + '</td></tr></tbody></table>' +
+      '<h2>세부 사역 계획</h2>' +
+      '<table><thead><tr><th>#</th><th>시기/월</th><th>사역·행사명</th><th>세부 내용</th><th class="num">예산(원)</th><th>담당자</th></tr></thead><tbody>';
+    if (!items.length) h += '<tr><td colspan="6">등록된 세부 사역 계획이 없습니다.</td></tr>';
+    else items.forEach(function(it, i){
+      h += '<tr><td>' + (i + 1) + '</td><td>' + esc(it.period || '—') + '</td><td>' + esc(it.title || '—') + '</td><td>' + esc(it.detail || '') + '</td><td class="num">' + esc(fmtMoney(it.budget)) + '</td><td>' + esc(it.owner || '') + '</td></tr>';
+    });
+    h += '</tbody><tfoot><tr class="ps-total"><td colspan="4">연간 총 예산</td><td class="num">' + esc(fmtMoney(planBudgetSum(d.items))) + '</td><td></td></tr></tfoot></table>';
+    if (String(d.note || '').trim()) h += '<h2>비고</h2><table><tbody><tr><td>' + esc(d.note) + '</td></tr></tbody></table>';
+    var files = (d.files || []).map(function(f){ return f.name; }).concat(planPending.map(function(p){ return p.name + ' (저장 시 업로드)'; }));
+    if (files.length) h += '<h2>첨부 파일</h2><table><tbody>' + files.map(function(n, i){ return '<tr><td>' + (i + 1) + '. ' + esc(n) + '</td></tr>'; }).join('') + '</tbody></table>';
+    return h;
+  }
+
+  /* 연간 계획안 이벤트 */
+  var planYearsHost = document.getElementById('plan-years');
+  if (planYearsHost) {
+    planYearsHost.addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('[data-plan-year]') : null;
+      if (!btn || !isOfficer) return;
+      var y = btn.getAttribute('data-plan-year');
+      if (String(y) === String(planYear)) return;
+      if (planDraftIsDirty() && !window.confirm('저장하지 않은 변경 사항이 있습니다. 저장하지 않고 ' + y + '년으로 이동할까요?')) return;
+      planYear = y; planDraft = null; planPending = [];
+      renderPlan();
+    });
+  }
+  function addPlanYear(){
+    if (!isOfficer) return;
+    var el = document.getElementById('plan-year-input');
+    var y = String((el && el.value) || '').trim();
+    if (!/^\d{4}$/.test(y) || Number(y) < 2000 || Number(y) > 2099) { toast('연도는 4자리 숫자로 입력해 주세요. (예: 2029)'); if (el) el.focus(); return; }
+    if (planDraftIsDirty() && !window.confirm('저장하지 않은 변경 사항이 있습니다. 저장하지 않고 ' + y + '년으로 이동할까요?')) return;
+    planExtraYears.push(y);
+    planYear = y; planDraft = null; planPending = [];
+    if (el) el.value = '';
+    renderPlan();
+    toast(y + '년 계획안을 새로 작성합니다.');
+  }
+  var planYearAddBtn = document.getElementById('plan-year-add-btn');
+  if (planYearAddBtn) planYearAddBtn.addEventListener('click', addPlanYear);
+  var planYearInput = document.getElementById('plan-year-input');
+  if (planYearInput) planYearInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); addPlanYear(); } });
+  var planCopyBtn = document.getElementById('plan-copy-prev');
+  if (planCopyBtn) planCopyBtn.addEventListener('click', copyPrevPlan);
+  var planDeleteBtn = document.getElementById('plan-delete');
+  if (planDeleteBtn) planDeleteBtn.addEventListener('click', deletePlanOnServer);
+  var planAddRowBtn = document.getElementById('plan-add-row');
+  if (planAddRowBtn) planAddRowBtn.addEventListener('click', function(){
+    if (!isOfficer) return;
+    var d = ensurePlanDraft();
+    d.items.push(newPlanItem());
+    markPlanDirty();
+    renderPlanTable();
+    var rows = document.querySelectorAll('#plan-tbody tr');
+    var last = rows[rows.length - 1];
+    if (last) { var f = last.querySelector('[data-plan-field="period"]'); if (f) f.focus(); }
+  });
+  var planMottoEl = document.getElementById('plan-motto');
+  if (planMottoEl) planMottoEl.addEventListener('input', function(){ var d = ensurePlanDraft(); if (d.motto !== planMottoEl.value) { d.motto = planMottoEl.value; markPlanDirty(); } });
+  var planNoteEl = document.getElementById('plan-note');
+  if (planNoteEl) planNoteEl.addEventListener('input', function(){ var d = ensurePlanDraft(); if (d.note !== planNoteEl.value) { d.note = planNoteEl.value; markPlanDirty(); } });
+  var planTbodyEl = document.getElementById('plan-tbody');
+  if (planTbodyEl) {
+    planTbodyEl.addEventListener('input', function(e){
+      if (!isOfficer) return;
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var field = t.getAttribute('data-plan-field');
+      if (!field) return;
+      var tr = t.closest('tr[data-plan-row]');
+      if (!tr) return;
+      var idx = parseInt(tr.getAttribute('data-plan-row'), 10);
+      var d = ensurePlanDraft();
+      if (!d.items[idx]) return;
+      if (field === 'budget') d.items[idx].budget = Math.max(0, Number(t.value) || 0);
+      else d.items[idx][field] = t.value;
+      markPlanDirty();
+      updatePlanTotals();
+    });
+    planTbodyEl.addEventListener('click', function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var del = t.closest('[data-plan-row-del]');
+      if (!del || !isOfficer) return;
+      var idx = parseInt(del.getAttribute('data-plan-row-del'), 10);
+      var d = ensurePlanDraft();
+      d.items.splice(idx, 1);
+      if (!d.items.length) d.items.push(newPlanItem());
+      markPlanDirty();
+      renderPlanTable();
+    });
+  }
+  var planFilesInput = document.getElementById('plan-files-input');
+  if (planFilesInput) planFilesInput.addEventListener('change', function(){
+    addPlanFiles(planFilesInput.files);
+    try { planFilesInput.value = ''; } catch (e) {}
+  });
+  var planFileListEl = document.getElementById('plan-file-list');
+  if (planFileListEl) planFileListEl.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var del = t.closest('[data-plan-file-del]');
+    if (!del || !isOfficer) return;
+    var key = del.getAttribute('data-plan-file-del') || '';
+    var parts = key.split(':');
+    var kind = parts[0], idx = parseInt(parts[1], 10);
+    var d = ensurePlanDraft();
+    if (kind === 'saved') d.files.splice(idx, 1);
+    else if (kind === 'new') planPending.splice(idx, 1);
+    markPlanDirty();
+    renderPlanFiles();
+    toast(kind === 'saved' ? '첨부 파일을 목록에서 뺐습니다. ‘저장’을 누르면 서버에서도 정리됩니다.' : '첨부 파일을 뺐습니다.');
+  });
+  var planSaveBtn = document.getElementById('plan-save');
+  if (planSaveBtn) planSaveBtn.addEventListener('click', savePlanToServer);
+  var planCsvBtn = document.getElementById('plan-csv');
+  if (planCsvBtn) planCsvBtn.addEventListener('click', exportPlanExcel);
+  var planPrintBtn = document.getElementById('plan-print');
+  if (planPrintBtn) planPrintBtn.addEventListener('click', function(){ if (!ensureAccess('plan')) return; buildPrintSheet('plan'); try { window.print(); } catch (e) {} });
+
   /* ---------- 서버에서 불러오기 ---------- */
   function updateSaveBadge(){
     if (!serverOnline) return setSaveBadge('교회 서버 연결 중…');
@@ -3382,10 +3975,11 @@ button{font:inherit;color:inherit}
       clearOfficerPin();
       var ps = document.getElementById('print-sheet'); if (ps) ps.innerHTML = '';
       if (lockError) lockError.textContent = '';
-      /* 잠그면 서버에서 받아 둔 임원 전용 데이터(회의록·지출/수입·결산)를 메모리에서 지운다 */
-      ORGS.forEach(function(o){ var d = bucket(o.id); d.meetings = []; d.finance = []; });
+      /* 잠그면 서버에서 받아 둔 임원 전용 데이터(회의록·지출/수입·결산·계획안)를 메모리에서 지운다 */
+      ORGS.forEach(function(o){ var d = bucket(o.id); d.meetings = []; d.finance = []; d.plans = []; });
       serverFinanceIds = {};
-      if (state.tab === 'settle' || state.tab === 'overview' || state.tab === 'meeting' || state.tab === 'finance') { state.tab = 'event'; save(); }
+      planDraft = null; planPending = [];
+      if (state.tab === 'settle' || state.tab === 'overview' || state.tab === 'meeting' || state.tab === 'finance' || state.tab === 'plan') { state.tab = 'event'; save(); }
       updateSaveBadge();
     } else if (onOfficerReady) {
       updateSaveBadge();
@@ -3725,7 +4319,7 @@ button{font:inherit;color:inherit}
   }
   document.getElementById('fin-download').addEventListener('click', exportFinanceExcel);
 
-  /* ---------- 전체 재정 현황 (임원 전용 · 18개 기관·부서 통합) ---------- */
+  /* ---------- 전체 재정 현황 (임원 전용 · 19개 기관·부서 통합) ---------- */
   var GROUP_ORDER = ['교회 전체', '전도회', '교육부서', '재정·사역부서'];
   var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function computeOverview(){
@@ -3871,12 +4465,12 @@ button{font:inherit;color:inherit}
     var ov = computeOverview();
     if (!ov.total.count) { toast('내려받을 지출·수입 내역이 없습니다.'); return; }
     downloadCSV('쉼의교회_전체기관_지출수입_' + todayStr() + '.csv', overviewCSVRows(ov));
-    toast('18개 기관 전체 내역을 엑셀 파일(.csv)로 내려받았습니다.');
+    toast('19개 기관 전체 내역을 엑셀 파일(.csv)로 내려받았습니다.');
   }
   var allFinDownload = document.getElementById('all-fin-download');
   if (allFinDownload) allFinDownload.addEventListener('click', exportOverviewExcel);
 
-  /* ---------- 월말 · 연말 결산 (임원 전용 · 18개 기관·부서) ---------- */
+  /* ---------- 월말 · 연말 결산 (임원 전용 · 19개 기관·부서) ---------- */
   function finYearMonth(f){
     var m = String(f.date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return null;
@@ -4145,7 +4739,7 @@ button{font:inherit;color:inherit}
     var ym = settleMonthVal();
     var s = computeMonthSettlement(ym);
     var h = '<h1>쉼의교회 월말 결산서 (' + esc(ym) + ')</h1>' +
-      '<p class="ps-meta">Shim Restore Church · 18개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
+      '<p class="ps-meta">Shim Restore Church · 19개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
       '<table class="ps-overview-summary"><tbody><tr>' +
       '<th>전월 이월 잔액</th><td class="num">' + esc(signedMoney(s.total.carry)) + '</td>' +
       '<th>당월 총 수입</th><td class="num">' + esc(fmtMoney(s.total.income)) + '</td>' +
@@ -4168,7 +4762,7 @@ button{font:inherit;color:inherit}
     var year = settleYearVal();
     var s = computeYearSettlement(year);
     var h = '<h1>쉼의교회 연말 결산서 (' + esc(year) + '년)</h1>' +
-      '<p class="ps-meta">Shim Restore Church · 18개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
+      '<p class="ps-meta">Shim Restore Church · 19개 기관·부서 · 출력일 ' + esc(stamp()) + '</p>' +
       '<table class="ps-overview-summary"><tbody><tr>' +
       '<th>전년도 이월 잔액</th><td class="num">' + esc(signedMoney(s.total.carry)) + '</td>' +
       '<th>연간 총 수입</th><td class="num">' + esc(fmtMoney(s.total.income)) + '</td>' +
@@ -4252,12 +4846,16 @@ button{font:inherit;color:inherit}
       sheet.innerHTML = settleKind === 'year' ? yearPrintHTML() : monthPrintHTML();
       return;
     }
+    if (kind === 'plan') {
+      sheet.innerHTML = planPrintHTML();
+      return;
+    }
     var org = currentOrg();
     var d = ensureOrg(state.org);
     if (kind === 'overview') {
       var ovp = computeOverview();
       var oh = '<h1>쉼의교회 전체 재정 현황</h1>' +
-               '<p class="ps-meta">Shim Restore Church · 18개 기관·부서 수입·지출 통합 현황 · 출력일 ' + esc(stamp()) + '</p>' +
+               '<p class="ps-meta">Shim Restore Church · 19개 기관·부서 수입·지출 통합 현황 · 출력일 ' + esc(stamp()) + '</p>' +
                '<table class="ps-overview-summary"><tbody>' +
                '<tr><th>전체 총 수입</th><td class="num">' + esc(fmtMoney(ovp.total.income)) + '</td><th>전체 총 지출</th><td class="num">' + esc(fmtMoney(ovp.total.expense)) + '</td><th>전체 현재 잔액</th><td class="num">' + esc(signedMoney(ovp.total.balance)) + '</td></tr>' +
                '<tr><th>내역 건수</th><td class="num">' + ovp.total.count + '건</td><th>기관·부서</th><td class="num">' + ORGS.length + '곳</td><th></th><td></td></tr>' +
