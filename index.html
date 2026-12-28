@@ -2829,16 +2829,50 @@ button{font:inherit;color:inherit}
     out.sort(function(a, b){ return String(b.published).localeCompare(String(a.published)); });
     return out.slice(0, 5);
   }
+  function normalizeRss2Json(data){
+    if (!data || data.status !== 'ok' || !Array.isArray(data.items)) return [];
+    var list = [];
+    for (var i = 0; i < data.items.length; i++) {
+      var it = data.items[i] || {};
+      var id = '';
+      var m = String(it.guid || '').match(/yt:video:([A-Za-z0-9_-]{6,})/);
+      if (m) id = m[1];
+      if (!id) id = youtubeId(it.link || '');
+      if (!id) continue;
+      var pub = String(it.pubDate || '').trim();
+      if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(pub)) pub = pub.replace(' ', 'T') + 'Z';
+      list.push({
+        id: id,
+        title: String(it.title || '').trim(),
+        published: pub,
+        link: String(it.link || ('https://www.youtube.com/watch?v=' + id)),
+        thumbnail: String(it.thumbnail || '')
+      });
+    }
+    return list.slice(0, 5);
+  }
+  /* 공개 피드 변환 서비스를 순서대로 시도 (하나가 실패하거나 CORS 오류면 다음 경로) */
   function fetchSermonsFallback(){
-    var url = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(YT_FEED_URL);
-    return fetch(url, { cache: 'no-store' }).then(function(r){
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.text();
-    }).then(function(text){
-      var list = parseYoutubeFeedXml(text);
-      if (!list.length) throw new Error('EMPTY_FEED');
-      return list;
+    var enc = encodeURIComponent(YT_FEED_URL);
+    var sources = [
+      { url: 'https://api.rss2json.com/v1/api.json?rss_url=' + enc + '&count=5', parse: function(text){ return normalizeRss2Json(JSON.parse(text)); } },
+      { url: 'https://api.allorigins.win/raw?url=' + enc, parse: parseYoutubeFeedXml },
+      { url: 'https://api.allorigins.win/get?url=' + enc, parse: function(text){ var d = JSON.parse(text); return parseYoutubeFeedXml(d && d.contents); } },
+      { url: 'https://api.codetabs.com/v1/proxy?quest=' + enc, parse: parseYoutubeFeedXml }
+    ];
+    var chain = Promise.reject(new Error('NO_SOURCE'));
+    sources.forEach(function(src){
+      chain = chain.catch(function(){
+        return fetch(src.url, { cache: 'no-store' })
+          .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+          .then(function(text){
+            var list = src.parse(text);
+            if (!list || !list.length) throw new Error('EMPTY_FEED');
+            return list;
+          });
+      });
     });
+    return chain;
   }
 
   function ytThumbUrl(id){ return 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg'; }
